@@ -1,0 +1,4 @@
+* Generic BC557 PNP — approximate parameters, not vendor data.
+.param BC557_BF=250
+.model BC557 PNP (IS=1.2E-14 BF=BC557_BF NF=1 VAF=50 ISE=0 NE=1.5
++ BR=3 VAR=10 RB=10 RC=0.5 RE=0.4 CJE=2.4E-12 CJC=8.3E-12)

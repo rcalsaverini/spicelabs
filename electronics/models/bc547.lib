@@ -1,0 +1,6 @@
+* Generic BC547 NPN — approximate parameters, not vendor data.
+.param BC547_BF=350
+.model BC547 NPN (IS=6.734E-15 BF=BC547_BF NF=1 VAF=74.03 IKF=0.2847
++ ISE=6.734E-15 NE=1.259 BR=2.857 NC=2 VAR=28 IKR=0.1
++ ISC=0 IRB=0.1 RB=10 RC=0.4 RE=0.4 CJE=2.2E-12
++ CJC=7.3E-12 TF=3.66E-10 TR=1.0E-9)

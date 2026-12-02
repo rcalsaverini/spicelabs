@@ -1,0 +1,23 @@
+[BC547]
+model = "BC547"
+package = "TO-92"
+kind = "transistor"
+pin_labels = { E = "E", B = "B", C = "C" }
+
+[BC557]
+model = "BC557"
+package = "TO-92"
+kind = "transistor"
+pin_labels = { E = "E", B = "B", C = "C" }
+
+[1N4148]
+model = "1N4148"
+package = "DO-35"
+kind = "diode"
+pin_labels = { A = "A", K = "K" }
+
+[LM393]
+model = "LM393"
+package = "DIP-8"
+kind = "ic"
+pin_labels = { "1" = "OUT1", "2" = "IN1-", "3" = "IN1+", "4" = "GND", "8" = "VCC" }
