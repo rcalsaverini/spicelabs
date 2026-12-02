@@ -1,0 +1,50 @@
+"""Port protocols implemented by adapters."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any, Protocol, runtime_checkable
+
+import pandas as pd
+
+from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, Transient
+from spicelab.domain.netlist import Netlist
+from spicelab.domain.results import BreadboardPlan, SimulationResult
+
+Bench = Callable[..., None]
+MeasureFn = Callable[[SimulationResult], float]
+
+
+@runtime_checkable
+class Simulator(Protocol):
+    def run(
+        self,
+        bench: Bench,
+        analysis: OperatingPoint | DcSweep | AcSweep | Transient,
+        *,
+        models_dir: Path,
+        bench_params: dict[str, Any],
+        model_includes: list[str] | None = None,
+    ) -> SimulationResult: ...
+
+
+@runtime_checkable
+class NetlistReader(Protocol):
+    def read(self, bench: Bench, *, models_dir: Path, bench_params: dict[str, Any]) -> Netlist: ...
+
+
+@runtime_checkable
+class BreadboardPlanner(Protocol):
+    def plan(self, netlist: Netlist, *, board: str) -> BreadboardPlan: ...
+
+
+@runtime_checkable
+class Reporter(Protocol):
+    def ensure_run_dir(self, name: str) -> Path: ...
+
+    def save_csv(self, name: str, frame: pd.DataFrame, filename: str) -> Path: ...
+
+    def save_text(self, name: str, text: str, filename: str) -> Path: ...
+
+    def save_figure(self, name: str, fig: Any, filename: str) -> Path: ...
