@@ -122,9 +122,19 @@ def ensure_spice_sandbox_env(workspace: Path | None = None) -> None:
     _ensure_skidl_project_config(workspace, stub_dir)
     try:
         ensure_ngspice_library_path()
+        _refresh_ngspice_shared_platform()
     except RuntimeError:
         pass
     _spice_sandbox_configured = True
+
+
+def _refresh_ngspice_shared_platform() -> None:
+    """Re-read ``NGSPICE_LIBRARY_PATH`` into InSpice (``setup_platform`` runs at first import)."""
+    try:
+        from InSpice.Spice.NgSpice.Shared import NgSpiceShared
+    except ImportError:
+        return
+    NgSpiceShared.setup_platform()
 
 
 def reset_skidl() -> None:
@@ -252,7 +262,9 @@ def doctor_check() -> NgspiceStatus:
             py_circ = builtins.default_circuit.generate_netlist(tool=SPICE)
             from InSpice import Simulator
 
-            simulation = Simulator.factory().simulation(py_circ)
+            from spicelab.adapters.ngspice_live import shared_ngspice
+
+            simulation = Simulator.factory(ngspice_shared=shared_ngspice()).simulation(py_circ)
             op = simulation.operating_point()
             v_n1 = float(op.nodes["n1"].data[0])
             op_msg = f"ok (V(N1)={v_n1:.4f} V)"

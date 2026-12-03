@@ -11,7 +11,7 @@ import pandas as pd
 from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, Transient
 from spicelab.domain.results import BreadboardPlan, SimulationResult
 from spicelab.domain.tolerance import trial_context
-from spicelab.ports import Bench, BreadboardPlanner, MeasureFn, NetlistReader, Simulator
+from spicelab.ports import Bench, BreadboardPlanner, LiveViewer, MeasureFn, NetlistReader, Simulator
 
 Analysis = OperatingPoint | DcSweep | AcSweep | Transient
 
@@ -23,6 +23,7 @@ def simulate(
     *,
     models_dir: Path,
     model_includes: list[str] | None = None,
+    live: LiveViewer | None = None,
     **bench_params: Any,
 ) -> SimulationResult:
     return simulator.run(
@@ -31,6 +32,7 @@ def simulate(
         models_dir=models_dir,
         bench_params=bench_params,
         model_includes=model_includes,
+        live=live,
     )
 
 

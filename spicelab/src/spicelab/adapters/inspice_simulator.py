@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import builtins
+import sys
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import pandas as pd
@@ -14,6 +15,11 @@ from spicelab.adapters.ngspice_env import (
     ensure_spice_sandbox_env,
     reset_skidl,
 )
+from spicelab.adapters.ngspice_live import shared_ngspice
+from spicelab.domain.live import LiveTrace, Pacer
+
+if TYPE_CHECKING:
+    from spicelab.ports import LiveViewer
 from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, Transient
 from spicelab.domain.results import SimulationResult
 from spicelab.domain.tolerance import trial_transistor_bf
@@ -102,8 +108,15 @@ class InSpiceSimulator:
         models_dir: Path,
         bench_params: dict[str, Any],
         model_includes: list[str] | None = None,
+        live: LiveViewer | None = None,
     ) -> SimulationResult:
         from InSpice import Simulator
+
+        if live is not None and not isinstance(analysis, Transient):
+            print(
+                "Live view applies only to transient analyses; running without scope.",
+                file=sys.stderr,
+            )
 
         includes = list(model_includes or [])
         if not includes and hasattr(bench, "spicelab_models"):
@@ -113,7 +126,7 @@ class InSpiceSimulator:
         _attach_models(circuit, models_dir, includes)
         _apply_bf_override(circuit)
 
-        simulator = Simulator.factory()
+        simulator = Simulator.factory(ngspice_shared=shared_ngspice())
         simulation = simulator.simulation(circuit)
         meta: dict[str, Any] = {"analysis": analysis}
 
@@ -134,6 +147,13 @@ class InSpiceSimulator:
             return SimulationResult(frame, "dc", meta)
 
         if isinstance(analysis, Transient):
+            if live is not None:
+                return self._run_live_transient(
+                    simulation,
+                    analysis,
+                    meta,
+                    live,
+                )
             wave = simulation.transient(step_time=analysis.step_s, end_time=analysis.stop_s)
             frame = _wave_to_dataframe(wave, "transient", meta)
             return SimulationResult(frame, "transient", meta)
@@ -149,6 +169,41 @@ class InSpiceSimulator:
             return SimulationResult(frame, "ac", meta)
 
         raise ValueError(f"Unknown analysis {analysis!r}")
+
+    def _run_live_transient(
+        self,
+        simulation,
+        analysis: Transient,
+        meta: dict[str, Any],
+        live: LiveViewer,
+    ) -> SimulationResult:
+        ngspice = shared_ngspice()
+
+        simulation.transient(
+            step_time=analysis.step_s,
+            end_time=analysis.stop_s,
+            run=False,
+        )
+
+        trace = LiveTrace(stop_s=analysis.stop_s, options=live.options)
+        pacer = Pacer(analysis.stop_s, live.options.duration_s)
+        try:
+            ngspice.destroy()
+            ngspice.load_circuit(str(simulation))
+            ngspice.start_streaming(trace, pacer)
+            live.watch(trace)
+            ngspice.wait_idle()
+        except KeyboardInterrupt:
+            ngspice.halt_if_running()
+            raise
+        finally:
+            ngspice.detach_trace()
+        plot_name = ngspice.last_plot
+        if plot_name == "const":
+            raise RuntimeError("Live transient simulation failed")
+        wave = ngspice.plot(simulation, plot_name).to_analysis()
+        frame = _wave_to_dataframe(wave, "transient", meta)
+        return SimulationResult(frame, "transient", meta)
 
 
 def _discover_save_nodes(bench_params: dict[str, Any]) -> list[str]:

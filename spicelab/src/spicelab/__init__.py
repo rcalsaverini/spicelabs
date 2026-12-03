@@ -1,5 +1,9 @@
 """Public API for electronics experiments and tests."""
 
+from spicelab.adapters.ngspice_env import ensure_spice_sandbox_env
+
+ensure_spice_sandbox_env()
+
 from spicelab import testing
 from spicelab.adapters import plots as plots
 from spicelab.bootstrap import get_bootstrap

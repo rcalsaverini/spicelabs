@@ -42,8 +42,12 @@ select = ["E", "F", "I", "TID251"]
 "matplotlib".msg = "Inside spicelab, only adapters/ may import matplotlib."
 
 [tool.ruff.lint.per-file-ignores]
+"spicelab/src/spicelab/__init__.py" = ["E402"]
+"spicelab/src/spicelab/cli.py" = ["E402"]
 "spicelab/src/spicelab/adapters/**" = ["TID251"]
 "electronics/**" = ["TID251"]
+"spicelab/tests/integration/**" = ["TID251"]
+"spicelab/tests/unit/test_scope_view.py" = ["TID251", "I001"]
 
 [tool.spicelab]
 electronics_dir = "electronics"

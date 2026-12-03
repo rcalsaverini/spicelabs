@@ -9,11 +9,19 @@ from typing import Any, Protocol, runtime_checkable
 import pandas as pd
 
 from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, Transient
+from spicelab.domain.live import LiveOptions, LiveTrace
 from spicelab.domain.netlist import Netlist
 from spicelab.domain.results import BreadboardPlan, SimulationResult
 
 Bench = Callable[..., None]
 MeasureFn = Callable[[SimulationResult], float]
+
+
+@runtime_checkable
+class LiveViewer(Protocol):
+    options: LiveOptions
+
+    def watch(self, trace: LiveTrace) -> None: ...
 
 
 @runtime_checkable
@@ -26,6 +34,7 @@ class Simulator(Protocol):
         models_dir: Path,
         bench_params: dict[str, Any],
         model_includes: list[str] | None = None,
+        live: LiveViewer | None = None,
     ) -> SimulationResult: ...
 
 

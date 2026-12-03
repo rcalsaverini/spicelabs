@@ -26,10 +26,24 @@ uv run spicelab doctor
 | `uv run spicelab doctor` | Environment check + one-resistor OP |
 | `uv run spicelab list` | Circuits and experiments |
 | `uv run spicelab run <experiment>` | Run `electronics/experiments/<experiment>.py` |
+| `uv run spicelab run <experiment> --live` | Same, with a live scope during transient analyses |
 | `uv run spicelab test` | Circuit tests (add `--slow` for property / Monte Carlo) |
 | `uv run spicelab check` | Ruff + spicelab tests |
 
 Experiments write under `electronics/out/<name>/` (gitignored).
+
+## Live view
+
+For transient simulations, open a matplotlib scope that draws traces as ngspice solves them:
+
+```bash
+uv run spicelab run capacitor_charging --live
+uv run spicelab run capacitor_charging --live --live-seconds 10 --signals vout,vin
+```
+
+- Default playback stretches the run over **5 s** (`--live-seconds`; use `0` for full speed).
+- Node voltages are shown by default; `--signals` limits the traces.
+- Close the window when done; the experiment then writes CSV/PNG as usual. Closing early skips pacing only—the simulation still finishes and results stay complete.
 
 ## Working slice
 

@@ -9,9 +9,10 @@ from pathlib import Path
 import typer
 
 from spicelab.adapters.ngspice_env import doctor_check, ensure_spice_sandbox_env
-from spicelab.bootstrap import find_electronics_dir
 
 ensure_spice_sandbox_env()
+
+from spicelab.bootstrap import find_electronics_dir  # noqa: E402
 
 app = typer.Typer(no_args_is_help=True, help="SPICE sandbox tooling.")
 
@@ -44,7 +45,16 @@ def list_assets() -> None:
 
 
 @app.command()
-def run(experiment: str) -> None:
+def run(
+    experiment: str,
+    live: bool = typer.Option(False, "--live", help="Open a live scope during transient runs."),
+    live_seconds: float = typer.Option(
+        5.0, "--live-seconds", help="Playback duration (0 = full speed)."
+    ),
+    signals: str | None = typer.Option(
+        None, "--signals", help="Comma-separated node voltages (default: all nodes)."
+    ),
+) -> None:
     """Run an experiment script (name without .py)."""
     root = find_electronics_dir()
     path = root / "experiments" / f"{experiment}.py"
@@ -53,7 +63,23 @@ def run(experiment: str) -> None:
         raise typer.Exit(1)
     code = path.read_text(encoding="utf-8")
     globals_dict = {"__name__": "__main__", "__file__": str(path)}
-    exec(compile(code, str(path), "exec"), globals_dict)
+    try:
+        if live:
+            from spicelab.bootstrap import enable_live
+            from spicelab.domain.live import LiveOptions
+
+            sigs = (
+                tuple(part.strip() for part in signals.split(",") if part.strip())
+                if signals
+                else ()
+            )
+            enable_live(LiveOptions(duration_s=live_seconds, signals=sigs))
+        exec(compile(code, str(path), "exec"), globals_dict)
+    finally:
+        if live:
+            from spicelab.bootstrap import disable_live
+
+            disable_live()
 
 
 @app.command()

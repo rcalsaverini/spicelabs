@@ -8,8 +8,11 @@ from spicelab.adapters.bblayout_planner import BblayoutPlanner
 from spicelab.adapters.fs_reporter import FsReporter
 from spicelab.adapters.inspice_simulator import InSpiceSimulator
 from spicelab.adapters.parts_catalog import PartsCatalog
+from spicelab.adapters.scope_view import MatplotlibScope
 from spicelab.adapters.skidl_circuit import SkidlNetlistReader
 from spicelab.app import usecases
+from spicelab.domain.live import LiveOptions
+from spicelab.ports import LiveViewer
 
 
 def find_electronics_dir() -> Path:
@@ -39,6 +42,7 @@ class _Bootstrap:
             bench,
             analysis,
             models_dir=self.models_dir,
+            live=_live_viewer,
             **params,
         )
 
@@ -66,6 +70,19 @@ class _Bootstrap:
 
 
 _CTX = _Bootstrap()
+_live_viewer: LiveViewer | None = None
+
+
+def enable_live(options: LiveOptions | None = None) -> MatplotlibScope:
+    """Attach a live scope to ``simulate()`` calls until cleared."""
+    global _live_viewer
+    _live_viewer = MatplotlibScope(options or LiveOptions())
+    return _live_viewer  # type: ignore[return-value]
+
+
+def disable_live() -> None:
+    global _live_viewer
+    _live_viewer = None
 
 
 def get_bootstrap() -> _Bootstrap:
