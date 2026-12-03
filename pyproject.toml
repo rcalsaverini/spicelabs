@@ -48,6 +48,7 @@ select = ["E", "F", "I", "TID251"]
 "electronics/**" = ["TID251"]
 "spicelab/tests/integration/**" = ["TID251"]
 "spicelab/tests/unit/test_scope_view.py" = ["TID251", "I001"]
+"spicelab/tests/unit/test_plots.py" = ["TID251", "I001"]
 
 [tool.spicelab]
 electronics_dir = "electronics"

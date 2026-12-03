@@ -1,0 +1,8 @@
+path: /Users/rafael.calsaverini/Dev/sandbox/spice/spice/electronics/models/1n4148.lib
+date: '2026-12-02T16:55:55.646430'
+digest: a0396cd96e2fbf44a1ddeb256d26856e68c1de9d
+description: ''
+models:
+- name: 1N4148
+  description: ''
+  type: D

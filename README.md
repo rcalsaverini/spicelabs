@@ -47,8 +47,8 @@ uv run spicelab run capacitor_charging --live --live-seconds 10 --signals vout,v
 
 ## Working slice
 
-- Blocks: `voltage_divider`, `comparator`
-- Experiments: `capacitor_charging`, `comparator_response` (includes breadboard layout)
+- Blocks: `voltage_divider`, `comparator`, `logic_nand` (DTL NAND with BC547 + 1N4148)
+- Experiments: `capacitor_charging`, `comparator_response` (includes breadboard layout), `logic_nand_squares` (square inputs 0°/90°/180° apart)
 - Tests: unit, integration, property, Monte Carlo, regression examples
 
 Unwritten 555-related files are intentionally absent (no empty stubs).
