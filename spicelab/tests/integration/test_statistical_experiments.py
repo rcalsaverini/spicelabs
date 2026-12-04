@@ -188,7 +188,6 @@ def test_catalog_provenance_requires_same_model_file_and_kind(tmp_path, same_pat
     from hashlib import sha256
 
     from InSpice.Spice.Netlist import Circuit
-
     from spicelab.adapters.device_variation import apply_device_variation
     from spicelab.bootstrap import find_electronics_dir
 
