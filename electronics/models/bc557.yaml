@@ -1,8 +1,0 @@
-path: /Users/rafael.calsaverini/Dev/sandbox/spice/spice/electronics/models/bc557.lib
-date: '2026-12-02T16:55:55.470379'
-digest: dd20682e6c4b3c16e7b76aba7b5db837aa74e29f
-description: ''
-models:
-- name: BC557
-  description: ''
-  type: PNP

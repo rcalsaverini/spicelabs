@@ -184,6 +184,11 @@ ngspice version and captured diagnostics. Missing model includes and
 solver failures raise with diagnostic context. These results describe
 the simulated circuit under its model assumptions.
 
+## Component catalog
+
+See the [component catalog contract](docs/component-catalog.md) for model provenance,
+physical variants, and pin metadata.
+
 ## Monte Carlo and transistor gain
 
 Resistor values use `tol(nominal, tolerance)` during trials. For per-trial **BC547** gain, `bc547.lib` defines `.param BC547_BF=350` and `Bf=BC547_BF`. During Monte Carlo, spicelab sets `BC547_BF` on the InSpice circuit via `.param` before each run. Blocks that do not instantiate `BC547` are unaffected; gain sweeps apply when you add those devices and include `bc547.lib`.
