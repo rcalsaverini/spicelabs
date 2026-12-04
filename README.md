@@ -257,7 +257,8 @@ for API examples, units, windowing rules and conditions for valid results.
 ## Component catalog
 
 See the [component catalog contract](docs/component-catalog.md) for model provenance,
-physical variants, and pin metadata.
+physical variants, and pin metadata. See the [inventory format and queries](docs/component-inventory.md)
+for tracking counted stock by catalog key.
 
 ## Monte Carlo and transistor gain
 
