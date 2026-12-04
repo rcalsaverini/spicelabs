@@ -164,3 +164,26 @@ def test_rejects_invalid_file_and_availability_requests(tmp_path):
         stock.find(minimum_quantity=True)
     with pytest.raises(InventoryError, match="nominal filter"):
         stock.find(nominal={"value": 1})
+
+
+def test_rejects_npn_model_for_sourced_pnp_part():
+    catalog = PartsCatalog(MODELS)
+    lot = {"catalog_key": "onsemi-bc557bta", "quantity": 1, "model_key": "BC547"}
+    with pytest.raises(InventoryError, match="PNP.*NPN"):
+        Inventory({"transistor": lot}, catalog.lookup)
+
+
+def test_bjt_type_match_only_when_physical_and_model_types_are_known():
+    catalog = PartsCatalog(MODELS)
+    stock = Inventory(
+        {
+            "pnp": {"catalog_key": "onsemi-bc557bta", "quantity": 1, "model_key": "BC557"},
+            "generic": {"catalog_key": "BC547", "quantity": 1},
+            "physical_only": {"catalog_key": "onsemi-bc557bta", "quantity": 1},
+        },
+        catalog.lookup,
+    )
+    assert stock.lookup("pnp")["model_key"] == "bc557"
+    assert stock.lookup("pnp")["bjt_type_match"] is True
+    assert stock.lookup("generic")["bjt_type_match"] is None
+    assert stock.lookup("physical_only")["bjt_type_match"] is None

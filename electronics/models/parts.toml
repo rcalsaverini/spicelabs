@@ -24,7 +24,8 @@ mpn = "BC557BTA"
 package = "TO-92-3"
 variant = "135AR leadformed"
 source = "https://www.onsemi.com/pdf/datasheet/bc556bta-d.pdf"
-reference = "BC556BTA/D, pin diagram and ordering information for BC557BTA"
+reference = "BC556BTA/D, PNP device description, pin diagram and BC557BTA ordering information"
+transistor_type = "PNP"
 pin_count = 3
 orientation = "Marked face toward viewer, leads down; pin 1 at left"
 pins = { "1" = "C", "2" = "B", "3" = "E" }

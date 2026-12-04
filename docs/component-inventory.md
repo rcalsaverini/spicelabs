@@ -47,7 +47,11 @@ model_key = "1N4148"
   optional `model_key` references a separate catalog entry with a SPICE
   model of the same category and logical terminals. This is the owner's
   choice of simulation model. Check model suitability for the intended
-  circuit. The model's provenance remains in its catalog record.
+  circuit. The model's provenance remains in its catalog record. Known
+  conflicting NPN and PNP types are rejected. The resolved `bjt_type_match`
+  is `True` when both types are known and agree, and `None` when the check is
+  unavailable or inapplicable. A type match alone establishes neither model
+  provenance nor suitability for the circuit.
 - Optional `measured.<name>` stores a quantity with `value`, `unit`,
   and optional `conditions`. Use explicit unit symbols, including `"1"`
   for a dimensionless quantity. These observations stay separate from

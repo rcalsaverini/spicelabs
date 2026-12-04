@@ -4,7 +4,13 @@ from collections.abc import Callable, Mapping
 from copy import deepcopy
 from typing import Any
 
-from spicelab.domain.parts import CatalogError, identifier, validate_part, validate_quantity
+from spicelab.domain.parts import (
+    CatalogError,
+    check_bjt_model_type,
+    identifier,
+    validate_part,
+    validate_quantity,
+)
 
 
 class InventoryError(ValueError):
@@ -180,6 +186,7 @@ def _resolve_lot(
         validate_quantity(quantity, f"measured.{name}")
 
     validate_part(key, part)
+    bjt_type_match = check_bjt_model_type(part, model["type"] if model is not None else None)
     return deepcopy(
         {
             "catalog_key": catalog_key.casefold(),
@@ -192,5 +199,6 @@ def _resolve_lot(
             "model_key": model_key.casefold() if model_key is not None else None,
             "model": model["name"] if model is not None else None,
             "measured": measured,
+            "bjt_type_match": bjt_type_match,
         }
     )
