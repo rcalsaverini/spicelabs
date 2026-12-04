@@ -1,23 +1,110 @@
 [BC547]
-model = "BC547"
-package = "TO-92"
+category = "bjt"
+terminals = ["C", "B", "E"]
 kind = "transistor"
-pin_labels = { E = "E", B = "B", C = "C" }
+package = "TO-92"
+pin_labels = { C = "C", B = "B", E = "E" }
+spice = { name = "BC547", type = "NPN", file = "bc547.lib", provenance = "generic", source = "Repository model header; upstream source unknown" }
 
 [BC557]
-model = "BC557"
-package = "TO-92"
+category = "bjt"
+terminals = ["C", "B", "E"]
 kind = "transistor"
-pin_labels = { E = "E", B = "B", C = "C" }
+package = "TO-92"
+pin_labels = { C = "C", B = "B", E = "E" }
+spice = { name = "BC557", type = "PNP", file = "bc557.lib", provenance = "generic", source = "Repository model header; upstream source unknown" }
 
-[1N4148]
-model = "1N4148"
-package = "DO-35"
+[onsemi-bc557bta]
+category = "bjt"
+terminals = ["C", "B", "E"]
+
+[onsemi-bc557bta.physical]
+manufacturer = "onsemi"
+mpn = "BC557BTA"
+package = "TO-92-3"
+variant = "135AR leadformed"
+source = "https://www.onsemi.com/pdf/datasheet/bc556bta-d.pdf"
+reference = "BC556BTA/D, pin diagram and ordering information for BC557BTA"
+pin_count = 3
+orientation = "Marked face toward viewer, leads down; pin 1 at left"
+pins = { "1" = "C", "2" = "B", "3" = "E" }
+pin_order = ["1", "2", "3"]
+
+["1N4148"]
+category = "diode"
+terminals = ["A", "K"]
+polarity = "polarized"
 kind = "diode"
+package = "DO-35"
 pin_labels = { A = "A", K = "K" }
+spice = { name = "1N4148", type = "D", file = "1n4148.lib", provenance = "generic", source = "Repository model header; upstream source unknown" }
+
+["vishay-1n4148-tap"]
+category = "diode"
+terminals = ["A", "K"]
+polarity = "polarized"
+
+["vishay-1n4148-tap".physical]
+manufacturer = "Vishay"
+mpn = "1N4148-TAP"
+package = "DO-35"
+variant = "DO-204AH axial"
+source = "https://www.vishay.com/docs/81857/1n4148.pdf"
+reference = "81857 rev. 1.6, Mechanical Data, Parts Table, Absolute Maximum Ratings and Package Dimensions"
+pin_count = 2
+orientation = "Black band identifies the cathode (K)"
+dimensions_mm = { body_length_max = 3.4, body_diameter_min = 1.5, body_diameter_max = 1.75 }
+
+["vishay-1n4148-tap".ratings]
+reverse_voltage_max = { value = 75, unit = "V", conditions = "Absolute maximum at ambient 25 °C" }
 
 [LM393]
-model = "LM393"
-package = "DIP-8"
+category = "dip_device"
+terminals = ["OUT1", "IN1-", "IN1+", "GND", "IN2+", "IN2-", "OUT2", "VCC"]
 kind = "ic"
+package = "DIP-8"
 pin_labels = { "1" = "OUT1", "2" = "IN1-", "3" = "IN1+", "4" = "GND", "8" = "VCC" }
+
+[ti-lm393p]
+category = "dip_device"
+terminals = ["OUT1", "IN1-", "IN1+", "GND", "IN2+", "IN2-", "OUT2", "VCC"]
+
+[ti-lm393p.physical]
+manufacturer = "Texas Instruments"
+mpn = "LM393P"
+package = "PDIP-8"
+variant = "P"
+source = "https://www.ti.com/lit/ds/symlink/lm393.pdf"
+reference = "Rev. AH, Figure 4-1, Table 4-1"
+pin_count = 8
+orientation = "Top view with pin 1 at the upper left beside the notch; numbering runs counterclockwise"
+pins = { "1" = "OUT1", "2" = "IN1-", "3" = "IN1+", "4" = "GND", "5" = "IN2+", "6" = "IN2-", "7" = "OUT2", "8" = "VCC" }
+pin_order = ["1", "2", "3", "4", "5", "6", "7", "8"]
+
+[axial-resistor]
+category = "axial_resistor"
+terminals = ["1", "2"]
+polarity = "nonpolar"
+
+[nonpolar-capacitor]
+category = "nonpolar_capacitor"
+terminals = ["1", "2"]
+polarity = "nonpolar"
+
+[electrolytic-capacitor]
+category = "electrolytic_capacitor"
+terminals = ["+", "-"]
+polarity = "polarized"
+
+[led]
+category = "led"
+terminals = ["A", "K"]
+polarity = "polarized"
+
+[tactile-switch]
+category = "tactile_switch"
+terminals = ["contact_1", "contact_2"]
+
+[trimmer]
+category = "trimmer"
+terminals = ["end_1", "wiper", "end_2"]
