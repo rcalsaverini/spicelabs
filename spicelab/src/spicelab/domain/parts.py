@@ -67,6 +67,22 @@ def _positive(value: object) -> bool:
     return type(value) is float and math.isfinite(value) and value > 0
 
 
+def validate_quantity(quantity: object, field: str) -> None:
+    """Validate the common catalog quantity shape without interpreting units."""
+    if not isinstance(quantity, dict):
+        raise CatalogError(f"{field} must be a table")
+    unknown = quantity.keys() - {"value", "unit", "conditions"}
+    if unknown:
+        raise CatalogError(f"{field} has unknown fields {sorted(unknown)}")
+    number = quantity.get("value")
+    if not identifier(quantity.get("unit")) or not (
+        type(number) is int or (type(number) is float and math.isfinite(number))
+    ):
+        raise CatalogError(f"{field} requires a finite numeric value and unit")
+    if "conditions" in quantity and not identifier(quantity["conditions"]):
+        raise CatalogError(f"{field}.conditions must be nonempty text")
+
+
 def validate_part(key: str, entry: object) -> None:
     """Validate a record. Omitted optional fields represent unknown facts."""
 
@@ -150,17 +166,13 @@ def validate_part(key: str, entry: object) -> None:
         require(isinstance(ratings, dict), "ratings must be a table of named quantities")
         quantities.extend((f"ratings.{name}", value) for name, value in ratings.items())
     nominal_units = _PASSIVE_NOMINAL_UNITS.get(category)
-    for field, value in quantities:
-        quantity = table(value, "value unit conditions", field)
-        text_fields(quantity, "unit conditions")
-        number = quantity.get("value")
-        require(
-            "unit" in quantity
-            and (type(number) is int or (type(number) is float and math.isfinite(number))),
-            f"{field} requires a finite numeric value and unit",
-        )
+    for field, quantity in quantities:
+        try:
+            validate_quantity(quantity, field)
+        except CatalogError as exc:
+            raise CatalogError(f"{key}: {exc}") from exc
         if field == "nominal" and nominal_units is not None:
-            require(_positive(number), f"{category} nominal.value must be positive")
+            require(_positive(quantity["value"]), f"{category} nominal.value must be positive")
             require(
                 quantity["unit"] in nominal_units,
                 f"{category} nominal.unit must be one of {sorted(nominal_units)}",
