@@ -277,3 +277,37 @@ def test_current_sweep_coordinate_cannot_be_used_as_branch_current():
     )
     with pytest.raises(ValueError, match="amperes"):
         measure.instantaneous_power(result, "out", current="sweep")
+
+
+@pytest.mark.parametrize("unit", ["V", "A"])
+def test_db_gain_accepts_matching_known_units(unit):
+    result = SimulationResult(
+        pd.DataFrame({"frequency": [10, 100], "out": [2j, -4], "ref": [1, 2j]}),
+        "ac",
+        {"units": {"out": unit, "ref": unit}},
+    )
+    np.testing.assert_allclose(measure.gain(result, "OUT", "REF", db=True), 20 * np.log10(2))
+
+
+def test_db_gain_rejects_known_voltage_current_ratio():
+    result = SimulationResult(
+        pd.DataFrame({"frequency": [10, 100], "out": [2j, -4], "i(v1)": [1j, -2]}),
+        "ac",
+        {"units": {"out": "V", "i(v1)": "A"}},
+    )
+    np.testing.assert_allclose(measure.gain(result, "OUT", "I(V1)"), 2)
+    np.testing.assert_allclose(measure.gain(result, "I(V1)", "OUT"), 0.5)
+    with pytest.raises(ValueError, match=r"dB gain requires matching units.*V.*A"):
+        measure.gain(result, "OUT", "I(V1)", db=True)
+
+
+@pytest.mark.parametrize("units", [{}, {"out": "V"}, {"out": "V", "ref": None}])
+def test_db_gain_accepts_legacy_results_with_unknown_units(units):
+    result = SimulationResult(
+        pd.DataFrame({"frequency": [10, 100], "out": [2j, -4], "ref": [1, 2j]}),
+        "ac",
+        {"units": units},
+    )
+    assert measure.gain(result, "out", "ref", frequency_hz=10, db=True) == pytest.approx(
+        20 * np.log10(2)
+    )

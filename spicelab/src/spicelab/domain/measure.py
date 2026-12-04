@@ -429,6 +429,13 @@ def gain(
     """Magnitude of output/reference, or its amplitude ratio in dB."""
     magnitude = np.abs(_at_frequency(*_response(result, output, reference), frequency_hz))
     if db:
+        units = result.metadata.get("units", {})
+        output_unit = units.get(result[output].name)
+        reference_unit = units.get(result[reference].name)
+        if output_unit is not None and reference_unit is not None and output_unit != reference_unit:
+            raise ValueError(
+                f"dB gain requires matching units, got {output_unit!r} and {reference_unit!r}"
+            )
         with np.errstate(divide="ignore"):
             magnitude = 20 * np.log10(magnitude)
     return magnitude if frequency_hz is None else float(magnitude)

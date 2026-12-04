@@ -72,7 +72,11 @@ For the piecewise-linear interpolant $y(t)$ on a window of duration $T$:
 `gain(result, output, reference)` returns $|H|$, where
 $H=\text{output}/\text{reference}$ uses complex AC samples. Use `db=True`
 for $20\log_{10}|H|$, with a zero magnitude represented by $-\infty$ dB.
-For gain in dB, supply commensurate signals (for example, two voltages).
+For gain in dB, use signals with matching units (for example, V/V or A/A).
+If both units are known and differ, `gain(..., db=True)` raises `ValueError`.
+If either unit is missing or unknown, the calculation remains available for
+legacy tables and the caller must verify that the ratio is dimensionless.
+Linear gain supports dimensional ratios such as V/A (ohms) and A/V (siemens).
 `phase(result, output, reference=None)` returns principal phase in radians
 or degrees with `degrees=True`. Without a reference it uses the output
 phasor itself. Both return arrays on the captured frequency grid. A

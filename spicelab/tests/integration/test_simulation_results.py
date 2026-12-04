@@ -77,6 +77,10 @@ def test_rl_ac_retains_signed_current_and_inductor_voltage():
     np.testing.assert_allclose(result["out"], impedance / (1000 + impedance), rtol=1e-7)
     np.testing.assert_allclose(result["i(v1)"], -1 / (1000 + impedance), rtol=1e-7)
 
+    np.testing.assert_allclose(measure.gain(result, "vin", "i(v1)"), abs(1000 + impedance))
+    with pytest.raises(ValueError, match="dB gain requires matching units"):
+        measure.gain(result, "vin", "i(v1)", db=True)
+
 
 def test_rc_transient_retains_nonuniform_time_and_honors_capture_window():
     options = SolverOptions(relative_tolerance=1e-5)
