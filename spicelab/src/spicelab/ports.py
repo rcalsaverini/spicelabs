@@ -8,7 +8,7 @@ from typing import Any, Protocol, runtime_checkable
 
 import pandas as pd
 
-from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, Transient
+from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, SolverOptions, Transient
 from spicelab.domain.live import LiveOptions, LiveTrace
 from spicelab.domain.netlist import Netlist
 from spicelab.domain.results import BreadboardPlan, SimulationResult
@@ -35,6 +35,8 @@ class Simulator(Protocol):
         bench_params: dict[str, Any],
         model_includes: list[str] | None = None,
         live: LiveViewer | None = None,
+        save_signals: tuple[str, ...] = (),
+        solver_options: SolverOptions | None = None,
     ) -> SimulationResult: ...
 
 

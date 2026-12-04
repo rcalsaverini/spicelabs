@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 _TRACE_COLORS = ("#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b")
@@ -15,6 +16,22 @@ def _resolve_column(frame: pd.DataFrame, sig: str) -> str:
     if sig in frame.columns:
         return sig
     raise KeyError(f"Signal {sig!r} not in {list(frame.columns)}")
+
+
+def _voltage_traces(frame: pd.DataFrame, signals: list[str]) -> list[pd.Series]:
+    traces = []
+    for signal in signals:
+        key = _resolve_column(frame, signal)
+        series = frame[key]
+        if np.iscomplexobj(series.to_numpy()):
+            raise ValueError(
+                f"Complex signal {signal!r} requires an explicit real, imaginary, "
+                "magnitude or phase projection before plotting"
+            )
+        if key.lower().startswith(("i(", "@")) or key in ("time", "sweep", "frequency"):
+            raise ValueError(f"Voltage plots do not support signal {signal!r}")
+        traces.append(series)
+    return traces
 
 
 def _time_axis(frame: pd.DataFrame) -> tuple[str, float, str]:
@@ -51,14 +68,13 @@ def stacked_time_plot(
     """One subplot per signal, shared time axis (logic-analyzer style)."""
     xcol, scale, xlabel = _time_axis(frame)
     x = frame[xcol] * scale
-    n = len(signals)
+    traces = _voltage_traces(frame, signals)
+    n = len(traces)
     height = max(2.5, 1.35 * n + 0.8)
     fig, axes = plt.subplots(n, 1, sharex=True, figsize=(10, height))
     if n == 1:
         axes = [axes]
-    for index, (ax, sig) in enumerate(zip(axes, signals, strict=True)):
-        key = _resolve_column(frame, sig)
-        series = frame[key]
+    for index, (ax, sig, series) in enumerate(zip(axes, signals, traces, strict=True)):
         ax.plot(x, series, color=_TRACE_COLORS[index % len(_TRACE_COLORS)], linewidth=1.4)
         ax.set_ylabel(f"{sig} (V)", fontsize=9)
         ax.grid(True, alpha=0.3)
@@ -83,12 +99,12 @@ def time_plot(
     if use_stacked:
         return stacked_time_plot(frame, signals, title=title)
 
+    traces = _voltage_traces(frame, signals)
     fig, ax = plt.subplots()
     xcol, scale, xlabel = _time_axis(frame)
     x = frame[xcol] * scale
-    for sig in signals:
-        key = _resolve_column(frame, sig)
-        ax.plot(x, frame[key], label=sig)
+    for sig, series in zip(signals, traces, strict=True):
+        ax.plot(x, series, label=sig)
     ax.set_xlabel(xlabel)
     ax.set_ylabel("V")
     ax.legend()
@@ -100,10 +116,12 @@ def time_plot(
 
 
 def bode_plot(frame: pd.DataFrame, node: str) -> plt.Figure:
+    freq = frame["frequency"]
+    magnitude = np.abs(frame[_resolve_column(frame, node)].to_numpy())
+    with np.errstate(divide="ignore"):
+        decibels = 20 * np.log10(magnitude)
     fig, ax = plt.subplots()
-    freq = frame["frequency"] if "frequency" in frame.columns else frame.iloc[:, 0]
-    mag = frame[node.lower()] if node.lower() in frame.columns else frame[node]
-    ax.semilogx(freq, 20 * (mag.abs() if hasattr(mag, "abs") else mag))
+    ax.semilogx(freq, decibels)
     ax.set_xlabel("Hz")
     ax.set_ylabel("dB")
     ax.grid(True, which="both", alpha=0.3)

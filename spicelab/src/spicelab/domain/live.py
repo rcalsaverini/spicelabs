@@ -17,11 +17,9 @@ class LiveOptions:
 
 
 def is_live_signal(name: str) -> bool:
-    """Return True for node voltages; omit branch currents such as ``v1#branch``."""
+    """Keep node voltages for display. The time coordinate is stored separately."""
     lower = name.lower()
-    if lower == "time":
-        return True
-    return "#" not in name
+    return lower != "time" and "#" not in lower and not lower.startswith(("@", "i("))
 
 
 @dataclass

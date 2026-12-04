@@ -19,6 +19,19 @@ class SimulationResult:
         key = _resolve_column(self.data, signal)
         return self.data[key]
 
+    def differential_voltage(self, positive: str, negative: str) -> pd.Series:
+        """Return V(positive) − V(negative), with node "0" denoting ground."""
+
+        def voltage(node: str) -> pd.Series:
+            if node == "0":
+                return pd.Series(0.0, index=self.data.index)
+            key = _resolve_column(self.data, node)
+            if key == self.metadata.get("axis") or self.metadata.get("units", {}).get(key) != "V":
+                raise ValueError(f"Signal {node!r} is not a node voltage")
+            return self.data[key]
+
+        return voltage(positive) - voltage(negative)
+
 
 @dataclass
 class BreadboardPlan:

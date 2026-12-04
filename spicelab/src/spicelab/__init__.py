@@ -8,7 +8,7 @@ from spicelab import testing
 from spicelab.adapters import plots as plots
 from spicelab.bootstrap import get_bootstrap
 from spicelab.domain import measure
-from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, Transient
+from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, SolverOptions, Transient
 from spicelab.domain.results import BreadboardPlan, SimulationResult
 from spicelab.domain.tolerance import tol
 
@@ -45,6 +45,7 @@ __all__ = [
     "DcSweep",
     "OperatingPoint",
     "SimulationResult",
+    "SolverOptions",
     "Transient",
     "breadboard",
     "measure",
