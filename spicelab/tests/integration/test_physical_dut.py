@@ -15,10 +15,12 @@ from spicelab import (
     breadboard,
     circuit_block,
     declare_dut,
+    monte_carlo,
     physical_netlist,
     physical_part,
     simulate,
     simulation_part,
+    tolerance,
 )
 
 
@@ -219,3 +221,31 @@ def test_physical_part_identity_and_attributes_are_stable_after_declaration(attr
 
     with pytest.raises(ValueError, match=rf"Q1__stage: physical component {attribute} changed"):
         physical_netlist(bench)
+
+
+@pytest.mark.integration
+def test_device_variation_targets_stable_dut_ref_without_changing_physical_nominal():
+    nominal = physical_netlist(_unloaded_bench)
+    top = next(part for part in nominal.components if part.terminals == {"1": "supply", "2": "out"})
+    assert top.ref == "R_TOP__divider"
+    assert float(top.value) == 1000.0
+
+    target = tolerance.DeviceParameter(top.ref, "resistance")
+    variation = tolerance.Uncertainty(
+        variables={"top": tolerance.Fixed(3000, "Analytical integration test")},
+        devices={target: "top"},
+    )
+    trial = monte_carlo(
+        _unloaded_bench,
+        OperatingPoint(),
+        lambda result: result["out"].iloc[0],
+        trials=1,
+        seed=3,
+        uncertainty=variation,
+    ).iloc[0]
+
+    assert trial["status"] == "ok", trial["error"]
+    assert trial["device_samples"] == {"r_top__divider.resistance": 3000}
+    assert trial["measurement"] == pytest.approx(1.0)  # 4 V × 1000 Ω / 4000 Ω
+    assert simulate(_unloaded_bench, OperatingPoint())["out"].iloc[0] == pytest.approx(2)
+    assert physical_netlist(_unloaded_bench) == nominal
