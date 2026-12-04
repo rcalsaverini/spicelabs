@@ -16,3 +16,6 @@ electronics/out/
 .DS_Store
 .spicelab/
 .skidlcfg
+
+# Local InSpice model index sidecars
+/electronics/models/*.yaml

@@ -41,9 +41,10 @@ consistency of claims. Datasheet review establishes their factual basis.
 
 The flat `kind`, `package`, and `pin_labels` fields are the existing SKiDL
 reader's metadata. Use `category`, `terminals`, and `physical` for new
-consumers. The older flat `model` field has moved to `spice.name`. Unused YAML
-sidecars duplicated SPICE declarations and contained machine-local paths.
-The original library contents and simulation include paths are preserved.
+consumers. The older flat `model` field has moved to `spice.name`. InSpice builds
+local YAML index sidecars when SKiDL scans the model libraries. Those caches
+include machine-local paths and are ignored by Git. The original library
+contents and simulation include paths are preserved.
 
 ## Shipped evidence
 
