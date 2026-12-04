@@ -8,7 +8,7 @@ from typing import Any
 
 import pandas as pd
 
-from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, Transient
+from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, SolverOptions, Transient
 from spicelab.domain.results import BreadboardPlan, SimulationResult
 from spicelab.domain.tolerance import trial_context
 from spicelab.ports import Bench, BreadboardPlanner, LiveViewer, MeasureFn, NetlistReader, Simulator
@@ -24,6 +24,8 @@ def simulate(
     models_dir: Path,
     model_includes: list[str] | None = None,
     live: LiveViewer | None = None,
+    save_signals: tuple[str, ...] = (),
+    solver_options: SolverOptions | None = None,
     **bench_params: Any,
 ) -> SimulationResult:
     return simulator.run(
@@ -33,6 +35,8 @@ def simulate(
         bench_params=bench_params,
         model_includes=model_includes,
         live=live,
+        save_signals=save_signals,
+        solver_options=solver_options,
     )
 
 

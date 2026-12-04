@@ -125,6 +125,50 @@ uv run spicelab run capacitor_charging --live --live-seconds 10 --signals vout,v
 
 Unwritten 555-related files are intentionally absent (no empty stubs).
 
+## Simulation results and signals
+
+`simulate(bench, analysis, **bench_params)` returns a `SimulationResult` with a
+pandas DataFrame in `data`. Transient, AC, and DC results use ngspice's actual
+sample coordinates under `time` (s), `frequency` (Hz), and `sweep` (the
+swept quantity's unit). Adaptive transient samples remain nonuniform. An
+operating point contains one row with no independent variable.
+`result.metadata["axis"]` names that column or is `None`.
+`result.metadata["units"]` maps column names to units, with `None` for unknown
+units. DC results also record `sweep_source`.
+
+- Node voltages keep their case-insensitive names. Use
+  `result.differential_voltage("vin", "out")` for **V(vin) − V(out)** and
+  `"0"` for ground.
+- Voltage-source and inductor branch currents use `i(v1)` and `i(l1)` names.
+  The sign follows SPICE's positive-to-negative terminal convention, so a
+  supply delivering current typically reads negative.
+- Request device parameters alongside the default vectors with
+  `save_signals=("@r1[i]", "@r1[p]")`. For a resistor, these are current
+  from the first terminal to the second (A) and absorbed power (W).
+  Availability depends on the device and analysis. For AC current, use a
+  branch current or a zero-volt series sense source. The adapter rejects AC
+  `@device[param]` requests because ngspice can return DC bias quantities
+  there. Missing or empty requested signals raise an error.
+- AC samples are complex phasors. Use `abs(result["out"])` for magnitude,
+  `numpy.angle(result["out"])` for phase in radians, and the array's
+  `.real` and `.imag` for its components. To plot a transfer function, use
+  the ratio of output to input phasors. `plots.bode_plot` displays
+  `20 log10(|signal|)` for the selected column. A zero magnitude is −∞ dB.
+- `save_csv(..., result.data, ...)` stores complex samples in Python's
+  complex-number text format. Read them back with, for example,
+  `pandas.read_csv(path, converters={"out": complex})`. CSV stores the
+  waveform table and leaves metadata in the in-memory result.
+
+Use `SolverOptions(relative_tolerance=..., current_tolerance_a=...,
+voltage_tolerance_v=...)` via the `solver_options` argument to override
+ngspice's RELTOL, ABSTOL and VNTOL. Unset fields leave backend defaults in
+effect. `Transient(start_s=..., max_step_s=..., ...)` configures the output
+start and the maximum integration step in seconds for both batch and live
+runs. Result metadata records the analysis, requested solver options,
+ngspice version and captured diagnostics. Missing model includes and
+solver failures raise with diagnostic context. These results describe
+the simulated circuit under its model assumptions.
+
 ## Monte Carlo and transistor gain
 
 Resistor values use `tol(nominal, tolerance)` during trials. For per-trial **BC547** gain, `bc547.lib` defines `.param BC547_BF=350` and `Bf=BC547_BF`. During Monte Carlo, spicelab sets `BC547_BF` on the InSpice circuit via `.param` before each run. Blocks that do not instantiate `BC547` are unaffected; gain sweeps apply when you add those devices and include `bc547.lib`.

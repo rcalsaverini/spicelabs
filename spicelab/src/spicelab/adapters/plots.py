@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 _TRACE_COLORS = ("#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b")
@@ -100,10 +101,12 @@ def time_plot(
 
 
 def bode_plot(frame: pd.DataFrame, node: str) -> plt.Figure:
+    freq = frame["frequency"]
+    magnitude = np.abs(frame[_resolve_column(frame, node)].to_numpy())
+    with np.errstate(divide="ignore"):
+        decibels = 20 * np.log10(magnitude)
     fig, ax = plt.subplots()
-    freq = frame["frequency"] if "frequency" in frame.columns else frame.iloc[:, 0]
-    mag = frame[node.lower()] if node.lower() in frame.columns else frame[node]
-    ax.semilogx(freq, 20 * (mag.abs() if hasattr(mag, "abs") else mag))
+    ax.semilogx(freq, decibels)
     ax.set_xlabel("Hz")
     ax.set_ylabel("dB")
     ax.grid(True, which="both", alpha=0.3)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import threading
+from contextlib import contextmanager
 from typing import TYPE_CHECKING
 
 from InSpice.Spice.NgSpice.Shared import NgSpiceShared, ffi, ffi_string_utf8
@@ -18,6 +19,7 @@ class StreamingNgSpice(NgSpiceShared):
     """Single process-wide ngspice instance with optional live ``send_data``."""
 
     def __init__(self, **kwargs) -> None:
+        self._diagnostics: list[str] | None = None
         self._trace: LiveTrace | None = None
         self._pacer: Pacer | None = None
         self._idle = threading.Event()
@@ -34,6 +36,23 @@ class StreamingNgSpice(NgSpiceShared):
         _refresh_ngspice_shared_platform()
         self._library_path = str(lib)
         super()._load_library(verbose)
+
+    @contextmanager
+    def capture_diagnostics(self):
+        messages: list[str] = []
+        self._diagnostics = messages
+        try:
+            yield messages
+        finally:
+            self._diagnostics = None
+
+    def send_char(self, message, ngspice_id):
+        stream, _, line = message.partition(" ")
+        if self._diagnostics is not None and (
+            stream == "stderr" or line.lstrip().lower().startswith("error")
+        ):
+            self._diagnostics.append(line)
+        return 0
 
     def attach_trace(self, trace: LiveTrace, pacer: Pacer) -> None:
         self._trace = trace

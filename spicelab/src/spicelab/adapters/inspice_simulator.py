@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import builtins
+import re
 import sys
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -14,12 +15,12 @@ from spicelab.adapters.ngspice_env import (
     ensure_spice_sandbox_env,
     reset_skidl,
 )
-from spicelab.adapters.ngspice_live import shared_ngspice
+from spicelab.adapters.ngspice_live import StreamingNgSpice, shared_ngspice
 from spicelab.domain.live import LiveTrace, Pacer
 
 if TYPE_CHECKING:
     from spicelab.ports import LiveViewer
-from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, Transient
+from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, SolverOptions, Transient
 from spicelab.domain.results import SimulationResult
 from spicelab.domain.tolerance import trial_transistor_bf
 from spicelab.ports import Bench
@@ -39,8 +40,9 @@ def _build_pyspice_circuit(bench: Bench, bench_params: dict[str, Any]):
 def _attach_models(circuit, models_dir: Path, includes: list[str]) -> None:
     for name in includes:
         path = models_dir / name
-        if path.is_file():
-            circuit.include(str(path.resolve()))
+        if not path.is_file():
+            raise FileNotFoundError(f"SPICE model include not found: {path}")
+        circuit.include(str(path.resolve()))
 
 
 def _apply_bf_override(circuit) -> None:
@@ -49,45 +51,65 @@ def _apply_bf_override(circuit) -> None:
         circuit.parameter("BC547_BF", str(bf))
 
 
-def _normalize(name: str) -> str:
-    return name.lower()
+_AXES = {"transient": "time", "ac": "frequency", "dc": "sweep"}
+_AXIS_UNITS = {"time": "s", "frequency": "Hz", "sweep": None}
+_DEVICE_UNITS = {"i": "A", "p": "W"}
+_SAVE_SIGNAL = re.compile(r"(?:i\([a-z0-9_.$:+-]+\)|@[a-z0-9_.$:+-]+\[[a-z0-9_]+\])")
 
 
-def _wave_to_dataframe(wave, analysis: str, metadata: dict) -> pd.DataFrame:
-    if hasattr(wave, "nodes"):
-        columns: dict[str, np.ndarray] = {}
-        for key, node in wave.nodes.items():
-            if key.startswith("v-") and key.endswith("sweep"):
-                continue
-            data = np.asarray(node.data, dtype=float).reshape(-1)
-            columns[_normalize(key)] = data
-        frame = pd.DataFrame(columns)
-        x_vals: np.ndarray | None = None
-        for key, node in wave.nodes.items():
-            if "sweep" in key.lower():
-                x_vals = np.asarray(node.data, dtype=float).reshape(-1)
-                break
-        if x_vals is None:
-            for node in wave.nodes.values():
-                if hasattr(node, "x") and node.x is not None:
-                    x_vals = np.asarray(node.x, dtype=float).reshape(-1)
-                    break
-        if x_vals is not None and len(x_vals) == len(frame):
-            if analysis == "transient":
-                frame.insert(0, "time", x_vals)
-            elif analysis == "ac":
-                frame.insert(0, "frequency", x_vals)
-            else:
-                frame.insert(0, "sweep", x_vals)
-        elif analysis == "dc":
-            frame.insert(0, "sweep", np.arange(len(frame), dtype=float))
-        return frame
-    raise TypeError(f"Unexpected analysis result type: {type(wave)}")
+def _to_result(wave, analysis: str, metadata: dict) -> SimulationResult:
+    columns: dict[str, np.ndarray] = {}
+    units: dict[str, str | None] = {}
+
+    def add(name: str, vector, unit: str | None) -> None:
+        if name in columns:
+            raise ValueError(f"Duplicate ngspice signal or axis name {name!r}")
+        values = np.array(vector)
+        if not values.size:
+            raise KeyError(f"ngspice returned no samples for {name!r} in {analysis} result")
+        if values.ndim != 1 or not np.isfinite(values).all():
+            raise ValueError(f"Invalid ngspice vector {name!r} in {analysis} result")
+        if columns and len(values) != len(next(iter(columns.values()))):
+            raise ValueError(f"ngspice vector {name!r} does not match the {analysis} sample count")
+        columns[name] = values
+        units[name] = unit
+
+    axis = _AXES.get(analysis)
+    if axis is not None:
+        coordinate = getattr(wave, axis, None)
+        if coordinate is None:
+            raise ValueError(f"ngspice {analysis} result has no physical {axis} vector")
+        unit = str(coordinate.prefixed_unit or "") if axis == "sweep" else _AXIS_UNITS[axis]
+        add(axis, coordinate, unit or None)
+
+    for key, node in wave.nodes.items():
+        if axis != "sweep" or node.name.lower() != coordinate.name.lower():
+            add(key.lower(), node, "V")
+    for key, branch in wave.branches.items():
+        # InSpice also classifies i-sweep as a branch and simplifies its name to "".
+        if axis != "sweep" or branch.name != coordinate.name:
+            add(f"i({key.lower()})", branch, "A")
+    for key, vector in wave.internal_parameters.items():
+        parameter = key.lower().partition("[")[2].removesuffix("]")
+        native_unit = getattr(vector, "prefixed_unit", None)
+        unit = _DEVICE_UNITS.get(parameter) or (str(native_unit) if native_unit else None)
+        add(key.lower(), vector, unit)
+    if not columns or (axis is not None and len(columns) == 1):
+        raise ValueError(f"ngspice {analysis} result has no signal vectors")
+    if analysis == "operating_point" and any(len(values) != 1 for values in columns.values()):
+        raise ValueError("ngspice operating point must have one sample per signal")
+
+    metadata.update(axis=axis, units=units)
+    return SimulationResult(pd.DataFrame(columns), analysis, metadata)
 
 
-def _op_to_dataframe(wave) -> pd.DataFrame:
-    rows = {k.lower(): float(v.data[0]) for k, v in wave.nodes.items()}
-    return pd.DataFrame([rows])
+def _transient_args(analysis: Transient) -> dict:
+    return {
+        "step_time": analysis.step_s,
+        "end_time": analysis.stop_s,
+        "start_time": analysis.start_s,
+        "max_time": analysis.max_step_s,
+    }
 
 
 class InSpiceSimulator:
@@ -107,6 +129,8 @@ class InSpiceSimulator:
         bench_params: dict[str, Any],
         model_includes: list[str] | None = None,
         live: LiveViewer | None = None,
+        save_signals: tuple[str, ...] = (),
+        solver_options: SolverOptions | None = None,
     ) -> SimulationResult:
         from InSpice import Simulator
 
@@ -124,65 +148,98 @@ class InSpiceSimulator:
         _attach_models(circuit, models_dir, includes)
         _apply_bf_override(circuit)
 
-        simulator = Simulator.factory(ngspice_shared=shared_ngspice())
-        simulation = simulator.simulation(circuit)
-        meta: dict[str, Any] = {"analysis": analysis}
+        requested = tuple(signal.lower() for signal in save_signals)
+        for signal in requested:
+            if not _SAVE_SIGNAL.fullmatch(signal):
+                raise ValueError(
+                    f"Invalid SPICE save signal {signal!r}; use i(source) or @device[param]"
+                )
+            if isinstance(analysis, AcSweep) and signal.startswith("@"):
+                raise ValueError(
+                    f"AC device parameter {signal!r} may contain DC operating-point data; "
+                    "use a voltage-source current probe for AC"
+                )
 
+        ngspice = shared_ngspice()
+        simulation = Simulator.factory(ngspice_shared=ngspice).simulation(circuit)
+        options = solver_options or SolverOptions()
+        simulation.options(
+            **{
+                name: value
+                for name, value in (
+                    ("reltol", options.relative_tolerance),
+                    ("abstol", options.current_tolerance_a),
+                    ("vntol", options.voltage_tolerance_v),
+                )
+                if value is not None
+            }
+        )
+        if requested:
+            simulation.save_internal_parameters(*requested)
+        meta: dict[str, Any] = {
+            "analysis": analysis,
+            "solver_options": options,
+            "simulator_version": ngspice.ngspice_version,
+        }
+
+        with ngspice.capture_diagnostics() as diagnostics:
+            try:
+                kind, wave = self._execute(simulation, ngspice, analysis, meta, live)
+            except (NameError, KeyError, NotImplementedError, RuntimeError) as exc:
+                detail = "\n".join(diagnostics)
+                raise RuntimeError(
+                    f"ngspice {type(analysis).__name__} failed: {exc}\n{detail}"
+                ) from exc
+        if any(
+            fragment in line.lower()
+            for line in diagnostics
+            for fragment in ("timestep too small", "simulation interrupted", "aborted")
+        ):
+            detail = "\n".join(diagnostics)
+            raise RuntimeError(f"ngspice {kind} did not complete:\n{detail}")
+
+        meta["diagnostics"] = tuple(diagnostics)
+        result = _to_result(wave, kind, meta)
+        for signal in requested:
+            if signal not in result.data.columns:
+                raise KeyError(f"ngspice did not return requested signal {signal!r}")
+        return result
+
+    def _execute(
+        self,
+        simulation,
+        ngspice: StreamingNgSpice,
+        analysis: Analysis,
+        meta: dict,
+        live: LiveViewer | None,
+    ):
         if isinstance(analysis, OperatingPoint):
-            op = simulation.operating_point()
-            frame = _op_to_dataframe(op)
-            return SimulationResult(frame, "operating_point", meta)
-
-        nodes_to_save = _discover_save_nodes(bench_params)
-        if nodes_to_save:
-            simulation.save(*nodes_to_save)
-
+            return "operating_point", simulation.operating_point()
         if isinstance(analysis, DcSweep):
             meta["sweep_source"] = analysis.source
-            src = analysis.source
-            wave = simulation.dc(**{src: slice(analysis.start, analysis.stop, analysis.step)})
-            frame = _wave_to_dataframe(wave, "dc", meta)
-            return SimulationResult(frame, "dc", meta)
-
+            sweep = slice(analysis.start, analysis.stop, analysis.step)
+            return "dc", simulation.dc(**{analysis.source: sweep})
         if isinstance(analysis, Transient):
             if live is not None:
-                return self._run_live_transient(
-                    simulation,
-                    analysis,
-                    meta,
-                    live,
-                )
-            wave = simulation.transient(step_time=analysis.step_s, end_time=analysis.stop_s)
-            frame = _wave_to_dataframe(wave, "transient", meta)
-            return SimulationResult(frame, "transient", meta)
-
+                return "transient", self._run_live_transient(simulation, ngspice, analysis, live)
+            return "transient", simulation.transient(**_transient_args(analysis))
         if isinstance(analysis, AcSweep):
-            wave = simulation.ac(
+            return "ac", simulation.ac(
                 analysis.variation,
                 analysis.points,
                 analysis.start_hz,
                 analysis.stop_hz,
             )
-            frame = _wave_to_dataframe(wave, "ac", meta)
-            return SimulationResult(frame, "ac", meta)
-
         raise ValueError(f"Unknown analysis {analysis!r}")
 
     def _run_live_transient(
         self,
         simulation,
+        ngspice: StreamingNgSpice,
         analysis: Transient,
-        meta: dict[str, Any],
         live: LiveViewer,
-    ) -> SimulationResult:
-        ngspice = shared_ngspice()
-
-        simulation.transient(
-            step_time=analysis.step_s,
-            end_time=analysis.stop_s,
-            run=False,
-        )
-
+    ):
+        simulation.transient(**_transient_args(analysis), run=False)
         trace = LiveTrace(stop_s=analysis.stop_s, options=live.options)
         pacer = Pacer(analysis.stop_s, live.options.duration_s)
         try:
@@ -190,19 +247,14 @@ class InSpiceSimulator:
             ngspice.load_circuit(str(simulation))
             ngspice.start_streaming(trace, pacer)
             live.watch(trace)
-            ngspice.wait_idle()
-        except KeyboardInterrupt:
+            if not ngspice.wait_idle():
+                raise RuntimeError("Timed out waiting for live transient simulation")
+        except BaseException:
             ngspice.halt_if_running()
             raise
         finally:
             ngspice.detach_trace()
         plot_name = ngspice.last_plot
         if plot_name == "const":
-            raise RuntimeError("Live transient simulation failed")
-        wave = ngspice.plot(simulation, plot_name).to_analysis()
-        frame = _wave_to_dataframe(wave, "transient", meta)
-        return SimulationResult(frame, "transient", meta)
-
-
-def _discover_save_nodes(bench_params: dict[str, Any]) -> list[str]:
-    return []
+            raise RuntimeError("Live transient simulation produced no plot")
+        return ngspice.plot(simulation, plot_name).to_analysis()
