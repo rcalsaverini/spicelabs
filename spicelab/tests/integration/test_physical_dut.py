@@ -4,7 +4,7 @@ import builtins
 from runpy import run_path
 
 import pytest
-from skidl.pyspice import B, D, Net, R, V
+from skidl.pyspice import B, D, Net, Q, R, V
 from spicelab.bootstrap import find_electronics_dir
 
 from spicelab import (
@@ -199,3 +199,23 @@ def test_late_physical_parts_cannot_be_omitted_silently():
 
     with pytest.raises(ValueError, match="include physical parts before declaring the DUT"):
         physical_netlist(late_part)
+
+
+@pytest.mark.parametrize(
+    ("attribute", "changed"),
+    [
+        ("ref", "Q_RENAMED"),
+        ("value", "changed nominal value"),
+        ("model", "BC557"),
+    ],
+)
+def test_physical_part_identity_and_attributes_are_stable_after_declaration(attribute, changed):
+    def bench():
+        with circuit_block("stage") as block:
+            transistor = physical_part(Q(model="BC547"), "BC547")
+            transistor.ref = block.ref("Q1")
+        declare_dut("transistor_stage", interfaces={})
+        setattr(transistor, attribute, changed)
+
+    with pytest.raises(ValueError, match=rf"Q1__stage: physical component {attribute} changed"):
+        physical_netlist(bench)

@@ -25,6 +25,26 @@ class DeclaredPart:
     pins: tuple[tuple[str, str, str | None], ...]
     terminal_pins: dict[str, str]
 
+    def validate_current(self, part: Part) -> None:
+        for attribute, actual in _part_attributes(part).items():
+            expected = getattr(self, attribute)
+            if actual != expected:
+                raise ValueError(
+                    f"{self.ref}: physical component {attribute} changed after declaring the DUT "
+                    f"({expected!r} to {actual!r})"
+                )
+
+
+def _part_attributes(part: Part) -> dict[str, str]:
+    value = getattr(part, "value", None)
+    model = getattr(part, "model", None)
+    model_name = getattr(model, "name", model)
+    return {
+        "ref": part.ref,
+        "value": "" if value is None else str(value),
+        "model": "" if model_name is None else str(model_name),
+    }
+
 
 @dataclass(frozen=True)
 class DutDeclaration:
@@ -83,17 +103,14 @@ def declare_dut(name: str, *, interfaces: dict[str, tuple[Net, InterfaceKind]]) 
         if not isinstance(role, tuple):
             raise ValueError(f"{part.ref}: declare the physical DUT before adding bench fixtures")
         key, terminal_pins = role
-        model = getattr(part, "model", None)
         physical_parts[part] = DeclaredPart(
-            ref=part.ref,
             catalog_key=key,
             primitive=getattr(part, "pyspice", {}).get("name"),
-            value=str(getattr(part, "value", "") or ""),
-            model=str(getattr(model, "name", model) or ""),
             pins=tuple(
                 (str(pin.num), str(pin.name), _connected_net_name(pin.net)) for pin in part.pins
             ),
             terminal_pins=terminal_pins,
+            **_part_attributes(part),
         )
     circuit.spicelab_dut = DutDeclaration(
         name, physical_parts, tuple(sorted(external, key=lambda terminal: terminal.name.casefold()))

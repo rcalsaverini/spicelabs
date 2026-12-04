@@ -71,6 +71,8 @@ class SkidlNetlistReader:
             raise ValueError("Physical extraction requires a declared DUT with physical parts")
         if declaration.parts.keys() - set(circuit.parts):
             raise ValueError("A physical component was removed after declaring the DUT")
+        for part, declared in declaration.parts.items():
+            declared.validate_current(part)
 
         components = []
         seen = set()

@@ -58,7 +58,9 @@ Declare the DUT after creating and connecting its physical parts, then
 add any fixtures to the returned nets. The declaration captures the
 physical connectivity at that point. A later fixture alias or wire can
 change simulated connectivity or solver names without rewriting DUT
-connectivity. A new physical part belongs before the declaration.
+connectivity. Establish physical part references, nominal values and model
+names before the declaration as well. Physical extraction rejects any
+later change to those attributes on the SKiDL parts.
 
 Annotate each excluded part with its purpose. Use `STIMULUS` for a drive
 signal, `IDEAL_SOURCE` for an ideal supply or bias, `INSTRUMENT` for
