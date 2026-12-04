@@ -167,7 +167,11 @@ To define a reusable block, put ordinary SKiDL code inside
 `block.net("feedback")` for an internal net. Name siblings distinctly
 (case-insensitive). Use ASCII letters, digits and single underscores in
 names and local roles, starting with a letter. Reserve `__` for generated
-names and keep local roles unique within a block.
+names. Allocate each local reference and net role once per block.
+Duplicate roles are rejected case-insensitively. The build also rejects
+distinct nets that map to the same SPICE node after punctuation normalization
+and case folding. Reuse a net object or connect net segments explicitly to
+share a connection.
 
 Hierarchy uses SKiDL groups. The simulator receives a flat circuit with
 qualified references such as `RDIV_TOP__left__stage` and internal net

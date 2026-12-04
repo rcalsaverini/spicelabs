@@ -3,7 +3,7 @@
 import builtins
 
 import pytest
-from skidl.pyspice import SPICE, Circuit, Net, R
+from skidl.pyspice import SPICE, Circuit, Net, R, V
 from spicelab.adapters.parts_catalog import PartsCatalog
 from spicelab.adapters.skidl_build import build_circuit
 from spicelab.adapters.skidl_circuit import SkidlNetlistReader
@@ -88,3 +88,55 @@ def test_build_restores_caller_name_counters_even_after_failure():
     assert caller.parts == [first, second]
     assert (first.ref, second.ref) == ("R1", "R2")
     assert first_net.name != second_net.name
+
+
+def _driven_nets(first_name, second_name, *, join=False):
+    ground = Net.fetch("0", fixed_name=True)
+    first, second = Net(first_name), Net(second_name)
+    source = V(value=1)
+    source["p"] += first
+    source["n"] += ground
+    load = R(value=1000)
+    load[1] += second
+    load[2] += ground
+    if join:
+        first += second
+    else:
+        second_source = V(value=2)
+        second_source["p"] += second
+        second_source["n"] += ground
+
+
+@pytest.mark.parametrize("names", [("left-ref", "left_ref"), ("Signal", "signal")])
+def test_distinct_nets_cannot_share_a_spice_node(names):
+    with pytest.raises(ValueError, match="SPICE node") as error:
+        build_circuit(lambda: _driven_nets(*names), {})
+    assert all(repr(name) in str(error.value) for name in names)
+
+
+def test_intentionally_connected_segments_may_share_a_spice_node():
+    circuit = build_circuit(lambda: _driven_nets("left-ref", "left_ref", join=True), {})
+    assert circuit.parts[0]["p"].net.is_attached(circuit.parts[1][1].net)
+
+
+@pytest.mark.parametrize(
+    ("kind", "first", "second"),
+    [
+        ("ref", "R1", "R1"),
+        ("ref", "R1", "r1"),
+        ("net", "internal", "internal"),
+        ("net", "internal", "Internal"),
+    ],
+)
+def test_duplicate_local_roles_are_rejected(kind, first, second):
+    def bench():
+        with circuit_block("stage") as block:
+            if kind == "ref":
+                R(value=1000).ref = block.ref(first)
+                R(value=2000).ref = block.ref(second)
+            else:
+                block.net(first)
+                block.net(second)
+
+    with pytest.raises(ValueError, match=f"Duplicate local {kind}"):
+        build_circuit(bench, {})
