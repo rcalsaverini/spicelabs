@@ -227,3 +227,30 @@ def test_accepts_signed_transistor_rating_and_omitted_optional_facts(tmp_path):
     assert "nominal" not in catalog.lookup("transistor")
     assert "polarity" not in catalog.lookup("capacitor")
     assert "physical" not in catalog.lookup("switch")
+
+
+@pytest.mark.parametrize(
+    ("category", "terminals", "physical", "spice", "message"),
+    [
+        ("bjt", '["C", "B", "E"]', 'transistor_type = "PNP"', "", "requires manufacturer"),
+        ("bjt", '["C", "B", "E"]', 'transistor_type = "unknown"', "", "must be NPN or PNP"),
+        ("diode", '["A", "K"]', 'transistor_type = "PNP"', "", "must be NPN or PNP"),
+        (
+            "bjt",
+            '["C", "B", "E"]',
+            PHYSICAL + 'transistor_type = "PNP"',
+            'spice = {name = "BJT", file = "bjt.lib", type = "npn", '
+            'provenance = "generic", source = "test fixture"}',
+            "PNP.*NPN",
+        ),
+    ],
+)
+def test_rejects_invalid_or_contradictory_physical_transistor_type(
+    tmp_path, category, terminals, physical, spice, message
+):
+    with pytest.raises(CatalogError, match=message):
+        load(
+            tmp_path,
+            f'[device]\ncategory = "{category}"\nterminals = {terminals}\n'
+            f"{spice}\n[device.physical]\n{physical}\n",
+        )

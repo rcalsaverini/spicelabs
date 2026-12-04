@@ -7,6 +7,23 @@ from dataclasses import dataclass, field
 import pandas as pd
 
 
+class SimulationError(RuntimeError):
+    """A solver failed to produce a complete result."""
+
+    def __init__(
+        self,
+        message: str,
+        diagnostics: tuple[str, ...] = (),
+        *,
+        converged: bool | None = False,
+        metadata: dict | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.diagnostics = diagnostics
+        self.converged = converged
+        self.metadata = metadata if metadata is not None else {}
+
+
 @dataclass
 class SimulationResult:
     """Tabular waveforms plus metadata."""

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any, Protocol, runtime_checkable
 
@@ -12,6 +12,7 @@ from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, SolverOpt
 from spicelab.domain.live import LiveOptions, LiveTrace
 from spicelab.domain.netlist import Netlist
 from spicelab.domain.results import BreadboardPlan, SimulationResult
+from spicelab.domain.tolerance import DeviceParameter
 
 Bench = Callable[..., None]
 MeasureFn = Callable[[SimulationResult], float]
@@ -37,6 +38,7 @@ class Simulator(Protocol):
         live: LiveViewer | None = None,
         save_signals: tuple[str, ...] = (),
         solver_options: SolverOptions | None = None,
+        device_parameters: Mapping[DeviceParameter, float] | None = None,
     ) -> SimulationResult: ...
 
 

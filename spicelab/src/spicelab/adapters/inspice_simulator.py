@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import re
 import sys
+from collections.abc import Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import pandas as pd
 
+from spicelab.adapters.device_variation import apply_device_variation
 from spicelab.adapters.ngspice_env import ensure_spice_sandbox_env
 from spicelab.adapters.ngspice_live import StreamingNgSpice, shared_ngspice
 from spicelab.adapters.skidl_build import build_circuit
@@ -18,8 +20,8 @@ from spicelab.domain.live import LiveTrace, Pacer
 if TYPE_CHECKING:
     from spicelab.ports import LiveViewer
 from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, SolverOptions, Transient
-from spicelab.domain.results import SimulationResult
-from spicelab.domain.tolerance import trial_transistor_bf
+from spicelab.domain.results import SimulationError, SimulationResult
+from spicelab.domain.tolerance import DeviceParameter
 from spicelab.ports import Bench
 
 Analysis = OperatingPoint | DcSweep | AcSweep | Transient
@@ -27,16 +29,10 @@ Analysis = OperatingPoint | DcSweep | AcSweep | Transient
 
 def _attach_models(circuit, models_dir: Path, includes: list[str]) -> None:
     for name in includes:
-        path = models_dir / name
+        path = (models_dir / name).resolve()
         if not path.is_file():
             raise FileNotFoundError(f"SPICE model include not found: {path}")
-        circuit.include(str(path.resolve()))
-
-
-def _apply_bf_override(circuit) -> None:
-    bf = trial_transistor_bf()
-    if bf is not None and hasattr(circuit, "parameter"):
-        circuit.parameter("BC547_BF", str(bf))
+        circuit.include(str(path))
 
 
 _AXES = {"transient": "time", "ac": "frequency", "dc": "sweep"}
@@ -140,10 +136,12 @@ def _validate_coverage(result: SimulationResult, analysis: Analysis) -> None:
 
     if not complete:
         detail = "\n".join(result.metadata["diagnostics"])
-        raise RuntimeError(
+        raise SimulationError(
             f"ngspice {result.analysis} did not complete the requested {axis_name} range "
             f"for {analysis!r} (returned {len(axis)} samples, {axis[0]:g} to {axis[-1]:g})"
-            + (f"\n{detail}" if detail else "")
+            + (f"\n{detail}" if detail else ""),
+            result.metadata["diagnostics"],
+            metadata=result.metadata,
         )
 
 
@@ -193,6 +191,7 @@ class InSpiceSimulator:
         live: LiveViewer | None = None,
         save_signals: tuple[str, ...] = (),
         solver_options: SolverOptions | None = None,
+        device_parameters: Mapping[DeviceParameter, float] | None = None,
     ) -> SimulationResult:
         from InSpice import Simulator
         from skidl import SPICE
@@ -209,7 +208,11 @@ class InSpiceSimulator:
 
         circuit = build_circuit(bench, bench_params).generate_netlist(tool=SPICE, do_backup=False)
         _attach_models(circuit, models_dir, includes)
-        _apply_bf_override(circuit)
+        model_configuration = (
+            apply_device_variation(circuit, device_parameters, list(circuit.includes), models_dir)
+            if device_parameters is not None
+            else None
+        )
 
         requested = tuple(signal.lower() for signal in save_signals)
         for signal in requested:
@@ -245,13 +248,18 @@ class InSpiceSimulator:
             "simulator_version": ngspice.ngspice_version,
         }
 
+        if model_configuration is not None:
+            meta["model_configuration"] = model_configuration
+
         with ngspice.capture_diagnostics() as diagnostics:
             try:
                 kind, wave = self._execute(simulation, ngspice, analysis, meta, live)
             except (NameError, KeyError, NotImplementedError, RuntimeError) as exc:
                 detail = "\n".join(diagnostics)
-                raise RuntimeError(
-                    f"ngspice {type(analysis).__name__} failed: {exc}\n{detail}"
+                raise SimulationError(
+                    f"ngspice {type(analysis).__name__} failed: {exc}\n{detail}",
+                    tuple(diagnostics),
+                    metadata=meta,
                 ) from exc
         if any(
             fragment in line.lower()
@@ -259,14 +267,23 @@ class InSpiceSimulator:
             for fragment in ("timestep too small", "simulation interrupted", "aborted")
         ):
             detail = "\n".join(diagnostics)
-            raise RuntimeError(f"ngspice {kind} did not complete:\n{detail}")
+            raise SimulationError(
+                f"ngspice {kind} did not complete:\n{detail}", tuple(diagnostics), metadata=meta
+            )
 
         meta["diagnostics"] = tuple(diagnostics)
-        result = _to_result(wave, kind, meta)
-        _validate_coverage(result, analysis)
-        for signal in requested:
-            if signal not in result.data.columns:
-                raise KeyError(f"ngspice did not return requested signal {signal!r}")
+        try:
+            result = _to_result(wave, kind, meta)
+            _validate_coverage(result, analysis)
+            for signal in requested:
+                if signal not in result.data.columns:
+                    raise KeyError(f"ngspice did not return requested signal {signal!r}")
+        except (ValueError, KeyError) as exc:
+            if model_configuration is None:
+                raise
+            raise SimulationError(
+                str(exc), tuple(diagnostics), converged=None, metadata=meta
+            ) from exc
         return result
 
     def _execute(

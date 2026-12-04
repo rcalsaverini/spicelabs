@@ -8,7 +8,7 @@ from spicelab.adapters.parts_catalog import PartsCatalog
 from spicelab.adapters.skidl_build import build_circuit
 from spicelab.adapters.skidl_circuit import SkidlNetlistReader
 
-from spicelab import circuit_block
+from spicelab import circuit_block, declare_dut, physical_part
 
 
 def _bench(*, order=("left", "right")):
@@ -16,10 +16,11 @@ def _bench(*, order=("left", "right")):
     for name in order:
         with circuit_block(name), circuit_block("stage") as block:
             private = block.net("internal")
-            resistor = R(value=1000)
+            resistor = physical_part(R(value=1000), "axial-resistor")
             resistor.ref = block.ref("R1")
             resistor[1] += private
             resistor[2] += ground
+    declare_dut("nested", interfaces={})
 
 
 def _signature(circuit):
@@ -45,11 +46,15 @@ def test_nested_named_scope_survives_order_and_build_changes(tmp_path):
     assert str(third.generate_netlist(tool=SPICE, do_backup=False)) == first_netlist
     assert builtins.default_circuit is before
 
+    (tmp_path / "parts.toml").write_text(
+        '[axial-resistor]\ncategory = "axial_resistor"\nterminals = ["1", "2"]\n',
+        encoding="utf-8",
+    )
     reader = SkidlNetlistReader(PartsCatalog(tmp_path))
     physical = reader.read(_bench, models_dir=tmp_path, bench_params={})
-    assert {part.ref: tuple(part.pins.values()) for part in physical.components} == {
-        "R1__left__stage": ("left__stage__internal", "GND"),
-        "R1__right__stage": ("right__stage__internal", "GND"),
+    assert {part.ref: tuple(part.terminals.values()) for part in physical.components} == {
+        "R1__left__stage": ("left__stage__internal", "0"),
+        "R1__right__stage": ("right__stage__internal", "0"),
     }
     assert builtins.default_circuit is before
 

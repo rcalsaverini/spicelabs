@@ -7,7 +7,7 @@ from circuits.comparator import comparator
 from circuits.voltage_divider import voltage_divider
 from skidl.pyspice import Net, V
 
-from spicelab import DcSweep, measure, monte_carlo, simulate
+from spicelab import DcSweep, measure, monte_carlo, simulate, tolerance
 
 
 def comparator_bench(*, v_ref=3.0, vcc=5.0, r_top=10e3, r_bottom=10e3):
@@ -56,8 +56,19 @@ def test_monte_carlo_threshold_window():
         measure_threshold,
         trials=30,
         seed=7,
+        uncertainty=tolerance.Uncertainty(
+            variables={
+                "top": tolerance.Uniform(9500, 10500, "Explicit uniform test assumption"),
+                "bottom": tolerance.Uniform(9500, 10500, "Explicit uniform test assumption"),
+            },
+            bench={"r_top": "top", "r_bottom": "bottom"},
+        ),
         vcc=vcc,
     )
     low, high = 2.2, 2.8
     fraction = ((frame["measurement"] >= low) & (frame["measurement"] <= high)).mean()
     assert fraction >= 0.7
+    assert frame["status"].eq("ok").all()
+    for row in frame.itertuples():
+        top, bottom = row.samples["top"], row.samples["bottom"]
+        assert row.measurement == pytest.approx(vcc * bottom / (top + bottom), abs=0.05)
