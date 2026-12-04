@@ -1,10 +1,15 @@
 """Analytical reference circuits evaluated by the real ngspice adapter."""
 
+from types import SimpleNamespace
+
 import numpy as np
 import pandas as pd
 import pytest
 from skidl.pyspice import C, I, L, Net, R, V, gnd
 from spicelab.adapters.fs_reporter import FsReporter
+from spicelab.adapters.inspice_simulator import InSpiceSimulator
+from spicelab.bootstrap import find_electronics_dir
+from spicelab.domain.live import LiveOptions
 
 from spicelab import (
     AcSweep,
@@ -29,8 +34,15 @@ def _series_bench(*, drive="DC 2 AC 1", load="capacitor"):
     resistor = R(value=1000)
     resistor.ref = "R1"
     resistor[1] += vin
-    resistor[2] += out
-    if load == "capacitor":
+    if load == "rlc":
+        midpoint = Net("MID")
+        resistor[2] += midpoint
+        inductor = L(value=1e-2)
+        inductor[1] += midpoint
+        inductor[2] += out
+    else:
+        resistor[2] += out
+    if load in ("capacitor", "rlc"):
         element = C(value=1e-6)
     elif load == "inductor":
         element = L(value=1e-2)
@@ -142,3 +154,67 @@ def test_missing_model_and_signals_report_names():
 def test_solver_failure_reports_backend_diagnostic():
     with pytest.raises(RuntimeError, match="(?i)vabsent"):
         simulate(_series_bench, DcSweep("VABSENT", 0, 1, 0.1))
+
+
+def test_rlc_ac_matches_series_transfer_function():
+    analysis = AcSweep("lin", 5, 500, 2500)
+    result = simulate(_series_bench, analysis, load="rlc")
+    omega = 2 * np.pi * result["frequency"]
+    z_cap = 1 / (1j * omega * 1e-6)
+    total = 1000 + 1j * omega * 1e-2 + z_cap
+    np.testing.assert_allclose(result["frequency"], np.linspace(500, 2500, 5))
+    np.testing.assert_allclose(result["out"], z_cap / total, rtol=1e-7)
+
+
+def test_explicit_source_current_save_keeps_default_voltages():
+    result = simulate(_series_bench, OperatingPoint(), load="resistor", save_signals=("i(V1)",))
+    assert result["i(v1)"].iloc[0] == pytest.approx(-1e-3)
+    assert result["out"].iloc[0] == pytest.approx(1)
+
+
+def test_ac_rejects_device_parameters_that_could_contain_dc_bias():
+    with pytest.raises(ValueError, match=r"AC device parameter .*DC operating-point"):
+        simulate(_series_bench, AcSweep(), save_signals=("@r1[i]",))
+
+
+class _SilentViewer:
+    options = LiveOptions(duration_s=0)
+
+    def watch(self, trace):
+        pass
+
+
+@pytest.mark.parametrize("live", [False, True], ids=["batch", "live"])
+def test_transient_rejects_finite_partial_solver_plot(monkeypatch, live):
+    execute = InSpiceSimulator._execute
+
+    def truncate(self, *args):
+        kind, wave = execute(self, *args)
+        # Exercise the result path with real solver vectors cut short and no abort message.
+        return kind, SimpleNamespace(
+            time=np.asarray(wave.time)[:-8],
+            **{
+                group: {
+                    key: np.asarray(vector)[:-8] for key, vector in getattr(wave, group).items()
+                }
+                for group in ("nodes", "branches", "internal_parameters")
+            },
+        )
+
+    monkeypatch.setattr(InSpiceSimulator, "_execute", truncate)
+    with pytest.raises(RuntimeError, match="did not complete the requested time range"):
+        simulator = InSpiceSimulator(find_electronics_dir())
+        simulator.run(
+            _series_bench,
+            Transient(1e-5, 5e-3),
+            models_dir=simulator.models_dir,
+            bench_params={},
+            live=_SilentViewer() if live else None,
+        )
+
+
+def test_sweeps_allow_stops_between_grid_points():
+    dc = simulate(_series_bench, DcSweep("V1", 1, 0, -0.3))
+    np.testing.assert_allclose(dc["sweep"], [1, 0.7, 0.4, 0.1])
+    ac = simulate(_series_bench, AcSweep("oct", 2, 10, 45))
+    np.testing.assert_allclose(ac["frequency"], [10, 10 * 2**0.5, 20, 20 * 2**0.5, 40])

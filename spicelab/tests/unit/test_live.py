@@ -52,3 +52,9 @@ def test_pacer_skips_when_requested_or_zero_duration():
     pacer = Pacer(stop_s=1.0, duration_s=0.0, clock=lambda: 0.0, sleep=fake_sleep)
     pacer.pace(0.5, skip=False)
     assert sleeps == []
+
+
+def test_trace_filters_nonvoltage_solver_vectors():
+    trace = LiveTrace(stop_s=1, options=LiveOptions())
+    trace.append(0.0, {"vn": 1.0, "vsrc#branch": 0.1, "i(v1)": 0.1, "@r1[p]": 0.01})
+    assert trace.snapshot()[1] == {"vn": [1.0]}

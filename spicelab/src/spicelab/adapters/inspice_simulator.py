@@ -103,6 +103,70 @@ def _to_result(wave, analysis: str, metadata: dict) -> SimulationResult:
     return SimulationResult(pd.DataFrame(columns), analysis, metadata)
 
 
+def _validate_coverage(result: SimulationResult, analysis: Analysis) -> None:
+    axis_name = result.metadata["axis"]
+    if axis_name is None:
+        return
+    axis = result.data[axis_name].to_numpy()
+
+    if isinstance(analysis, Transient):
+        tolerance = 64 * np.finfo(float).eps * max(abs(analysis.start_s), abs(analysis.stop_s))
+        complete = (
+            axis[0] >= analysis.start_s - tolerance
+            and abs(axis[-1] - analysis.stop_s) <= tolerance
+            and np.all(np.diff(axis) >= 0)
+        )
+        if analysis.max_step_s is not None:
+            complete = complete and axis[0] <= analysis.start_s + analysis.max_step_s + tolerance
+    elif isinstance(analysis, DcSweep):
+        # ngspice stops at the last grid point inside the requested interval.
+        intervals = (analysis.stop - analysis.start) / analysis.step
+        count = _grid_count(intervals)
+        offsets = (axis - analysis.start) / analysis.step
+        complete = len(axis) == count and _matches_grid(offsets)
+    else:
+        assert isinstance(analysis, AcSweep)
+        if analysis.variation.lower() == "lin":
+            count = analysis.points
+            if count == 1 or analysis.start_hz == analysis.stop_hz:
+                complete = len(axis) == 1 and np.isclose(
+                    axis[0], analysis.start_hz, rtol=1e-10, atol=0
+                )
+            else:
+                step = (analysis.stop_hz - analysis.start_hz) / (count - 1)
+                offsets = (axis - analysis.start_hz) / step
+                complete = len(axis) == count and _matches_grid(offsets)
+        else:
+            base = 2 if analysis.variation.lower() == "oct" else 10
+            if np.any(axis <= 0):
+                complete = False
+            else:
+                scale = analysis.points / np.log(base)
+                start = np.log(analysis.start_hz)
+                count = _grid_count(scale * (np.log(analysis.stop_hz) - start))
+                offsets = scale * (np.log(axis) - start)
+                complete = len(axis) == count and _matches_grid(offsets)
+
+    if not complete:
+        detail = "\n".join(result.metadata["diagnostics"])
+        raise RuntimeError(
+            f"ngspice {result.analysis} did not complete the requested {axis_name} range "
+            f"for {analysis!r} (returned {len(axis)} samples, {axis[0]:g} to {axis[-1]:g})"
+            + (f"\n{detail}" if detail else "")
+        )
+
+
+def _grid_count(intervals: float) -> int:
+    # Allow roundoff at an integer endpoint without accepting an extra grid step.
+    tolerance = min(1e-6, 64 * np.finfo(float).eps * max(1, abs(intervals)))
+    return int(np.floor(intervals + tolerance)) + 1
+
+
+def _matches_grid(offsets: np.ndarray) -> bool:
+    # Check normalized coordinates so the rounding allowance is a fraction of a grid step.
+    return bool(np.allclose(offsets, np.arange(len(offsets)), rtol=0, atol=1e-6))
+
+
 def _transient_args(analysis: Transient) -> dict:
     return {
         "step_time": analysis.step_s,
@@ -200,6 +264,7 @@ class InSpiceSimulator:
 
         meta["diagnostics"] = tuple(diagnostics)
         result = _to_result(wave, kind, meta)
+        _validate_coverage(result, analysis)
         for signal in requested:
             if signal not in result.data.columns:
                 raise KeyError(f"ngspice did not return requested signal {signal!r}")

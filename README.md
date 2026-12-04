@@ -164,7 +164,19 @@ voltage_tolerance_v=...)` via the `solver_options` argument to override
 ngspice's RELTOL, ABSTOL and VNTOL. Unset fields leave backend defaults in
 effect. `Transient(start_s=..., max_step_s=..., ...)` configures the output
 start and the maximum integration step in seconds for both batch and live
-runs. Result metadata records the analysis, requested solver options,
+runs. A transient must reach its requested end time. DC and AC sweeps must
+cover their requested sample grid. When a sweep stop falls between grid
+points, the last point inside the requested range is expected. Some
+ngspice versions return only one sample for a two-point linear AC sweep.
+The adapter reports such a result as incomplete.
+
+`time_plot`, `stacked_time_plot` and the live scope are voltage views.
+The static helpers reject current and device vectors and require callers
+to project complex voltages explicitly before plotting. Use a real-valued
+voltage projection in the voltage view and a plot with the appropriate
+units for phase, current or power. The live scope omits non-voltage vectors.
+
+Result metadata records the analysis, requested solver options,
 ngspice version and captured diagnostics. Missing model includes and
 solver failures raise with diagnostic context. These results describe
 the simulated circuit under its model assumptions.

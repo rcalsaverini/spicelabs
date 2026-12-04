@@ -61,10 +61,13 @@ def _rc_bench(*, r_ohm=10e3, c_f=100e-9):
 
 
 @pytest.mark.integration
-def test_live_transient_matches_batch():
+@pytest.mark.parametrize(
+    "analysis",
+    [Transient(2e-6, 0.02), Transient(2e-6, 0.02, start_s=1e-3, max_step_s=5e-6)],
+)
+def test_live_transient_matches_batch(analysis):
     electronics = find_electronics_dir()
     sim = InSpiceSimulator(electronics)
-    analysis = Transient(step_s=2e-6, stop_s=0.02)
     params = {"r_ohm": 10e3, "c_f": 100e-9}
 
     viewer = RecordingViewer()
@@ -87,6 +90,12 @@ def test_live_transient_matches_batch():
     assert len(viewer.snapshots) >= 3
     lengths = [len(s[0]) for s in viewer.snapshots]
     assert lengths[-1] > lengths[0]
+
+    time = live["time"].to_numpy()
+    np.testing.assert_array_equal(time, batch["time"])
+    assert time[0] >= analysis.start_s
+    if analysis.max_step_s is not None:
+        assert np.diff(time).max() <= analysis.max_step_s + 1e-12
 
     np.testing.assert_allclose(
         live.data["vout"].to_numpy(),
