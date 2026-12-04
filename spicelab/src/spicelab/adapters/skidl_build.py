@@ -27,13 +27,13 @@ def build_circuit(bench: Bench, bench_params: dict[str, Any]) -> Circuit:
         with Circuit(no_files=True) as circuit:
             bench(**bench_params)
             circuit.merge_net_names()
-            _validate_spice_nodes(circuit)
+            validate_spice_nodes(circuit)
         return circuit
     finally:
         utilities.name_heap, utilities.prefix_counts = names, counts
 
 
-def _validate_spice_nodes(circuit: Circuit) -> None:
+def validate_spice_nodes(circuit: Circuit) -> None:
     """Reject distinct electrical nets that SPICE would treat as one node."""
     names: dict[str, str] = {}
     visited: set[int] = set()

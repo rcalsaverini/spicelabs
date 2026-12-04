@@ -85,10 +85,10 @@ Hypothesis, Monte Carlo, and regression coverage. The top-level pytest
 command runs both suites. GitHub Actions runs these checks by suite on Linux
 and macOS and checks that the headless experiments produce nonempty files.
 
-Look for `waveform.csv` and `charging.png` under
-`electronics/out/capacitor_charging/`, and `dc_response.png` and
-`breadboard.txt` under `electronics/out/comparator_response/`. The comparator
-also writes `breadboard.svg` when supported by the layout backend.
+Look for `waveform.csv`, `charging.png` and `breadboard.txt` under
+`electronics/out/capacitor_charging/`. The RC experiment also writes
+`breadboard.svg` when supported by the layout backend. The behavioral
+comparator writes `electronics/out/comparator_response/dc_response.png`.
 Unset `MPLBACKEND` in a graphical session to use the interactive scope.
 
 ## CLI
@@ -120,7 +120,7 @@ uv run spicelab run capacitor_charging --live --live-seconds 10 --signals vout,v
 ## Working slice
 
 - Blocks: `voltage_divider`, `comparator`, `logic_nand` (DTL NAND with BC547 + 1N4148)
-- Experiments: `capacitor_charging`, `comparator_response` (includes breadboard layout), `logic_nand_squares` (square inputs 0°/90°/180° apart)
+- Experiments: `capacitor_charging` (includes a physical RC breadboard preview), `comparator_response`, `logic_nand_squares` (square inputs 0°/90°/180° apart)
 - Tests: unit, integration, property, Monte Carlo, regression examples
 
 Unwritten 555-related files are intentionally absent (no empty stubs).
@@ -188,6 +188,15 @@ SKiDL circuit. Treat net and part objects as local to that build, and
 retain stable names when referring to components across builds. These
 operations are intended for sequential use because SKiDL and ngspice
 maintain process-wide state.
+
+## Physical DUTs
+
+Use `physical_part` and `declare_dut` to record the circuit intended for
+assembly. Add simulation sources, instruments and external loads afterward
+with `simulation_part`. Extract the same physical graph with
+`physical_netlist` from the DUT builder or a bench that uses it.
+See the [physical netlist contract](docs/physical-netlist.md) for interface
+roles, catalog binding, logical terminal mapping and migration details.
 
 ## Simulation results and signals
 

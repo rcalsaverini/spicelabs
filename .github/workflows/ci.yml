@@ -44,4 +44,4 @@ jobs:
           test -s electronics/out/capacitor_charging/waveform.csv
           test -s electronics/out/capacitor_charging/charging.png
           test -s electronics/out/comparator_response/dc_response.png
-          test -s electronics/out/comparator_response/breadboard.txt
+          test -s electronics/out/capacitor_charging/breadboard.txt

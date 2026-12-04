@@ -5,40 +5,31 @@ from __future__ import annotations
 import json
 
 import bblayout
-from bblayout.footprints import DIP, Inline, TwoLead
+from bblayout.footprints import TwoLead
 
-from spicelab.domain.netlist import Component, Netlist
+from spicelab.domain.netlist import Netlist
 from spicelab.domain.results import BreadboardPlan
 
-
-def _footprint_for(comp: Component):
-    pins = list(comp.pins.keys())
-    if comp.package in ("TO-92", "TO92"):
-        return Inline(rows=1, cols=3, pin_labels=comp.pin_labels or None)
-    if comp.kind in ("resistor", "capacitor", "inductor", "diode", "led"):
-        return TwoLead()
-    if comp.package.startswith("DIP"):
-        count = len(pins)
-        return DIP(pins=count)
-    if len(pins) <= 2:
-        return TwoLead()
-    return Inline(rows=1, cols=max(len(pins), 3))
+_TWO_LEAD_KINDS = {"axial_resistor": "resistor", "nonpolar_capacitor": "capacitor"}
 
 
 class BblayoutPlanner:
     def plan(self, netlist: Netlist, *, board: str) -> BreadboardPlan:
         schematic = bblayout.Schematic(name=netlist.name)
         for comp in netlist.components:
-            fp = _footprint_for(comp)
+            kind = _TWO_LEAD_KINDS.get(comp.category)
+            if kind is None or comp.terminals.keys() != {"1", "2"}:
+                raise ValueError(
+                    f"{comp.ref}: the current planner supports only two-lead R/C parts"
+                )
             schematic.add(
                 bblayout.Component(
                     ref=comp.ref,
-                    footprint=fp,
-                    pins=comp.pins,
-                    kind=comp.kind,
+                    footprint=TwoLead(),
+                    pins=comp.terminals,
+                    kind=kind,
                     value=comp.value,
-                    part=comp.model or comp.kind,
-                    pin_labels=comp.pin_labels,
+                    part=comp.catalog_key,
                 )
             )
         layout = bblayout.auto_layout(schematic, board or "half")
