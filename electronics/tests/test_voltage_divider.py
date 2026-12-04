@@ -10,7 +10,7 @@ from circuits.comparator import comparator
 from circuits.voltage_divider import voltage_divider
 from hypothesis import given, settings
 from hypothesis import strategies as st
-from skidl.pyspice import Net, V, gnd
+from skidl.pyspice import Net, V
 
 from spicelab import DcSweep, Transient, measure, simulate, testing
 
@@ -18,6 +18,7 @@ BASE = Path(__file__).parent / "baselines"
 
 
 def divider_bench(*, r_top=10e3, r_bottom=10e3, vcc=5.0):
+    gnd = Net.fetch("0", fixed_name=True)
     vin = Net("VIN")
     vref = Net("VREF")
     out = Net("OUT")
@@ -59,6 +60,7 @@ def test_rc_time_increases_with_capacitance(c_f: float):
     from skidl.pyspice import C, R
 
     def rc_bench(*, capacitance):
+        gnd = Net.fetch("0", fixed_name=True)
         vin = Net("VIN")
         node = Net("VCAP")
         vsrc = V()

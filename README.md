@@ -125,6 +125,66 @@ uv run spicelab run capacitor_charging --live --live-seconds 10 --signals vout,v
 
 Unwritten 555-related files are intentionally absent (no empty stubs).
 
+## Composing circuit blocks
+
+Create the bench's SKiDL parts and nets inside the bench function. Resolve
+SPICE ground with `Net.fetch("0", fixed_name=True)` inside each bench. If an
+existing bench imports `skidl.pyspice.gnd`, replace that import with the
+local lookup. The global ground object belongs to the circuit that was
+active when SKiDL loaded it.
+
+The divider, behavioral comparator and NAND accept an optional keyword
+`name`. Pass a SKiDL net for every external terminal. Pass the same net
+object wherever you intend to share a connection.
+
+```python
+from circuits.voltage_divider import voltage_divider
+from skidl.pyspice import Net, V
+
+from spicelab import OperatingPoint, circuit_block, simulate
+
+
+def bench():
+    ground = Net.fetch("0", fixed_name=True)
+    supply = Net("SUPPLY")
+    source = V(value=6)
+    source["p"] += supply
+    source["n"] += ground
+
+    with circuit_block("left"):
+        voltage_divider(supply, Net("LEFT_OUT"), ground, name="stage")
+    with circuit_block("right"):
+        voltage_divider(supply, Net("RIGHT_OUT"), ground, name="stage", r_top=30e3, r_bottom=10e3)
+
+
+result = simulate(bench, OperatingPoint())
+print(result["left_out"].iloc[0], result["right_out"].iloc[0])  # 3.0, 1.5
+```
+
+To define a reusable block, put ordinary SKiDL code inside
+`with circuit_block(name, default="my_block") as block`. Use
+`block.ref("R1")` for the instance's resistor reference and
+`block.net("feedback")` for an internal net. Name siblings distinctly
+(case-insensitive). Use ASCII letters, digits and single underscores in
+names and local roles, starting with a letter. Reserve `__` for generated
+names and keep local roles unique within a block.
+
+Hierarchy uses SKiDL groups. The simulator receives a flat circuit with
+qualified references such as `RDIV_TOP__left__stage` and internal net
+names such as `left__stage__feedback`. The same names are available to the
+netlist reader and to simulation probes, for example
+`save_signals=("@rdiv_top__left__stage[i]",)`. With explicit names, those
+identities are independent of sibling construction order. When you omit
+`name`, SKiDL numbers groups in construction order (for example,
+`divider1`, `divider2`). Update any probes that used the old fixed
+component references or NAND internal net names.
+
+Simulation and connectivity inspection each invoke the bench in a fresh
+SKiDL circuit. Treat net and part objects as local to that build, and
+retain stable names when referring to components across builds. These
+operations are intended for sequential use because SKiDL and ngspice
+maintain process-wide state.
+
 ## Simulation results and signals
 
 `simulate(bench, analysis, **bench_params)` returns a `SimulationResult` with a

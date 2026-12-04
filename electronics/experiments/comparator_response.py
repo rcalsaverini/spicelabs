@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from circuits.comparator import comparator
 from circuits.voltage_divider import voltage_divider
-from skidl.pyspice import Net, V, gnd
+from skidl.pyspice import Net, V
 
 from spicelab import DcSweep, breadboard, plots, save_figure, save_text, simulate
 
@@ -12,6 +12,7 @@ RUN = "comparator_response"
 
 
 def bench(*, v_ref=3.0, vcc=5.0):
+    gnd = Net.fetch("0", fixed_name=True)
     vin = Net("VIN")
     vref = Net("VREF")
     out = Net("OUT")

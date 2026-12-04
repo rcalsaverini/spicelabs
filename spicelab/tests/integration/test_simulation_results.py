@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 import pytest
-from skidl.pyspice import C, I, L, Net, R, V, gnd
+from skidl.pyspice import C, I, L, Net, R, V
 from spicelab.adapters.fs_reporter import FsReporter
 from spicelab.adapters.inspice_simulator import InSpiceSimulator
 from spicelab.bootstrap import find_electronics_dir
@@ -26,6 +26,7 @@ pytestmark = pytest.mark.integration
 
 
 def _series_bench(*, drive="DC 2 AC 1", load="capacitor"):
+    gnd = Net.fetch("0", fixed_name=True)
     vin, out = Net("VIN"), Net("OUT")
     source = V(value=drive)
     source.ref = "V1"
@@ -125,6 +126,7 @@ def test_dc_voltage_sweep_preserves_signed_coordinates():
 
 def test_dc_current_sweep_uses_amperes():
     def current_bench():
+        gnd = Net.fetch("0", fixed_name=True)
         out = Net("OUT")
         current = I(value=0)
         current.ref = "I1"
