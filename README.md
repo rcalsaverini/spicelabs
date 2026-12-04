@@ -259,9 +259,11 @@ for API examples, units, windowing rules and conditions for valid results.
 See the [component catalog contract](docs/component-catalog.md) for model provenance,
 physical variants, and pin metadata.
 
-## Monte Carlo and transistor gain
+## Statistical experiments
 
-Resistor values use `tol(nominal, tolerance)` during trials. For per-trial **BC547** gain, `bc547.lib` defines `.param BC547_BF=350` and `Bf=BC547_BF`. During Monte Carlo, spicelab sets `BC547_BF` on the InSpice circuit via `.param` before each run. Blocks that do not instantiate `BC547` are unaffected; gain sweeps apply when you add those devices and include `bc547.lib`.
+Use [statistical experiments](docs/statistical-experiments.md) for explicit
+uncertainty distributions, stable per-device variation, reproducible trials,
+empirical yield, and sensitivity.
 
 ## Licensing note
 

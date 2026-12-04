@@ -8,10 +8,9 @@ from spicelab import testing
 from spicelab.adapters import plots as plots
 from spicelab.adapters.skidl_build import circuit_block
 from spicelab.bootstrap import get_bootstrap
-from spicelab.domain import measure
+from spicelab.domain import measure, statistics, tolerance
 from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, SolverOptions, Transient
 from spicelab.domain.results import BreadboardPlan, SimulationResult
-from spicelab.domain.tolerance import tol
 
 _b = get_bootstrap()
 
@@ -58,5 +57,6 @@ __all__ = [
     "save_text",
     "simulate",
     "testing",
-    "tol",
+    "statistics",
+    "tolerance",
 ]

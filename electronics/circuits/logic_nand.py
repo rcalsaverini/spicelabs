@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from skidl.pyspice import D, Q, R
 
-from spicelab import circuit_block, tol
+from spicelab import circuit_block
 
 
 def rtl_nand(in_a, in_b, out, vcc, gnd, *, name=None, r_pullup=4.7e3, r_bus=3.3e3, r_base=15e3):
@@ -14,17 +14,17 @@ def rtl_nand(in_a, in_b, out, vcc, gnd, *, name=None, r_pullup=4.7e3, r_bus=3.3e
     turns the BC547 on only when both inputs are high.
     """
     with circuit_block(name, default="nand") as block:
-        pullup = R(value=tol(r_pullup, 0.05))
+        pullup = R(value=r_pullup)
         pullup.ref = block.ref("RNAND_PU")
         pullup[1] += vcc
         pullup[2] += out
 
         and_node = block.net("bus")
-        bus_pull = R(value=tol(r_bus, 0.05))
+        bus_pull = R(value=r_bus)
         bus_pull.ref = block.ref("RNAND_BUS")
         bus_pull[1] += vcc
         bus_pull[2] += and_node
-        rb = R(value=tol(22e3, 0.05))
+        rb = R(value=22e3)
         rb.ref = block.ref("RNAND_RB")
         rb[1] += and_node
         rb[2] += gnd
@@ -37,7 +37,7 @@ def rtl_nand(in_a, in_b, out, vcc, gnd, *, name=None, r_pullup=4.7e3, r_bus=3.3e
             diode["p"] += and_node
 
         base = block.net("base")
-        bias = R(value=tol(r_base, 0.05))
+        bias = R(value=r_base)
         bias.ref = block.ref("RQ1_BIAS")
         bias[1] += and_node
         bias[2] += base
