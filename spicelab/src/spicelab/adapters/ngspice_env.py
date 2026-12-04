@@ -138,21 +138,6 @@ def _refresh_ngspice_shared_platform() -> None:
     NgSpiceShared.setup_platform()
 
 
-def reset_skidl() -> None:
-    """Reset SKiDL's default circuit without leaving output files in the cwd.
-
-    SKiDL writes ``<script>.net``, ``<script>_sklib.py``, ``<script>.log`` and
-    ``<script>.erc`` next to wherever the process was started. ``reset()`` turns
-    file output back on, so the flag has to be set again after every reset.
-    """
-    import builtins
-
-    from skidl.pyspice import reset
-
-    reset()
-    builtins.default_circuit.no_files = True
-
-
 def brew_prefix(pkg: str) -> Path | None:
     try:
         out = subprocess.check_output(
@@ -252,33 +237,27 @@ def doctor_check() -> NgspiceStatus:
         inspice_ver = None
     if lib is not None:
         try:
-            import builtins
-
-            from skidl import SPICE
-            from skidl.pyspice import R as SkR
-            from skidl.pyspice import V, gnd
-
-            reset_skidl()
-            n1 = __import__("skidl.pyspice", fromlist=["Net"]).Net("N1")
-            v = V()
-            v.ref = "V1"
-            v.value = 1
-            v["p"] += n1
-            v["n"] += gnd
-            r = SkR(value="1")
-            r.ref = "R1"
-            r[1] += n1
-            r[2] += gnd
-            py_circ = builtins.default_circuit.generate_netlist(tool=SPICE)
             from InSpice import Simulator
+            from skidl.pyspice import SPICE, Net, R, V
 
             from spicelab.adapters.ngspice_live import shared_ngspice
+            from spicelab.adapters.skidl_build import build_circuit
 
+            def bench():
+                n1 = Net("N1")
+                gnd = Net.fetch("0", fixed_name=True)
+                v = V(value=1)
+                v["p"] += n1
+                v["n"] += gnd
+                r = R(value="1")
+                r[1] += n1
+                r[2] += gnd
+
+            py_circ = build_circuit(bench, {}).generate_netlist(tool=SPICE, do_backup=False)
             simulation = Simulator.factory(ngspice_shared=shared_ngspice()).simulation(py_circ)
             op = simulation.operating_point()
             v_n1 = float(op.nodes["n1"].data[0])
             op_msg = f"ok (V(N1)={v_n1:.4f} V)"
-            reset_skidl()
         except Exception as exc:  # noqa: BLE001
             op_msg = f"failed: {exc}"
     return NgspiceStatus(

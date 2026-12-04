@@ -5,12 +5,13 @@ from __future__ import annotations
 import pytest
 from circuits.comparator import comparator
 from circuits.voltage_divider import voltage_divider
-from skidl.pyspice import Net, V, gnd
+from skidl.pyspice import Net, V
 
 from spicelab import DcSweep, measure, monte_carlo, simulate
 
 
 def comparator_bench(*, v_ref=3.0, vcc=5.0, r_top=10e3, r_bottom=10e3):
+    gnd = Net.fetch("0", fixed_name=True)
     vin = Net("VIN")
     vref = Net("VREF")
     out = Net("OUT")

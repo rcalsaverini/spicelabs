@@ -5,7 +5,7 @@ import time
 
 import numpy as np
 import pytest
-from skidl.pyspice import C, Net, R, V, gnd
+from skidl.pyspice import C, Net, R, V
 from spicelab.adapters.inspice_simulator import InSpiceSimulator
 from spicelab.adapters.ngspice_env import ensure_spice_sandbox_env
 from spicelab.app import usecases
@@ -42,6 +42,7 @@ class RecordingViewer:
 
 
 def _rc_bench(*, r_ohm=10e3, c_f=100e-9):
+    gnd = Net.fetch("0", fixed_name=True)
     ensure_spice_sandbox_env()
     vin = Net("VIN")
     vout = Net("VOUT")

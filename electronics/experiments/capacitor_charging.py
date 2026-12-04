@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from skidl.pyspice import C, Net, R, V, gnd
+from skidl.pyspice import C, Net, R, V
 
 from spicelab import Transient, plots, save_csv, save_figure, simulate
 
@@ -10,6 +10,7 @@ RUN = "capacitor_charging"
 
 
 def bench(*, r_ohm=10e3, c_f=100e-9):
+    gnd = Net.fetch("0", fixed_name=True)
     vin = Net("VIN")
     vout = Net("VOUT")
     vsrc = V()
