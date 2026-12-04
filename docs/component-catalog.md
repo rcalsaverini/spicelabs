@@ -46,6 +46,29 @@ local YAML index sidecars when SKiDL scans the model libraries. Those caches
 include machine-local paths and are ignored by Git. The original library
 contents and simulation include paths are preserved.
 
+## Category-specific electrical rules
+
+Terminal roles in the table are exact IDs and may appear in any order.
+Polarity is optional and must agree with the listed value when supplied.
+
+| Category | Logical terminals | Polarity if supplied | Nominal unit if supplied |
+| --- | --- | --- | --- |
+| Axial resistor | Two distinct IDs | Nonpolar | `ohm` or `Ω` |
+| Nonpolar capacitor | Two distinct IDs | Nonpolar | `F` |
+| Electrolytic capacitor | `+`, `-` | Polarized | `F` |
+| Diode or LED | `A`, `K` | Polarized | — |
+| Discrete BJT | `C`, `B`, `E` | Polarized | — |
+| DIP device | At least two device-specific IDs | Device-specific | — |
+| Tactile switch | At least two contact IDs, including three-terminal changeover switches | Nonpolar | — |
+| Trimmer | `end_1`, `wiper`, `end_2` | Nonpolar | `ohm` or `Ω` |
+
+Resistance and capacitance nominal values must be strictly positive. Express
+prefixes in the numeric value, for example `{ value = 4.7e-6, unit = "F" }`
+for 4.7 µF. A dash indicates no category-specific nominal unit rule. Ratings
+retain their signed values, including negative PNP transistor limits.
+Terminal counts refer to logical terminals. A tactile switch can still map
+several physical pins to each contact.
+
 ## Shipped evidence
 
 - The BC547, BC557 and 1N4148 model headers identify the libraries as generic

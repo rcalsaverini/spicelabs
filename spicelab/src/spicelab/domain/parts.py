@@ -18,6 +18,32 @@ CATEGORIES = {
 MODEL_PROVENANCE = {"idealized", "generic", "manufacturer_supplied", "experimentally_fitted"}
 
 
+_REQUIRED_TERMINAL_ROLES = {
+    "electrolytic_capacitor": {"+", "-"},
+    "diode": {"A", "K"},
+    "led": {"A", "K"},
+    "bjt": {"C", "B", "E"},
+    "trimmer": {"end_1", "wiper", "end_2"},
+}
+_TWO_TERMINAL_CATEGORIES = {"axial_resistor", "nonpolar_capacitor"}
+_CATEGORY_POLARITY = {
+    "axial_resistor": "nonpolar",
+    "nonpolar_capacitor": "nonpolar",
+    "electrolytic_capacitor": "polarized",
+    "diode": "polarized",
+    "led": "polarized",
+    "bjt": "polarized",
+    "tactile_switch": "nonpolar",
+    "trimmer": "nonpolar",
+}
+_PASSIVE_NOMINAL_UNITS = {
+    "axial_resistor": {"ohm", "Ω"},
+    "nonpolar_capacitor": {"F"},
+    "electrolytic_capacitor": {"F"},
+    "trimmer": {"ohm", "Ω"},
+}
+
+
 class CatalogError(ValueError):
     """Catalog data is malformed or makes an ambiguous claim."""
 
@@ -66,10 +92,23 @@ def validate_part(key: str, entry: object) -> None:
         "part",
     )
     text_fields(part, "category polarity kind package")
-    require(part.get("category") in CATEGORIES, "category is missing or unsupported")
+    category = part.get("category")
+    require(category in CATEGORIES, "category is missing or unsupported")
     terminals = part.get("terminals")
     require(_unique_identifiers(terminals), "terminals must be distinct nonempty names")
-    require(part.get("polarity") in {None, "polarized", "nonpolar"}, "invalid polarity")
+    roles = _REQUIRED_TERMINAL_ROLES.get(category)
+    if roles is not None:
+        require(set(terminals) == roles, f"{category} requires terminals {sorted(roles)}")
+    elif category in _TWO_TERMINAL_CATEGORIES:
+        require(len(terminals) == 2, f"{category} requires exactly two terminals")
+    else:
+        require(len(terminals) >= 2, f"{category} requires at least two terminals")
+
+    polarity = part.get("polarity")
+    require(polarity in {None, "polarized", "nonpolar"}, "invalid polarity")
+    expected_polarity = _CATEGORY_POLARITY.get(category)
+    if polarity is not None and expected_polarity is not None:
+        require(polarity == expected_polarity, f"{category} polarity must be {expected_polarity}")
 
     # These aliases belong to the existing reader's presentation contract.
     if "pin_labels" in part:
@@ -110,6 +149,7 @@ def validate_part(key: str, entry: object) -> None:
         ratings = part["ratings"]
         require(isinstance(ratings, dict), "ratings must be a table of named quantities")
         quantities.extend((f"ratings.{name}", value) for name, value in ratings.items())
+    nominal_units = _PASSIVE_NOMINAL_UNITS.get(category)
     for field, value in quantities:
         quantity = table(value, "value unit conditions", field)
         text_fields(quantity, "unit conditions")
@@ -119,6 +159,12 @@ def validate_part(key: str, entry: object) -> None:
             and (type(number) is int or (type(number) is float and math.isfinite(number))),
             f"{field} requires a finite numeric value and unit",
         )
+        if field == "nominal" and nominal_units is not None:
+            require(_positive(number), f"{category} nominal.value must be positive")
+            require(
+                quantity["unit"] in nominal_units,
+                f"{category} nominal.unit must be one of {sorted(nominal_units)}",
+            )
 
 
 def _validate_physical(data, terminals, require, table, text_fields) -> None:

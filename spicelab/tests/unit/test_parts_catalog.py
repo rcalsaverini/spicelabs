@@ -157,3 +157,73 @@ def test_nominal_tolerance_and_geometry(tmp_path):
     assert part["nominal"] == {"value": 1200, "unit": "ohm"}
     assert part["tolerance_fraction"] == 0.05
     assert part["physical"]["lead_spacing_mm"]["formed"] == 7.62
+
+
+@pytest.mark.parametrize(
+    ("category", "terminals", "fields", "message"),
+    [
+        ("electrolytic_capacitor", '["X"]', 'polarity = "nonpolar"', "terminals"),
+        ("electrolytic_capacitor", '["+", "-"]', 'polarity = "nonpolar"', "polarized"),
+        ("nonpolar_capacitor", '["1", "2"]', 'polarity = "polarized"', "nonpolar"),
+        ("bjt", '["C"]', "", "terminals"),
+        ("bjt", '["C", "B", "X"]', "", "terminals"),
+        ("diode", '["A", "X"]', "", "terminals"),
+        ("led", '["A", "K"]', 'polarity = "nonpolar"', "polarized"),
+        ("axial_resistor", '["a", "b", "c"]', "", "terminals"),
+        ("tactile_switch", '["A"]', "", "terminals"),
+        ("dip_device", '["OUT"]', "", "terminals"),
+        ("trimmer", '["end_1", "end_2"]', "", "terminals"),
+        (
+            "axial_resistor",
+            '["a", "b"]',
+            'nominal = {value = -100, unit = "ohm"}',
+            "positive",
+        ),
+        (
+            "electrolytic_capacitor",
+            '["+", "-"]',
+            'nominal = {value = 0, unit = "F"}',
+            "positive",
+        ),
+        (
+            "nonpolar_capacitor",
+            '["a", "b"]',
+            'nominal = {value = 1e-6, unit = "V"}',
+            "nominal.unit",
+        ),
+        (
+            "trimmer",
+            '["end_1", "wiper", "end_2"]',
+            'nominal = {value = 1000, unit = "F"}',
+            "nominal.unit",
+        ),
+    ],
+)
+def test_rejects_category_contradictions(tmp_path, category, terminals, fields, message):
+    with pytest.raises(CatalogError, match=message):
+        load(tmp_path, f'[device]\ncategory = "{category}"\nterminals = {terminals}\n{fields}\n')
+
+
+def test_accepts_signed_transistor_rating_and_omitted_optional_facts(tmp_path):
+    catalog = load(
+        tmp_path,
+        """
+        [transistor]
+        category = "bjt"
+        terminals = ["E", "B", "C"]
+        ratings.vce = {value = -45, unit = "V"}
+
+        [capacitor]
+        category = "electrolytic_capacitor"
+        terminals = ["-", "+"]
+        nominal = {value = 4.7e-6, unit = "F"}
+
+        [switch]
+        category = "tactile_switch"
+        terminals = ["common", "normally_open", "normally_closed"]
+        """,
+    )
+    assert catalog.lookup("transistor")["ratings"]["vce"]["value"] == -45
+    assert "nominal" not in catalog.lookup("transistor")
+    assert "polarity" not in catalog.lookup("capacitor")
+    assert "physical" not in catalog.lookup("switch")
