@@ -164,7 +164,10 @@ voltage_tolerance_v=...)` via the `solver_options` argument to override
 ngspice's RELTOL, ABSTOL and VNTOL. Unset fields leave backend defaults in
 effect. `Transient(start_s=..., max_step_s=..., ...)` configures the output
 start and the maximum integration step in seconds for both batch and live
-runs. A transient must reach its requested end time. DC and AC sweeps must
+runs. A transient must cover its capture window and reach its requested end
+time. With a nonzero capture start, the first sample may follow that start
+by up to the maximum step. The normal ngspice default is the smaller of
+the requested step and one fiftieth of the capture window. DC and AC sweeps must
 cover their requested sample grid. When a sweep stop falls between grid
 points, the last point inside the requested range is expected. Some
 ngspice versions return only one sample for a two-point linear AC sweep.

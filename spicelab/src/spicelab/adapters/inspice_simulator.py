@@ -111,13 +111,16 @@ def _validate_coverage(result: SimulationResult, analysis: Analysis) -> None:
 
     if isinstance(analysis, Transient):
         tolerance = 64 * np.finfo(float).eps * max(abs(analysis.start_s), abs(analysis.stop_s))
+        first_sample_delay = axis[0] - analysis.start_s
+        # At zero ngspice saves the initial sample. For later starts it saves
+        # the first integrator sample at or after the requested capture time.
+        max_delay = _transient_max_step(analysis) if analysis.start_s else 0.0
         complete = (
-            axis[0] >= analysis.start_s - tolerance
+            (analysis.start_s > 0 or len(axis) >= 2)
+            and -tolerance <= first_sample_delay <= max_delay + tolerance
             and abs(axis[-1] - analysis.stop_s) <= tolerance
             and np.all(np.diff(axis) >= 0)
         )
-        if analysis.max_step_s is not None:
-            complete = complete and axis[0] <= analysis.start_s + analysis.max_step_s + tolerance
     elif isinstance(analysis, DcSweep):
         # ngspice stops at the last grid point inside the requested interval.
         intervals = (analysis.stop - analysis.start) / analysis.step
@@ -165,6 +168,13 @@ def _grid_count(intervals: float) -> int:
 def _matches_grid(offsets: np.ndarray) -> bool:
     # Check normalized coordinates so the rounding allowance is a fraction of a grid step.
     return bool(np.allclose(offsets, np.arange(len(offsets)), rtol=0, atol=1e-6))
+
+
+def _transient_max_step(analysis: Transient) -> float:
+    if analysis.max_step_s is not None:
+        return analysis.max_step_s
+    # ngspice's .tran default under the normal step-size limit.
+    return min(analysis.step_s, (analysis.stop_s - analysis.start_s) / 50)
 
 
 def _transient_args(analysis: Transient) -> dict:

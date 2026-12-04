@@ -185,17 +185,27 @@ class _SilentViewer:
 
 
 @pytest.mark.parametrize("live", [False, True], ids=["batch", "live"])
-def test_transient_rejects_finite_partial_solver_plot(monkeypatch, live):
+@pytest.mark.parametrize(
+    ("analysis", "retained"),
+    [
+        pytest.param(Transient(1e-5, 5e-3), slice(None, -8), id="missing-tail"),
+        pytest.param(Transient(1e-5, 5e-3), slice(-1, None), id="final-sample-only"),
+        pytest.param(Transient(1e-5, 5e-3), slice(1, None), id="missing-zero"),
+        pytest.param(Transient(1e-5, 5e-3, start_s=5.03e-4), slice(3, None), id="late-start"),
+    ],
+)
+def test_transient_rejects_finite_partial_solver_plot(monkeypatch, live, analysis, retained):
     execute = InSpiceSimulator._execute
 
     def truncate(self, *args):
         kind, wave = execute(self, *args)
         # Exercise the result path with real solver vectors cut short and no abort message.
         return kind, SimpleNamespace(
-            time=np.asarray(wave.time)[:-8],
+            time=np.asarray(wave.time)[retained],
             **{
                 group: {
-                    key: np.asarray(vector)[:-8] for key, vector in getattr(wave, group).items()
+                    key: np.asarray(vector)[retained]
+                    for key, vector in getattr(wave, group).items()
                 }
                 for group in ("nodes", "branches", "internal_parameters")
             },
@@ -206,7 +216,7 @@ def test_transient_rejects_finite_partial_solver_plot(monkeypatch, live):
         simulator = InSpiceSimulator(find_electronics_dir())
         simulator.run(
             _series_bench,
-            Transient(1e-5, 5e-3),
+            analysis,
             models_dir=simulator.models_dir,
             bench_params={},
             live=_SilentViewer() if live else None,
@@ -218,3 +228,9 @@ def test_sweeps_allow_stops_between_grid_points():
     np.testing.assert_allclose(dc["sweep"], [1, 0.7, 0.4, 0.1])
     ac = simulate(_series_bench, AcSweep("oct", 2, 10, 45))
     np.testing.assert_allclose(ac["frequency"], [10, 10 * 2**0.5, 20, 20 * 2**0.5, 40])
+
+
+def test_transient_accepts_first_solver_sample_after_off_grid_start():
+    analysis = Transient(1e-5, 5e-3, start_s=5.03e-4)
+    result = simulate(_series_bench, analysis)
+    assert analysis.start_s < result["time"].iloc[0] <= analysis.start_s + analysis.step_s

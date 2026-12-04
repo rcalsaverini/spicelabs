@@ -1,9 +1,9 @@
 from spicelab.domain.live import LiveOptions, LiveTrace, Pacer, is_live_signal
 
 
-def test_is_live_signal_filters_branch_currents():
+def test_is_live_signal_filters_branch_currents_and_time():
     assert is_live_signal("vout")
-    assert is_live_signal("time")
+    assert not is_live_signal("time")
     assert not is_live_signal("v1#branch")
 
 
@@ -56,5 +56,7 @@ def test_pacer_skips_when_requested_or_zero_duration():
 
 def test_trace_filters_nonvoltage_solver_vectors():
     trace = LiveTrace(stop_s=1, options=LiveOptions())
-    trace.append(0.0, {"vn": 1.0, "vsrc#branch": 0.1, "i(v1)": 0.1, "@r1[p]": 0.01})
-    assert trace.snapshot()[1] == {"vn": [1.0]}
+    trace.append(0.1, {"time": 0.1, "vn": 1.0, "vsrc#branch": 0.1, "i(v1)": 0.1, "@r1[p]": 0.01})
+    times, signals, *_ = trace.snapshot()
+    assert times == [0.1]
+    assert signals == {"vn": [1.0]}
