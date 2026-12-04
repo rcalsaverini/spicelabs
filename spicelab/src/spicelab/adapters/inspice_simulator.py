@@ -11,7 +11,6 @@ import numpy as np
 import pandas as pd
 
 from spicelab.adapters.ngspice_env import (
-    ensure_ngspice_library_path,
     ensure_spice_sandbox_env,
     reset_skidl,
 )
@@ -98,7 +97,6 @@ class InSpiceSimulator:
         ensure_spice_sandbox_env()
         self.electronics_dir = electronics_dir
         self.models_dir = electronics_dir / "models"
-        ensure_ngspice_library_path()
 
     def run(
         self,
