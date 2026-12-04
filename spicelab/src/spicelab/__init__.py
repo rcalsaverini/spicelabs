@@ -6,6 +6,7 @@ ensure_spice_sandbox_env()
 
 from spicelab import testing
 from spicelab.adapters import plots as plots
+from spicelab.adapters.skidl_build import circuit_block
 from spicelab.bootstrap import get_bootstrap
 from spicelab.domain import measure
 from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, SolverOptions, Transient
@@ -48,6 +49,7 @@ __all__ = [
     "SolverOptions",
     "Transient",
     "breadboard",
+    "circuit_block",
     "measure",
     "monte_carlo",
     "plots",

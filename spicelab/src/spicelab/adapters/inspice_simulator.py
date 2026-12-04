@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import builtins
 import re
 import sys
 from pathlib import Path
@@ -11,11 +10,9 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 import pandas as pd
 
-from spicelab.adapters.ngspice_env import (
-    ensure_spice_sandbox_env,
-    reset_skidl,
-)
+from spicelab.adapters.ngspice_env import ensure_spice_sandbox_env
 from spicelab.adapters.ngspice_live import StreamingNgSpice, shared_ngspice
+from spicelab.adapters.skidl_build import build_circuit
 from spicelab.domain.live import LiveTrace, Pacer
 
 if TYPE_CHECKING:
@@ -26,15 +23,6 @@ from spicelab.domain.tolerance import trial_transistor_bf
 from spicelab.ports import Bench
 
 Analysis = OperatingPoint | DcSweep | AcSweep | Transient
-
-
-def _build_pyspice_circuit(bench: Bench, bench_params: dict[str, Any]):
-    ensure_spice_sandbox_env()
-    reset_skidl()
-    bench(**bench_params)
-    from skidl import SPICE
-
-    return builtins.default_circuit.generate_netlist(tool=SPICE)
 
 
 def _attach_models(circuit, models_dir: Path, includes: list[str]) -> None:
@@ -207,6 +195,7 @@ class InSpiceSimulator:
         solver_options: SolverOptions | None = None,
     ) -> SimulationResult:
         from InSpice import Simulator
+        from skidl import SPICE
 
         if live is not None and not isinstance(analysis, Transient):
             print(
@@ -218,7 +207,7 @@ class InSpiceSimulator:
         if not includes and hasattr(bench, "spicelab_models"):
             includes = list(bench.spicelab_models)  # type: ignore[attr-defined]
 
-        circuit = _build_pyspice_circuit(bench, bench_params)
+        circuit = build_circuit(bench, bench_params).generate_netlist(tool=SPICE, do_backup=False)
         _attach_models(circuit, models_dir, includes)
         _apply_bf_override(circuit)
 

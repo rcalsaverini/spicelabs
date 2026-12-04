@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import pytest
 from circuits.logic_nand import rtl_nand
-from skidl.pyspice import Net, V, gnd
+from skidl.pyspice import Net, V
 
 from spicelab import Transient, simulate
 
 
 def nand_bench(*, period_s=1e-3, phase_fraction=0.0, vcc=5.0):
+    gnd = Net.fetch("0", fixed_name=True)
     vcc_net = Net("VCC")
     in_a = Net("INA")
     in_b = Net("INB")

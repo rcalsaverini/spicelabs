@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from circuits.logic_nand import rtl_nand
-from skidl.pyspice import Net, V, gnd
+from skidl.pyspice import Net, V
 
 from spicelab import Transient, plots, save_csv, save_figure, simulate
 
@@ -17,6 +17,7 @@ PHASE_SCENARIOS = (
 
 
 def bench(*, vcc=5.0, period_s=1e-3, phase_fraction=0.25, r_pullup=4.7e3, r_base=10e3):
+    gnd = Net.fetch("0", fixed_name=True)
     vcc_net = Net("VCC")
     in_a = Net("INA")
     in_b = Net("INB")

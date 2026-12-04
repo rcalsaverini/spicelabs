@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-import builtins
 import re
 from pathlib import Path
 from typing import Any
 
-from spicelab.adapters.inspice_simulator import _build_pyspice_circuit
 from spicelab.adapters.parts_catalog import PartsCatalog
+from spicelab.adapters.skidl_build import build_circuit
 from spicelab.domain.netlist import Component, Netlist
 from spicelab.ports import Bench
 
@@ -40,8 +39,7 @@ class SkidlNetlistReader:
         self.catalog = catalog
 
     def read(self, bench: Bench, *, models_dir: Path, bench_params: dict[str, Any]) -> Netlist:
-        _build_pyspice_circuit(bench, bench_params)
-        circuit = builtins.default_circuit
+        circuit = build_circuit(bench, bench_params)
         netlist = Netlist(name=getattr(bench, "__name__", "bench"))
         for part in circuit.parts:
             ref = part.ref or part.name
