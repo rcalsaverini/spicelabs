@@ -248,6 +248,12 @@ ngspice version and captured diagnostics. Missing model includes and
 solver failures raise with diagnostic context. These results describe
 the simulated circuit under its model assumptions.
 
+## Electrical measurements
+
+Use `spicelab.measure` for threshold timing, transient statistics, AC response,
+and signed power and energy. See [Electrical measurements](docs/measurements.md)
+for API examples, units, windowing rules and conditions for valid results.
+
 ## Component catalog
 
 See the [component catalog contract](docs/component-catalog.md) for model provenance,

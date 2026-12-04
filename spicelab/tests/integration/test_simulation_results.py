@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 import pytest
-from skidl.pyspice import C, I, L, Net, R, V
+from skidl.pyspice import C, DeviceModel, I, L, Net, R, S, V
 from spicelab.adapters.fs_reporter import FsReporter
 from spicelab.adapters.inspice_simulator import InSpiceSimulator
 from spicelab.bootstrap import find_electronics_dir
@@ -77,6 +77,10 @@ def test_rl_ac_retains_signed_current_and_inductor_voltage():
     impedance = 1j * 2 * np.pi * result["frequency"] * 1e-2
     np.testing.assert_allclose(result["out"], impedance / (1000 + impedance), rtol=1e-7)
     np.testing.assert_allclose(result["i(v1)"], -1 / (1000 + impedance), rtol=1e-7)
+
+    np.testing.assert_allclose(measure.gain(result, "vin", "i(v1)"), abs(1000 + impedance))
+    with pytest.raises(ValueError, match="dB gain requires matching units"):
+        measure.gain(result, "vin", "i(v1)", db=True)
 
 
 def test_rc_transient_retains_nonuniform_time_and_honors_capture_window():
@@ -236,3 +240,111 @@ def test_transient_accepts_first_solver_sample_after_off_grid_start():
     analysis = Transient(1e-5, 5e-3, start_s=5.03e-4)
     result = simulate(_series_bench, analysis)
     assert analysis.start_s < result["time"].iloc[0] <= analysis.start_s + analysis.step_s
+
+
+def test_rc_measurements_against_first_order_response():
+    tau = 1e-3
+    cutoff = 1 / (2 * np.pi * tau)
+    # Offset the frequency grid from cutoff, but sample far enough into the DC passband.
+    ac = simulate(
+        _series_bench, AcSweep("dec", 25, cutoff / 130, cutoff * 1000 / 130), drive="DC 0 AC 2"
+    )
+    assert measure.db_cutoff_3(ac, "out", reference="vin", passband=1) == pytest.approx(
+        cutoff, rel=8e-4
+    )
+    assert measure.gain(ac, "out", "vin", frequency_hz=cutoff) == pytest.approx(
+        1 / np.sqrt(2), rel=2e-3
+    )
+    assert measure.phase(ac, "out", "vin", frequency_hz=cutoff, degrees=True) == pytest.approx(
+        -45, abs=0.06
+    )
+
+    delay, ramp = 0.5e-3, 1e-7
+    result = simulate(
+        _series_bench,
+        Transient(1e-5, 0.014, max_step_s=1e-5),
+        drive="PULSE(0 1 0.5m 100n 100n 6m 20m)",
+    )
+    # A finite input ramp shifts charging by approximately half its duration.
+    assert measure.time_constant(result, "out", final=1, start=delay) == pytest.approx(
+        tau + ramp / 2, rel=2e-4
+    )
+    assert measure.propagation_delay(
+        result, "vin", "out", trigger_level=0.5, target_level=0.5
+    ) == pytest.approx(tau * np.log(2), rel=2e-4)
+    assert measure.rise_time(result, "out", low=0.1, high=0.9) == pytest.approx(
+        tau * np.log(9), rel=2e-4
+    )
+    # After 6 tau of charging the decaying initial voltage is still well above 90%.
+    assert measure.fall_time(result, "out", low=0.1, high=0.9) == pytest.approx(
+        tau * np.log(9), rel=2e-4
+    )
+
+
+def test_switching_load_energy_and_source_sign():
+    result = simulate(
+        _series_bench,
+        Transient(1e-5, 0.011, max_step_s=1e-5),
+        load="resistor",
+        drive="PULSE(0 4 1m 2u 2u 1.5m 4m)",
+        save_signals=("@r1[i]", "@r1[p]"),
+    )
+    period = 0.004
+    width = 0.001502  # Half of each 2 us ramp is above threshold.
+    assert measure.period(result, "out", level=1) == pytest.approx(period, rel=1e-6)
+    assert measure.pulse_width(result, "out", level=1) == pytest.approx(width, rel=1e-6)
+    assert measure.duty_cycle(result, "out", low=0, high=2) == pytest.approx(width / period)
+    peak_watts = 4**2 / 2000
+    # Squaring a linear voltage ramp gives one third of its peak power on average.
+    expected = peak_watts * (0.0015 + 2 * 0.000002 / 3)
+    window = (0.001, 0.005)
+    assert measure.energy(result, "vin", current="i(v1)", window=window) == pytest.approx(-expected)
+    assert measure.energy(result, "vin", "out", current="@r1[i]", window=window) == pytest.approx(
+        expected / 2
+    )
+    assert measure.average_power(result, power_signal="@r1[p]", window=window) == pytest.approx(
+        expected / 2 / period, rel=2e-4
+    )
+
+
+def _relaxation_bench():
+    gnd = Net.fetch("0", fixed_name=True)
+    supply, out, capacitor = Net("SUPPLY"), Net("OUT"), Net("CAP")
+    source = V(value="PULSE(0 5 10u 1u 1u 1 2)")
+    source["p"] += supply
+    source["n"] += gnd
+    pullup = R(value=100)
+    pullup[1] += supply
+    pullup[2] += out
+    timing_resistor = R(value=2000)
+    timing_resistor[1] += out
+    timing_resistor[2] += capacitor
+    timing_capacitor = C(value=1e-6)
+    timing_capacitor[1] += capacitor
+    timing_capacitor[2] += gnd
+    switch = S(model=DeviceModel("schmitt", "SW", VT=2.5, VH=5 / 6, RON=1, ROFF=1e9))
+    switch["ip"] += capacitor
+    switch["in"] += gnd
+    switch["op"] += out
+    switch["on"] += gnd
+
+
+def test_relaxation_oscillator_ignores_startup_and_partial_cycles():
+    result = simulate(_relaxation_bench, Transient(2e-6, 0.011, max_step_s=2e-6))
+    # Capacitor charges toward 5 V through (2k + 100) ohms and discharges toward
+    # the divider's 5/101 V through (2k + 100 || 1) ohms, between 5/3 and 10/3 V.
+    lower, upper = 5 / 3, 10 / 3
+    low_target = 5 / 101
+    high_time = 0.0021 * np.log((5 - lower) / (5 - upper))
+    low_time = (2000 + 100 / 101) * 1e-6 * np.log((upper - low_target) / (lower - low_target))
+    expected_period = high_time + low_time
+    window = (0.0031, 0.0107)
+    assert measure.period(result, "out", level=2.5, window=window) == pytest.approx(
+        expected_period, rel=0.003
+    )
+    assert measure.period(result, "cap", level=2.5, window=window) == pytest.approx(
+        expected_period, rel=0.003
+    )
+    assert measure.duty_cycle(result, "out", low=0, high=5, window=window) == pytest.approx(
+        high_time / expected_period, rel=0.003
+    )
