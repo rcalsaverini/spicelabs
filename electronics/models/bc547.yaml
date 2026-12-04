@@ -1,8 +1,0 @@
-path: /Users/rafael.calsaverini/Dev/sandbox/spice/spice/electronics/models/bc547.lib
-date: '2026-12-02T16:55:55.155198'
-digest: a18d5cea0a40e643820e48a0e99d18f26c266c62
-description: ''
-models:
-- name: BC547
-  description: ''
-  type: NPN
