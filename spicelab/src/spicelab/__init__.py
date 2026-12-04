@@ -9,11 +9,10 @@ from spicelab.adapters import plots as plots
 from spicelab.adapters.skidl_build import circuit_block
 from spicelab.adapters.skidl_dut import declare_dut, physical_part, simulation_part
 from spicelab.bootstrap import get_bootstrap
-from spicelab.domain import measure
+from spicelab.domain import measure, statistics, tolerance
 from spicelab.domain.analysis import AcSweep, DcSweep, OperatingPoint, SolverOptions, Transient
 from spicelab.domain.netlist import InterfaceKind, Netlist, SimulationRole
 from spicelab.domain.results import BreadboardPlan, SimulationResult
-from spicelab.domain.tolerance import tol
 
 _b = get_bootstrap()
 
@@ -71,5 +70,6 @@ __all__ = [
     "simulate",
     "simulation_part",
     "testing",
-    "tol",
+    "statistics",
+    "tolerance",
 ]
