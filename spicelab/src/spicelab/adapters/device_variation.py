@@ -77,7 +77,9 @@ def apply_device_variation(
         provenance = (
             spice
             if path is not None
-            and spice.get("file") == path.name
+            and spice.get("file")
+            and (models_dir / spice["file"]).resolve() == path.resolve()
+            and spice["type"].casefold() == kind.casefold()
             and str(spice.get("name", "")).casefold() == base.casefold()
             else None
         )

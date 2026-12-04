@@ -86,7 +86,7 @@ declaration and include stay available to other devices. This supports
 inline declarations and directly included model cards parsed by InSpice.
 Models found only inside subcircuits or indirectly through nested libraries
 are outside this binding API. Unsupported targets and ambiguous base models
-produce visible failed trials. Where the model name and file match a
+produce visible failed trials. Where the declaration name, type and resolved file path match a
 [component catalog](component-catalog.md) entry, the trial records the
 catalog model provenance. The catalog supplies no sampling defaults.
 

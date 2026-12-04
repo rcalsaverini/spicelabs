@@ -181,3 +181,31 @@ def test_ngspice_failures_and_measurement_failures_are_kept():
         else:
             assert row.converged is True
             assert row.error_type == "ValueError"
+
+
+@pytest.mark.parametrize("same_path", [False, True], ids=["external-basename", "wrong-kind"])
+def test_catalog_provenance_requires_same_model_file_and_kind(tmp_path, same_path):
+    from hashlib import sha256
+
+    from InSpice.Spice.Netlist import Circuit
+
+    from spicelab.adapters.device_variation import apply_device_variation
+    from spicelab.bootstrap import find_electronics_dir
+
+    models = find_electronics_dir() / "models"
+    if same_path:
+        (tmp_path / "parts.toml").write_bytes((models / "parts.toml").read_bytes())
+        models = tmp_path
+    source = tmp_path / "bc547.lib"
+    kind = "PNP" if same_path else "NPN"
+    contents = f".model BC547 {kind} (IS=1e-15 BF=120)\n".encode()
+    source.write_bytes(contents)
+
+    circuit = Circuit("Catalog provenance")
+    circuit.Q("1", "c", "b", "0", model="BC547")
+    varied = apply_device_variation(circuit, {DeviceParameter("Q1", "BF"): 175}, [source], models)
+    assert varied["includes"] == {str(source): sha256(contents).hexdigest()}
+    instance = varied["instances"]["q1"]
+    assert instance["source"] == str(source)
+    assert instance["catalog_model"] is None
+    assert f" {kind} " in instance["declaration"]
