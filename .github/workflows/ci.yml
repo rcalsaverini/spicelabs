@@ -1,0 +1,47 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.9'
+          enable-cache: true
+      - name: Install ngspice on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice libngspice0
+      - name: Install ngspice on macOS
+        if: runner.os == 'macOS'
+        run: brew install ngspice
+      - name: Install locked dependencies
+        run: uv sync --locked --all-packages
+      - name: Run environment diagnostics
+        run: uv run --locked spicelab doctor
+      - name: Lint, format check, unit and ngspice integration tests
+        run: uv run --locked spicelab check
+      - name: Electronics tests including slow tests
+        run: uv run --locked spicelab test --slow
+      - name: Generate and verify headless reports
+        run: |
+          uv run --locked spicelab run capacitor_charging
+          uv run --locked spicelab run comparator_response
+          test -s electronics/out/capacitor_charging/waveform.csv
+          test -s electronics/out/capacitor_charging/charging.png
+          test -s electronics/out/comparator_response/dc_response.png
+          test -s electronics/out/comparator_response/breadboard.txt

@@ -5,19 +5,91 @@ Two-package [uv](https://docs.astral.sh/uv/) workspace:
 - **`spicelab/`** — ports-and-adapters library and Typer CLI (`spicelab`). It does not embed your circuits.
 - **`electronics/`** — models, reusable blocks, experiments (runnable scripts), and tests.
 
-## Requirements
+## Development setup
 
-- Python **3.12+** (InSpice 1.7 requires it)
-- **ngspice** with **libngspice** (`brew install ngspice` on macOS)
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/). The Python pin is
+in `.python-version` (3.12). The committed `uv.lock` pins SKiDL, InSpice, bblayout,
+and the development tools. Native ngspice comes from your platform's package manager.
 
-On macOS, InSpice often fails to load ngspice until `NGSPICE_LIBRARY_PATH` points at Homebrew’s dylib. `spicelab doctor` sets this automatically when possible (typically `/opt/homebrew/opt/libngspice/lib/libngspice.dylib`).
+**Debian or Ubuntu**
 
-## Setup
+```sh
+sudo apt-get update
+sudo apt-get install -y ngspice libngspice0
+```
+
+**macOS**
+
+```sh
+brew install ngspice
+```
+
+Homebrew installs `libngspice` as a dependency. Keep Homebrew, Python, and the
+dynamic library on the same architecture, especially when using Rosetta.
+
+From the repository root on either platform:
+
+```sh
+uv sync --locked --all-packages
+uv run --locked spicelab doctor
+```
+
+On Linux, the adapter looks in the Python toolchain's multiarch directories and
+standard library directories for `libngspice.so.0` or `libngspice.so`.
+On macOS it checks the Homebrew prefixes for `libngspice` and `ngspice`.
+For a custom installation, export `NGSPICE_LIBRARY_PATH` with the absolute path
+to the library. A stale override is reported by `doctor`. Check for an
+`OP check: ok (V(N1)=1.0000 V)` line to confirm the shared library actually runs
+a simulation.
+
+### Codex Cloud
+
+For Debian 13 amd64 Cloud images with `uv` and no `sudo`, use the repository's
+[scripts/setup-codex-cloud.sh](scripts/setup-codex-cloud.sh). It downloads
+verified Debian packages and extracts them next to the checkout under
+`.spicelabs-cloud/`. It installs the locked workspace and runs `doctor`.
+The script needs access to `deb.debian.org`, PyPI, and its package file host.
+With the default checkout path, use this as the Cloud install script:
 
 ```bash
-uv sync --all-packages
-uv run spicelab doctor
+bash /workspace/spicelabs/scripts/setup-codex-cloud.sh
 ```
+
+Use these startup commands in each Cloud development shell:
+
+```bash
+cd /workspace/spicelabs
+source scripts/setup-codex-cloud.sh --env
+```
+
+This selects the local ngspice binary, shared library, and init script, sets
+`MPLBACKEND=Agg`, and places the SKiDL data and caches in writable directories.
+Set `SPICELABS_CLOUD_DIR` to the same absolute writable path at install and
+startup if you need a different location. On other Linux distributions, use
+their native packages and the standard setup above.
+
+### Validation and headless reports
+
+```sh
+export MPLBACKEND=Agg
+uv run --locked spicelab check
+uv run --locked spicelab test --slow
+uv run --locked pytest -q
+uv run --locked spicelab run capacitor_charging
+uv run --locked spicelab run comparator_response
+```
+
+`check` runs Ruff lint and format checks plus the library unit and real ngspice
+integration tests. `test --slow` runs the electronics tests, including
+Hypothesis, Monte Carlo, and regression coverage. The top-level pytest
+command runs both suites. GitHub Actions runs these checks by suite on Linux
+and macOS and checks that the headless experiments produce nonempty files.
+
+Look for `waveform.csv` and `charging.png` under
+`electronics/out/capacitor_charging/`, and `dc_response.png` and
+`breadboard.txt` under `electronics/out/comparator_response/`. The comparator
+also writes `breadboard.svg` when supported by the layout backend.
+Unset `MPLBACKEND` in a graphical session to use the interactive scope.
 
 ## CLI
 

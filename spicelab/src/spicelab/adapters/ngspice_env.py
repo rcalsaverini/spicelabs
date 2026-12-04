@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import sys
+import sysconfig
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -154,7 +155,9 @@ def reset_skidl() -> None:
 
 def brew_prefix(pkg: str) -> Path | None:
     try:
-        out = subprocess.check_output(["brew", "--prefix", pkg], text=True).strip()
+        out = subprocess.check_output(
+            ["brew", "--prefix", pkg], text=True, stderr=subprocess.DEVNULL
+        ).strip()
         return Path(out) if out else None
     except (subprocess.CalledProcessError, FileNotFoundError):
         return None
@@ -162,37 +165,44 @@ def brew_prefix(pkg: str) -> Path | None:
 
 def default_libngspice_path() -> Path | None:
     candidates: list[Path] = []
-    prefix = brew_prefix("libngspice")
-    if prefix:
-        candidates.append(prefix / "lib" / "libngspice.dylib")
-        candidates.append(prefix / "lib" / "libngspice.0.dylib")
-    if platform.system() == "Linux":
+    system = platform.system()
+    if system == "Darwin":
+        for formula in ("libngspice", "ngspice"):
+            prefix = brew_prefix(formula)
+            if prefix:
+                candidates.extend(
+                    prefix / "lib" / name for name in ("libngspice.dylib", "libngspice.0.dylib")
+                )
+    elif system == "Linux":
+        roots = [Path("/usr/local/lib"), Path("/usr/lib"), Path("/lib")]
+        multiarch = sysconfig.get_config_var("MULTIARCH")
+        directories = [root / multiarch for root in roots] if multiarch else []
+        directories.extend([Path("/usr/lib64"), Path("/lib64"), *roots])
         candidates.extend(
-            [
-                Path("/usr/lib/x86_64-linux-gnu/libngspice.so"),
-                Path("/usr/local/lib/libngspice.so"),
-            ]
+            directory / name
+            for directory in directories
+            for name in ("libngspice.so.0", "libngspice.so")
         )
-    for path in candidates:
-        if path.is_file():
-            return path
-    return None
+    return next((path for path in candidates if path.is_file()), None)
 
 
 def ensure_ngspice_library_path(explicit: Path | None = None) -> Path:
-    """Set ``NGSPICE_LIBRARY_PATH`` if unset; return the path in use."""
-    if explicit and explicit.is_file():
-        os.environ["NGSPICE_LIBRARY_PATH"] = str(explicit)
-        return explicit
+    """Resolve and export the configured or discovered shared library."""
     env = os.environ.get("NGSPICE_LIBRARY_PATH")
-    if env and Path(env).is_file():
-        return Path(env)
-    found = default_libngspice_path()
+    found = explicit
+    if found is None and env:
+        found = Path(env).expanduser()
+    if found is not None:
+        if not found.is_file():
+            raise RuntimeError(f"NGSPICE_LIBRARY_PATH does not point to a file: {found}")
+    else:
+        found = default_libngspice_path()
     if not found:
         raise RuntimeError(
-            "libngspice not found. Install ngspice (brew install ngspice) "
-            "or set NGSPICE_LIBRARY_PATH."
+            "libngspice not found. Install ngspice and libngspice0 on Debian/Ubuntu "
+            "or use Homebrew on macOS. For a custom installation, set NGSPICE_LIBRARY_PATH."
         )
+    found = found.absolute()
     os.environ["NGSPICE_LIBRARY_PATH"] = str(found)
     return found
 
