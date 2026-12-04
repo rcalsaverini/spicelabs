@@ -58,6 +58,9 @@ class _Bootstrap:
             **params,
         )
 
+    def physical_netlist(self, bench, **params):
+        return self.netlist_reader.read(bench, models_dir=self.models_dir, bench_params=params)
+
     def breadboard(self, bench, board: str, **params):
         return usecases.plan_breadboard(
             self.netlist_reader,

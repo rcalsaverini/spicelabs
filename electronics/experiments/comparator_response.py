@@ -1,4 +1,4 @@
-"""Comparator DC response plus breadboard layout."""
+"""DC response of the behavioral comparator model."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from circuits.comparator import comparator
 from circuits.voltage_divider import voltage_divider
 from skidl.pyspice import Net, V
 
-from spicelab import DcSweep, breadboard, plots, save_figure, save_text, simulate
+from spicelab import DcSweep, plots, save_figure, simulate
 
 RUN = "comparator_response"
 
@@ -42,10 +42,6 @@ def main() -> None:
     )
     fig = plots.time_plot(result.data, ["out"], title="Comparator")
     save_figure(RUN, fig, "dc_response.png")
-    plan = breadboard(bench, "half", v_ref=v_ref, vcc=vcc)
-    save_text(RUN, plan.ascii_map, "breadboard.txt")
-    if plan.svg:
-        save_text(RUN, plan.svg, "breadboard.svg")
 
 
 if __name__ == "__main__":
