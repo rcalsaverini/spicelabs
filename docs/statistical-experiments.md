@@ -17,15 +17,17 @@ from spicelab import OperatingPoint, monte_carlo, statistics, tolerance
 model = tolerance.Uncertainty(
     variables={
         "top": tolerance.Uniform(9500, 10500, "Hypothetical uniform study"),
-        "bottom": tolerance.Normal(
-            10000, 200, "Hypothetical process model", bounds=(9500, 10500)
-        ),
+        "bottom": tolerance.Normal(10000, 200, "Hypothetical process model", bounds=(9500, 10500)),
     },
     bench={"r_top": "top", "r_bottom": "bottom"},
 )
 trials = monte_carlo(
-    divider_bench, OperatingPoint(), lambda result: result["out"].iloc[0],
-    trials=100, seed=42, uncertainty=model,
+    divider_bench,
+    OperatingPoint(),
+    lambda result: result["out"].iloc[0],
+    trials=100,
+    seed=42,
+    uncertainty=model,
 )
 summary = statistics.summarize(trials)
 yield_estimate = statistics.empirical_yield(trials, low=2.4, high=2.6)
