@@ -17,6 +17,7 @@ the file path and, for record errors, the catalog key.
 | `polarity` | Optional `polarized` or `nonpolar`. Terminal roles are identified by their logical names. Read the variant's orientation for physical markings. |
 | `spice` | Optional `name`, local library `file`, SPICE declaration `type`, `provenance`, `source`, and optional `conditions`. Provenance is `idealized`, `generic`, `manufacturer_supplied`, or `experimentally_fitted`. The simulator still owns include resolution. |
 | `physical` | Optional manufacturer, manufacturer part number (`mpn`), package, variant, datasheet URL (`source`), and section or drawing (`reference`). |
+| `physical.transistor_type` | Optional sourced BJT type, `NPN` or `PNP`. Omission means the manufactured part type is unknown. |
 | `physical.pins` | Map from datasheet pin identifiers (strings, including numeric labels) to logical terminals. Multiple physical pins may implement the same terminal. |
 | `physical.pin_count`, `physical.pin_order`, `physical.orientation` | Optional total pin count, ordered list of mapped pin IDs, and description of the viewing frame and identifying marks. The order is relative to the documented orientation and can describe numbered order around a DIP. |
 | `physical.dimensions_mm`, `physical.lead_spacing_mm` | Optional maps of named positive millimetre values. Identify the relevant axis and min/max qualifiers in the names where applicable. |
@@ -31,7 +32,11 @@ extraction (#8), planning (#10), or component selection (#12), consumers need
 to check that the record provides the particular facts their operation requires.
 Use exact terminal IDs and require independent evidence for any missing data.
 A generic record or package label cannot establish the mapping for a physical
-part. A verified physical variant does not certify a SPICE model.
+part. A verified physical variant does not certify a SPICE model. Consumers can
+use `check_bjt_model_type(record, model_type)` from `spicelab.domain.parts`
+when a SPICE declaration kind is available. It raises for contradictory
+known NPN/PNP types, returns `True` for a type match, and returns `None`
+when this check is unavailable or inapplicable.
 
 A pin claim requires manufacturer, MPN, package, variant, source, reference,
 and orientation. The loader rejects duplicate catalog keys, duplicate

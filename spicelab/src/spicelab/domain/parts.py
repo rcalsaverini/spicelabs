@@ -67,6 +67,35 @@ def _positive(value: object) -> bool:
     return type(value) is float and math.isfinite(value) and value > 0
 
 
+def check_bjt_model_type(part: dict[str, Any], model_type: str | None) -> bool | None:
+    """Check known physical NPN/PNP type against a SPICE declaration kind."""
+    if part["category"] != "bjt":
+        return None
+    physical_type = part.get("physical", {}).get("transistor_type")
+    model_type = model_type.upper() if model_type is not None else None
+    if physical_type is None or model_type not in {"NPN", "PNP"}:
+        return None
+    if physical_type != model_type:
+        raise CatalogError(f"physical {physical_type} transistor conflicts with {model_type} model")
+    return True
+
+
+def validate_quantity(quantity: object, field: str) -> None:
+    """Validate the common catalog quantity shape without interpreting units."""
+    if not isinstance(quantity, dict):
+        raise CatalogError(f"{field} must be a table")
+    unknown = quantity.keys() - {"value", "unit", "conditions"}
+    if unknown:
+        raise CatalogError(f"{field} has unknown fields {sorted(unknown)}")
+    number = quantity.get("value")
+    if not identifier(quantity.get("unit")) or not (
+        type(number) is int or (type(number) is float and math.isfinite(number))
+    ):
+        raise CatalogError(f"{field} requires a finite numeric value and unit")
+    if "conditions" in quantity and not identifier(quantity["conditions"]):
+        raise CatalogError(f"{field}.conditions must be nonempty text")
+
+
 def validate_part(key: str, entry: object) -> None:
     """Validate a record. Omitted optional fields represent unknown facts."""
 
@@ -135,7 +164,11 @@ def validate_part(key: str, entry: object) -> None:
         )
 
     if "physical" in part:
-        _validate_physical(part["physical"], terminals, require, table, text_fields)
+        _validate_physical(part["physical"], category, terminals, require, table, text_fields)
+        try:
+            check_bjt_model_type(part, part.get("spice", {}).get("type"))
+        except CatalogError as exc:
+            raise CatalogError(f"{key}: {exc}") from exc
 
     if "tolerance_fraction" in part:
         tolerance = part["tolerance_fraction"]
@@ -150,28 +183,24 @@ def validate_part(key: str, entry: object) -> None:
         require(isinstance(ratings, dict), "ratings must be a table of named quantities")
         quantities.extend((f"ratings.{name}", value) for name, value in ratings.items())
     nominal_units = _PASSIVE_NOMINAL_UNITS.get(category)
-    for field, value in quantities:
-        quantity = table(value, "value unit conditions", field)
-        text_fields(quantity, "unit conditions")
-        number = quantity.get("value")
-        require(
-            "unit" in quantity
-            and (type(number) is int or (type(number) is float and math.isfinite(number))),
-            f"{field} requires a finite numeric value and unit",
-        )
+    for field, quantity in quantities:
+        try:
+            validate_quantity(quantity, field)
+        except CatalogError as exc:
+            raise CatalogError(f"{key}: {exc}") from exc
         if field == "nominal" and nominal_units is not None:
-            require(_positive(number), f"{category} nominal.value must be positive")
+            require(_positive(quantity["value"]), f"{category} nominal.value must be positive")
             require(
                 quantity["unit"] in nominal_units,
                 f"{category} nominal.unit must be one of {sorted(nominal_units)}",
             )
 
 
-def _validate_physical(data, terminals, require, table, text_fields) -> None:
+def _validate_physical(data, category, terminals, require, table, text_fields) -> None:
     physical = table(
         data,
         "manufacturer mpn package variant source reference pin_count pins pin_order "
-        "orientation dimensions_mm lead_spacing_mm",
+        "orientation dimensions_mm lead_spacing_mm transistor_type",
         "physical",
     )
     text_fields(physical, "manufacturer mpn package variant source reference orientation")
@@ -182,6 +211,18 @@ def _validate_physical(data, terminals, require, table, text_fields) -> None:
         except ValueError:
             valid_source = False
         require(valid_source, "physical.source must be a datasheet URL")
+    if "transistor_type" in physical:
+        transistor_type = physical["transistor_type"]
+        require(
+            category == "bjt"
+            and isinstance(transistor_type, str)
+            and transistor_type in {"NPN", "PNP"},
+            "physical.transistor_type must be NPN or PNP on a bjt record",
+        )
+        require(
+            {"manufacturer", "mpn", "source", "reference"} <= physical.keys(),
+            "physical.transistor_type requires manufacturer, mpn and datasheet reference",
+        )
     # A family or package by itself cannot substantiate a physical pinout.
     if {"pins", "pin_order"} & physical.keys():
         require(
