@@ -1,5 +1,11 @@
 # SPICE sandbox
 
+A Python electronics workbench for describing circuits, running SPICE analyses and inspecting electrical waveforms and measurements.
+
+**Maturity: Experimental.** Research and learning tools, not a replacement for validated circuit design or measurement equipment.
+
+Start with the [voltage-divider circuit](electronics/circuits/voltage_divider.py), [capacitor-charging experiment](electronics/experiments/capacitor_charging.py) and the working slice below. The reusable simulator lives separately from the circuit and experiment definitions.
+
 Two-package [uv](https://docs.astral.sh/uv/) workspace:
 
 - **`spicelab/`** — ports-and-adapters library and Typer CLI (`spicelab`). It does not embed your circuits.
