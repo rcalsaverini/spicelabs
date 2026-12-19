@@ -2,66 +2,81 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import ClassVar, Self, overload
+from fractions import Fraction
+from typing import ClassVar, Self, final, overload
+
+from .dimension import Dimension
+from .prefixes import ENGINEERING_PREFIXES
 
 
-@dataclass(frozen=True, slots=True)
+class DimensionError(TypeError):
+    """Raised when an operation involves incompatible dimensions."""
+
+
+_QUANTITIES: dict[Dimension, type[Quantity]] = {}
+
+
+@dataclass(frozen=True, slots=True, repr=False)
 class Quantity:
-    """Immutable physical quantity stored in SI units."""
+    """An immutable physical quantity stored in coherent SI units."""
 
     value: float
 
+    dimension: ClassVar[Dimension]
     symbol: ClassVar[str]
 
-    def __init_subclass__(cls, *, symbol: str, **kwargs: object) -> None:
-        super(Quantity, cls).__init_subclass__(**kwargs)
+    def __init_subclass__(
+        cls,
+        *,
+        dimension: Dimension,
+        symbol: str,
+    ) -> None:
+        super(Quantity, cls).__init_subclass__()
+
+        if dimension.is_dimensionless:
+            raise ValueError("Dimensionless quantities are represented by floats")
+
+        if dimension in _QUANTITIES:
+            existing = _QUANTITIES[dimension]
+
+            raise ValueError(f"Dimension {dimension} already registered by {existing.__name__}")
+
+        cls.dimension = dimension
         cls.symbol = symbol
 
+        _QUANTITIES[dimension] = cls
+
     def __post_init__(self) -> None:
+        if type(self) is Quantity:
+            raise TypeError("Instantiate a concrete quantity")
+
+        if isinstance(self.value, bool) or not isinstance(self.value, (int, float)):
+            raise TypeError("Magnitude must be a real scalar")
+
         if not math.isfinite(self.value):
-            raise ValueError("Quantity must be finite")
+            raise ValueError("Magnitude must be finite")
 
-    def __str__(self) -> str:
-        return f"{self.value:g} {self.symbol}"
+        object.__setattr__(self, "value", float(self.value))
 
-    def __format__(self, format_spec: str) -> str:
-        return f"{self.value:{format_spec}} {self.symbol}"
+    @final
+    def _require_compatible(self, other: Quantity) -> None:
+        if not isinstance(other, Quantity):
+            raise TypeError("Expected a physical quantity")
+
+        if self.dimension != other.dimension:
+            raise DimensionError(
+                f"Incompatible quantities: {type(self).__name__} and {type(other).__name__}"
+            )
 
     def __add__(self, other: Self) -> Self:
-        if type(self) is not type(other):
-            return NotImplemented
+        self._require_compatible(other)
 
         return type(self)(self.value + other.value)
 
     def __sub__(self, other: Self) -> Self:
-        if type(self) is not type(other):
-            return NotImplemented
+        self._require_compatible(other)
 
         return type(self)(self.value - other.value)
-
-    def __mul__(self, other: float) -> Self:
-        if not isinstance(other, (int, float)):
-            return NotImplemented
-
-        return type(self)(self.value * other)
-
-    def __rmul__(self, other: float) -> Self:
-        return self * other
-
-    @overload
-    def __truediv__(self, other: float) -> Self: ...
-
-    @overload
-    def __truediv__(self, other: Self) -> float: ...
-
-    def __truediv__(self, other: float | Self) -> Self | float:
-        if isinstance(other, (int, float)):
-            return type(self)(self.value / other)
-
-        if type(self) is type(other):
-            return self.value / other.value
-
-        return NotImplemented
 
     def __neg__(self) -> Self:
         return type(self)(-self.value)
@@ -72,34 +87,114 @@ class Quantity:
     def __abs__(self) -> Self:
         return type(self)(abs(self.value))
 
-    def __lt__(self, other: Self) -> bool:
-        if type(self) is not type(other):
+    @overload
+    def __mul__(self, other: float) -> Self: ...
+
+    @overload
+    def __mul__(self, other: Quantity) -> Quantity | float: ...
+
+    def __mul__(
+        self,
+        other: float | Quantity,
+    ) -> Quantity | float:
+        if isinstance(other, (int, float)):
+            return type(self)(self.value * other)
+
+        if isinstance(other, Quantity):
+            return _make_quantity(
+                self.value * other.value,
+                self.dimension * other.dimension,
+            )
+
+        return NotImplemented
+
+    def __rmul__(self, other: float) -> Self:
+        if not isinstance(other, (int, float)):
             return NotImplemented
 
+        return type(self)(self.value * other)
+
+    @overload
+    def __truediv__(self, other: float) -> Self: ...
+
+    @overload
+    def __truediv__(self, other: Self) -> float: ...
+
+    @overload
+    def __truediv__(
+        self,
+        other: Quantity,
+    ) -> Quantity | float: ...
+
+    def __truediv__(
+        self,
+        other: float | Quantity,
+    ) -> Quantity | float:
+        if isinstance(other, (int, float)):
+            return type(self)(self.value / other)
+
+        if isinstance(other, Quantity):
+            return _make_quantity(
+                self.value / other.value,
+                self.dimension / other.dimension,
+            )
+
+        return NotImplemented
+
+    def __rtruediv__(self, other: float) -> Quantity:
+        if not isinstance(other, (int, float)):
+            return NotImplemented
+
+        result = _make_quantity(
+            other / self.value,
+            self.dimension**-1,
+        )
+
+        if not isinstance(result, Quantity):
+            raise DimensionError("Unexpected dimensionless inverse")
+
+        return result
+
+    def __pow__(self, exponent: int) -> Quantity | float:
+        if not isinstance(exponent, int):
+            return NotImplemented
+
+        return _make_quantity(
+            self.value**exponent,
+            self.dimension**exponent,
+        )
+
+    def sqrt(self) -> Quantity:
+        """Return the square root when dimensionally valid."""
+        result = _make_quantity(
+            math.sqrt(self.value),
+            self.dimension ** Fraction(1, 2),
+        )
+
+        if not isinstance(result, Quantity):
+            raise DimensionError("Unexpected dimensionless root")
+
+        return result
+
+    def __lt__(self, other: Self) -> bool:
+        self._require_compatible(other)
         return self.value < other.value
 
     def __le__(self, other: Self) -> bool:
-        if type(self) is not type(other):
-            return NotImplemented
-
+        self._require_compatible(other)
         return self.value <= other.value
 
     def __gt__(self, other: Self) -> bool:
-        if type(self) is not type(other):
-            return NotImplemented
-
+        self._require_compatible(other)
         return self.value > other.value
 
     def __ge__(self, other: Self) -> bool:
-        if type(self) is not type(other):
-            return NotImplemented
-
+        self._require_compatible(other)
         return self.value >= other.value
 
     def in_units(self, unit: Self) -> float:
-        """Return the numerical value expressed in the given unit."""
-        if type(self) is not type(unit):
-            raise TypeError(f"Cannot express {self.symbol} in {unit.symbol}")
+        """Express this quantity in multiples of another quantity."""
+        self._require_compatible(unit)
 
         return self.value / unit.value
 
@@ -110,12 +205,11 @@ class Quantity:
         rel_tol: float = 1e-9,
         abs_tol: Self | None = None,
     ) -> bool:
-        """Compare quantities with numerical tolerances."""
-        if type(self) is not type(other):
-            raise TypeError("Quantities must have the same type")
+        """Compare two quantities with numerical tolerances."""
+        self._require_compatible(other)
 
-        if abs_tol is not None and type(self) is not type(abs_tol):
-            raise TypeError("Absolute tolerance has incompatible dimensions")
+        if abs_tol is not None:
+            self._require_compatible(abs_tol)
 
         return math.isclose(
             self.value,
@@ -124,46 +218,72 @@ class Quantity:
             abs_tol=abs_tol.value if abs_tol is not None else 0.0,
         )
 
+    def engineering(self, *, precision: int = 6) -> str:
+        """Format this quantity using engineering notation."""
+        if precision < 1:
+            raise ValueError("Precision must be positive")
 
-class Resistance(Quantity, symbol="Ω"):
-    __slots__ = ()
+        if self.value == 0:
+            return f"0 {self.symbol}"
 
+        exponent = 3 * math.floor(math.log10(abs(self.value)) / 3)
 
-class Capacitance(Quantity, symbol="F"):
-    __slots__ = ()
+        exponent = max(-30, min(30, exponent))
 
+        scaled = self.value / (10**exponent)
 
-class Inductance(Quantity, symbol="H"):
-    __slots__ = ()
+        rounded = float(f"{scaled:.{precision}g}")
 
+        if abs(rounded) >= 1000 and exponent < 30:
+            exponent += 3
+            scaled = self.value / (10**exponent)
 
-class Voltage(Quantity, symbol="V"):
-    __slots__ = ()
+        prefix = ENGINEERING_PREFIXES[exponent]
 
+        return f"{scaled:.{precision}g} {prefix}{self.symbol}"
 
-class Current(Quantity, symbol="A"):
-    __slots__ = ()
+    def __str__(self) -> str:
+        return self.engineering()
 
+    def __repr__(self) -> str:
+        return self.engineering()
 
-class Power(Quantity, symbol="W"):
-    __slots__ = ()
+    def __format__(self, format_spec: str) -> str:
+        if not format_spec:
+            return self.engineering()
 
-
-class Energy(Quantity, symbol="J"):
-    __slots__ = ()
-
-
-class Charge(Quantity, symbol="C"):
-    __slots__ = ()
-
-
-class Frequency(Quantity, symbol="Hz"):
-    __slots__ = ()
-
-
-class Time(Quantity, symbol="s"):
-    __slots__ = ()
+        return f"{self.value:{format_spec}} {self.symbol}"
 
 
-class Conductance(Quantity, symbol="S"):
-    __slots__ = ()
+def _make_quantity(
+    value: float,
+    dimension: Dimension,
+) -> Quantity | float:
+    """Construct the appropriate quantity for a resulting dimension."""
+    if dimension.is_dimensionless:
+        return float(value)
+
+    quantity_type = _QUANTITIES.get(dimension)
+
+    if quantity_type is None:
+        quantity_type = _anonymous_quantity_type(dimension)
+
+    return quantity_type(value)
+
+
+def _anonymous_quantity_type(
+    physical_dimension: Dimension,
+) -> type[Quantity]:
+    """Create and register a type for an intermediate dimension."""
+
+    class DerivedQuantity(
+        Quantity,
+        dimension=physical_dimension,
+        symbol=str(physical_dimension),
+    ):
+        __slots__ = ()
+
+        def engineering(self, *, precision: int = 6) -> str:
+            return f"{self.value:.{precision}g} {self.symbol}"
+
+    return DerivedQuantity
