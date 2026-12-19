@@ -108,3 +108,11 @@ terminals = ["contact_1", "contact_2"]
 [trimmer]
 category = "trimmer"
 terminals = ["end_1", "wiper", "end_2"]
+
+[NE555]
+category = "dip_device"
+terminals = ["GND", "TRIG", "OUT", "RESET", "CTRL", "THRES", "DISCH", "VCC"]
+kind = "ic"
+package = "DIP-8"
+pin_labels = { "1" = "GND", "2" = "TRIG", "3" = "OUT", "4" = "RESET", "5" = "CTRL", "6" = "THRES", "7" = "DISCH", "8" = "VCC" }
+spice = { name = "NE555", type = "X", file = "ne555.lib", provenance = "generic", source = "Transistor-level subcircuit extracted from the LTspice educational NE555 example (Analog Devices), published on the KiCad forum 2020-05-03; generic transistor parameters, not manufacturer data" }
