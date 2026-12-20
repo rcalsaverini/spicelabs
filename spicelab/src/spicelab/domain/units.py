@@ -1,168 +1,94 @@
-from typing import Final
+"""Compatibility imports for the dimensional library."""
 
-from .prefixes import (
-    femto,
-    giga,
-    kilo,
-    mega,
-    micro,
-    milli,
-    nano,
-    pico,
-)
-from .quantities import (
-    Capacitance,
-    Charge,
-    Conductance,
-    Current,
-    Energy,
-    Frequency,
-    Inductance,
-    MagneticFlux,
-    MagneticFluxDensity,
-    Power,
-    Resistance,
-    Temperature,
-    Time,
-    Voltage,
-)
-
-# Resistance
-
-Ohm: Final = Resistance(1)
-
-uOhm: Final = micro * Ohm
-mOhm: Final = milli * Ohm
-kOhm: Final = kilo * Ohm
-MOhm: Final = mega * Ohm
-GOhm: Final = giga * Ohm
-
-
-# Conductance
-
-S: Final = Conductance(1)
-
-nS: Final = nano * S
-uS: Final = micro * S
-mS: Final = milli * S
-
-
-# Voltage
-
-V: Final = Voltage(1)
-
-nV: Final = nano * V
-uV: Final = micro * V
-mV: Final = milli * V
-kV: Final = kilo * V
-
-
-# Current
-
-A: Final = Current(1)
-
-fA: Final = femto * A
-pA: Final = pico * A
-nA: Final = nano * A
-uA: Final = micro * A
-mA: Final = milli * A
-kA: Final = kilo * A
-
-
-# Capacitance
-
-F: Final = Capacitance(1)
-
-fF: Final = femto * F
-pF: Final = pico * F
-nF: Final = nano * F
-uF: Final = micro * F
-mF: Final = milli * F
-
-
-# Inductance
-
-H: Final = Inductance(1)
-
-nH: Final = nano * H
-uH: Final = micro * H
-mH: Final = milli * H
-
-
-# Power
-
-W: Final = Power(1)
-
-pW: Final = pico * W
-nW: Final = nano * W
-uW: Final = micro * W
-mW: Final = milli * W
-kW: Final = kilo * W
-MW: Final = mega * W
-
-
-# Energy
-
-J: Final = Energy(1)
-
-nJ: Final = nano * J
-uJ: Final = micro * J
-mJ: Final = milli * J
-kJ: Final = kilo * J
-
-
-# Time
-
-s: Final = Time(1)
-
-ps: Final = pico * s
-ns: Final = nano * s
-us: Final = micro * s
-ms: Final = milli * s
-
-minute: Final = 60 * s
-hour: Final = 60 * minute
-
-
-# Frequency
-
-Hz: Final = Frequency(1)
-
-mHz: Final = milli * Hz
-kHz: Final = kilo * Hz
-MHz: Final = mega * Hz
-GHz: Final = giga * Hz
-
-
-# Charge
-
-C: Final = Charge(1)
-
-pC: Final = pico * C
-nC: Final = nano * C
-uC: Final = micro * C
-mC: Final = milli * C
-
-Ah: Final = Charge(3600)
-mAh: Final = milli * Ah
-
-
-# Temperature
-
-K: Final = Temperature(1)
-
-
-# Magnetic flux
-
-Wb: Final = MagneticFlux(1)
-
-uWb: Final = micro * Wb
-mWb: Final = milli * Wb
-
-
-# Magnetic flux density
-
-T: Final = MagneticFluxDensity(1)
-
-uT: Final = micro * T
-mT: Final = milli * T
+from dimensional.prefixes import femto as femto
+from dimensional.prefixes import giga as giga
+from dimensional.prefixes import kilo as kilo
+from dimensional.prefixes import mega as mega
+from dimensional.prefixes import micro as micro
+from dimensional.prefixes import milli as milli
+from dimensional.prefixes import nano as nano
+from dimensional.prefixes import pico as pico
+from dimensional.quantities import Capacitance as Capacitance
+from dimensional.quantities import Charge as Charge
+from dimensional.quantities import Conductance as Conductance
+from dimensional.quantities import Current as Current
+from dimensional.quantities import Energy as Energy
+from dimensional.quantities import Frequency as Frequency
+from dimensional.quantities import Inductance as Inductance
+from dimensional.quantities import MagneticFlux as MagneticFlux
+from dimensional.quantities import MagneticFluxDensity as MagneticFluxDensity
+from dimensional.quantities import Power as Power
+from dimensional.quantities import Resistance as Resistance
+from dimensional.quantities import Temperature as Temperature
+from dimensional.quantities import Time as Time
+from dimensional.quantities import Voltage as Voltage
+from dimensional.units import MW as MW
+from dimensional.units import A as A
+from dimensional.units import Ah as Ah
+from dimensional.units import C as C
+from dimensional.units import F as F
+from dimensional.units import GHz as GHz
+from dimensional.units import GOhm as GOhm
+from dimensional.units import H as H
+from dimensional.units import Hz as Hz
+from dimensional.units import J as J
+from dimensional.units import K as K
+from dimensional.units import MHz as MHz
+from dimensional.units import MOhm as MOhm
+from dimensional.units import Ohm as Ohm
+from dimensional.units import S as S
+from dimensional.units import T as T
+from dimensional.units import V as V
+from dimensional.units import W as W
+from dimensional.units import Wb as Wb
+from dimensional.units import fA as fA
+from dimensional.units import fF as fF
+from dimensional.units import hour as hour
+from dimensional.units import kA as kA
+from dimensional.units import kHz as kHz
+from dimensional.units import kJ as kJ
+from dimensional.units import kOhm as kOhm
+from dimensional.units import kV as kV
+from dimensional.units import kW as kW
+from dimensional.units import mA as mA
+from dimensional.units import mAh as mAh
+from dimensional.units import mC as mC
+from dimensional.units import mF as mF
+from dimensional.units import mH as mH
+from dimensional.units import mHz as mHz
+from dimensional.units import minute as minute
+from dimensional.units import mJ as mJ
+from dimensional.units import mOhm as mOhm
+from dimensional.units import mS as mS
+from dimensional.units import ms as ms
+from dimensional.units import mT as mT
+from dimensional.units import mV as mV
+from dimensional.units import mW as mW
+from dimensional.units import mWb as mWb
+from dimensional.units import nA as nA
+from dimensional.units import nC as nC
+from dimensional.units import nF as nF
+from dimensional.units import nH as nH
+from dimensional.units import nJ as nJ
+from dimensional.units import nS as nS
+from dimensional.units import ns as ns
+from dimensional.units import nV as nV
+from dimensional.units import nW as nW
+from dimensional.units import pA as pA
+from dimensional.units import pC as pC
+from dimensional.units import pF as pF
+from dimensional.units import ps as ps
+from dimensional.units import pW as pW
+from dimensional.units import s as s
+from dimensional.units import uA as uA
+from dimensional.units import uC as uC
+from dimensional.units import uF as uF
+from dimensional.units import uH as uH
+from dimensional.units import uJ as uJ
+from dimensional.units import uOhm as uOhm
+from dimensional.units import uS as uS
+from dimensional.units import us as us
+from dimensional.units import uT as uT
+from dimensional.units import uV as uV
+from dimensional.units import uW as uW
+from dimensional.units import uWb as uWb

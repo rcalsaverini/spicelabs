@@ -3,7 +3,8 @@ from dataclasses import FrozenInstanceError
 from math import pi
 
 import pytest
-from spicelab.domain import (
+
+from dimensional import (
     A,
     Current,
     DimensionError,

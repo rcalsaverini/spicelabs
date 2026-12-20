@@ -6,11 +6,11 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[5]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCES = [
-    "spicelab/src/spicelab/domain",
+    "src/dimensional",
     "tools/generate_unit_overloads.py",
-    "spicelab/tests/typing/quantity_types.py",
+    "tests/typing/quantity_types.py",
 ]
 
 

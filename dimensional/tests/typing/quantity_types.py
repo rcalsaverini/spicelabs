@@ -4,7 +4,7 @@
 from math import pi
 from typing import Literal, assert_type
 
-from spicelab.domain import (
+from dimensional import (
     Capacitance,
     Current,
     Energy,
