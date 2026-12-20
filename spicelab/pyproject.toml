@@ -1,13 +1,10 @@
 [project]
 name = "spicelab"
 version = "0.1.0"
-description = "Ports-and-adapters SPICE simulation library and CLI"
+description = "Ports-and-adapters SPICE simulation library"
 requires-python = ">=3.14"
 dependencies = [
 ]
-
-[project.scripts]
-spicelab = "spicelab.cli:app"
 
 [build-system]
 requires = ["hatchling"]
