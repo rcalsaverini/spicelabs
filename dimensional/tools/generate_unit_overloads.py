@@ -8,12 +8,12 @@ from fractions import Fraction
 from itertools import product
 from pathlib import Path
 
-from spicelab.domain import dimension as dim
-from spicelab.domain import quantities
-from spicelab.domain.dimension import Dimension
-from spicelab.domain.quantity import Quantity
+from dimensional import dimension as dim
+from dimensional import quantities
+from dimensional.dimension import Dimension
+from dimensional.quantity import Quantity
 
-ROOT = Path(__file__).resolve().parents[1] / "spicelab/src/spicelab/domain"
+ROOT = Path(__file__).resolve().parents[1] / "src/dimensional"
 
 # Intermediate results needed by voltage dividers, power, energy and LC resonance.
 INTERMEDIATES = {

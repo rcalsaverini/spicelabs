@@ -43,6 +43,10 @@ local branches and previously inspected files as potentially stale.
   is ready. A future upstream change can invalidate a previously verified
   mergeable state; recheck on every resumption or review handoff.
 
+- `dimensional/` is an independent workspace library for physical quantities,
+  SI units, dimensional algebra, and generated typing. It has no dependency on
+  Spicelab or electronics. Spicelab consumes it and preserves the legacy unit
+  imports from its domain API.
 - `spicelab/` is the reusable library and CLI. `electronics/` owns the
   circuits, component models, experiments, and electrical tests.
 - Keep `spicelab/domain/` independent of I/O and vendor libraries.

@@ -1,52 +1,27 @@
-from typing import Final
+"""Compatibility imports for the dimensional library."""
 
-quetta: Final = 1e30
-ronna: Final = 1e27
-yotta: Final = 1e24
-zetta: Final = 1e21
-exa: Final = 1e18
-peta: Final = 1e15
-tera: Final = 1e12
-giga: Final = 1e9
-mega: Final = 1e6
-kilo: Final = 1e3
-hecto: Final = 1e2
-deca: Final = 1e1
-
-deci: Final = 1e-1
-centi: Final = 1e-2
-milli: Final = 1e-3
-micro: Final = 1e-6
-nano: Final = 1e-9
-pico: Final = 1e-12
-femto: Final = 1e-15
-atto: Final = 1e-18
-zepto: Final = 1e-21
-yocto: Final = 1e-24
-ronto: Final = 1e-27
-quecto: Final = 1e-30
-
-
-ENGINEERING_PREFIXES: Final = {
-    -30: "q",
-    -27: "r",
-    -24: "y",
-    -21: "z",
-    -18: "a",
-    -15: "f",
-    -12: "p",
-    -9: "n",
-    -6: "µ",
-    -3: "m",
-    0: "",
-    3: "k",
-    6: "M",
-    9: "G",
-    12: "T",
-    15: "P",
-    18: "E",
-    21: "Z",
-    24: "Y",
-    27: "R",
-    30: "Q",
-}
+from dimensional.prefixes import ENGINEERING_PREFIXES as ENGINEERING_PREFIXES
+from dimensional.prefixes import atto as atto
+from dimensional.prefixes import centi as centi
+from dimensional.prefixes import deca as deca
+from dimensional.prefixes import deci as deci
+from dimensional.prefixes import exa as exa
+from dimensional.prefixes import femto as femto
+from dimensional.prefixes import giga as giga
+from dimensional.prefixes import hecto as hecto
+from dimensional.prefixes import kilo as kilo
+from dimensional.prefixes import mega as mega
+from dimensional.prefixes import micro as micro
+from dimensional.prefixes import milli as milli
+from dimensional.prefixes import nano as nano
+from dimensional.prefixes import peta as peta
+from dimensional.prefixes import pico as pico
+from dimensional.prefixes import quecto as quecto
+from dimensional.prefixes import quetta as quetta
+from dimensional.prefixes import ronna as ronna
+from dimensional.prefixes import ronto as ronto
+from dimensional.prefixes import tera as tera
+from dimensional.prefixes import yocto as yocto
+from dimensional.prefixes import yotta as yotta
+from dimensional.prefixes import zepto as zepto
+from dimensional.prefixes import zetta as zetta

@@ -6,9 +6,9 @@ from pathlib import Path
 from types import get_original_bases
 from typing import get_args, get_origin, get_overloads, get_type_hints
 
-from spicelab.domain import Quantity, quantities
-from spicelab.domain import quantity as quantity_module
-from spicelab.domain.dimension import Dimension
+from dimensional import Quantity, quantities
+from dimensional import quantity as quantity_module
+from dimensional.dimension import Dimension
 
 
 def _dimension(annotation: object) -> Dimension:
@@ -62,7 +62,7 @@ def test_generated_dimensional_overloads_match_runtime() -> None:
 
 
 def test_generated_source_is_current() -> None:
-    root = Path(__file__).resolve().parents[5]
+    root = Path(__file__).resolve().parents[2]
     subprocess.run(
         [sys.executable, str(root / "tools/generate_unit_overloads.py"), "--check"],
         cwd=root,
