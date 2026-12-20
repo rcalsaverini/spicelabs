@@ -3,10 +3,28 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import ClassVar, Self, final, overload
+from typing import TYPE_CHECKING, ClassVar, Generic, Literal, Self, TypeVar, final, overload
 
 from .dimension import Dimension
 from .prefixes import ENGINEERING_PREFIXES
+
+# BEGIN GENERATED imports
+if TYPE_CHECKING:
+    from .quantities import (
+        Capacitance,
+        Charge,
+        Conductance,
+        Current,
+        Energy,
+        Frequency,
+        Inductance,
+        MagneticFlux,
+        Power,
+        Resistance,
+        Time,
+        Voltage,
+    )
+# END GENERATED imports
 
 
 class DimensionError(TypeError):
@@ -16,8 +34,11 @@ class DimensionError(TypeError):
 _QUANTITIES: dict[Dimension, type[Quantity]] = {}
 
 
+_D = TypeVar("_D", covariant=True, default=object)
+
+
 @dataclass(frozen=True, slots=True, repr=False)
-class Quantity:
+class Quantity(Generic[_D]):
     """An immutable physical quantity stored in coherent SI units."""
 
     value: float
@@ -87,12 +108,452 @@ class Quantity:
     def __abs__(self) -> Self:
         return type(self)(abs(self.value))
 
+    # BEGIN GENERATED __mul__
     @overload
     def __mul__(self, other: float) -> Self: ...
 
     @overload
+    def __mul__(
+        self: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+        other: Quantity[Literal["0,0,1,0,0,0,0"]],
+    ) -> Capacitance: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+    ) -> Current: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,0,0,0,0"]],
+    ) -> Quantity[Literal["0,0,0,2,0,0,0"]]: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+    ) -> Time: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+    ) -> Charge: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+        other: Quantity[Literal["2,4,-6,-3,0,0,0"]],
+    ) -> Voltage: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+        other: Quantity[Literal["2,4,-6,-2,0,0,0"]],
+    ) -> Power: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+        other: Quantity[Literal["0,0,-1,0,0,0,0"]],
+    ) -> Conductance: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> Time: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+    ) -> Charge: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+    ) -> Quantity[Literal["0,0,2,0,0,0,0"]]: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+        other: Quantity[Literal["2,4,-6,-3,0,0,0"]],
+    ) -> MagneticFlux: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+        other: Quantity[Literal["2,4,-6,-2,0,0,0"]],
+    ) -> Energy: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,-1,0,0,0,0"]],
+        other: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+    ) -> Conductance: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,-1,0,0,0,0"]],
+        other: Quantity[Literal["0,0,1,0,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,-1,0,0,0,0"]],
+        other: Quantity[Literal["0,0,1,1,0,0,0"]],
+    ) -> Current: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,-1,0,0,0,0"]],
+        other: Quantity[Literal["0,0,2,0,0,0,0"]],
+    ) -> Time: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,-1,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+    ) -> Resistance: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,-1,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+    ) -> Voltage: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,-1,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,0,0,0,0"]],
+    ) -> Power: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,0,1,0,0,0"]],
+        other: Quantity[Literal["0,0,0,1,0,0,0"]],
+    ) -> Quantity[Literal["0,0,0,2,0,0,0"]]: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,0,1,0,0,0"]],
+        other: Quantity[Literal["0,0,1,0,0,0,0"]],
+    ) -> Charge: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,0,1,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> Voltage: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,0,1,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+    ) -> Power: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,0,1,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+    ) -> MagneticFlux: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,0,1,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+    ) -> Energy: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,0,1,0,0,0"]],
+        other: Quantity[Literal["2,4,-6,-3,0,0,0"]],
+    ) -> Quantity[Literal["2,4,-6,-2,0,0,0"]]: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,0,2,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> Power: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,0,2,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+    ) -> Energy: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,1,0,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> Capacitance: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,1,0,0,0,0"]],
+        other: Quantity[Literal["0,0,-1,0,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,1,0,0,0,0"]],
+        other: Quantity[Literal["0,0,0,1,0,0,0"]],
+    ) -> Charge: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,1,0,0,0,0"]],
+        other: Quantity[Literal["0,0,1,0,0,0,0"]],
+    ) -> Quantity[Literal["0,0,2,0,0,0,0"]]: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,1,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> Inductance: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,1,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+    ) -> MagneticFlux: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,1,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,0,0,0,0"]],
+    ) -> Energy: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,1,1,0,0,0"]],
+        other: Quantity[Literal["0,0,-1,0,0,0,0"]],
+    ) -> Current: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,1,1,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> MagneticFlux: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,1,1,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+    ) -> Energy: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["0,0,2,0,0,0,0"]],
+        other: Quantity[Literal["0,0,-1,0,0,0,0"]],
+    ) -> Time: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+        other: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+    ) -> Time: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+        other: Quantity[Literal["0,0,0,1,0,0,0"]],
+    ) -> Voltage: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+        other: Quantity[Literal["0,0,0,2,0,0,0"]],
+    ) -> Power: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+        other: Quantity[Literal["0,0,1,0,0,0,0"]],
+    ) -> Inductance: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+        other: Quantity[Literal["0,0,1,1,0,0,0"]],
+    ) -> MagneticFlux: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+    ) -> Quantity[Literal["2,4,-6,-3,0,0,0"]]: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,0,0,0,0"]],
+    ) -> Quantity[Literal["2,4,-6,-2,0,0,0"]]: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> Current: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+        other: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+    ) -> Charge: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+        other: Quantity[Literal["0,0,0,1,0,0,0"]],
+    ) -> Power: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+        other: Quantity[Literal["0,0,1,0,0,0,0"]],
+    ) -> MagneticFlux: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+        other: Quantity[Literal["0,0,1,1,0,0,0"]],
+    ) -> Energy: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> Quantity[Literal["2,4,-6,-3,0,0,0"]]: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+    ) -> Quantity[Literal["2,4,-6,-2,0,0,0"]]: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,0,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> Quantity[Literal["0,0,0,2,0,0,0"]]: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,0,0,0,0"]],
+        other: Quantity[Literal["0,0,1,0,0,0,0"]],
+    ) -> Energy: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-3,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> Quantity[Literal["2,4,-6,-2,0,0,0"]]: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> Time: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+        other: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+    ) -> Quantity[Literal["0,0,2,0,0,0,0"]]: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+        other: Quantity[Literal["0,0,-1,0,0,0,0"]],
+    ) -> Resistance: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+        other: Quantity[Literal["0,0,0,1,0,0,0"]],
+    ) -> MagneticFlux: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+        other: Quantity[Literal["0,0,0,2,0,0,0"]],
+    ) -> Energy: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> Charge: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+        other: Quantity[Literal["0,0,-1,0,0,0,0"]],
+    ) -> Voltage: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+        other: Quantity[Literal["0,0,0,1,0,0,0"]],
+    ) -> Energy: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["1,2,-2,0,0,0,0"]],
+        other: Quantity[Literal["0,0,-1,0,0,0,0"]],
+    ) -> Power: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["2,4,-6,-3,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> Voltage: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["2,4,-6,-3,0,0,0"]],
+        other: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+    ) -> MagneticFlux: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["2,4,-6,-3,0,0,0"]],
+        other: Quantity[Literal["0,0,0,1,0,0,0"]],
+    ) -> Quantity[Literal["2,4,-6,-2,0,0,0"]]: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["2,4,-6,-2,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> Power: ...
+
+    @overload
+    def __mul__(
+        self: Quantity[Literal["2,4,-6,-2,0,0,0"]],
+        other: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+    ) -> Energy: ...
+
+    @overload
     def __mul__(self, other: Quantity) -> Quantity | float: ...
 
+    # END GENERATED __mul__
     def __mul__(
         self,
         other: float | Quantity,
@@ -114,18 +575,536 @@ class Quantity:
 
         return type(self)(self.value * other)
 
+    # BEGIN GENERATED __truediv__
     @overload
     def __truediv__(self, other: float) -> Self: ...
 
     @overload
-    def __truediv__(self, other: Self) -> float: ...
+    def __truediv__(
+        self: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> float: ...
 
     @overload
     def __truediv__(
-        self,
-        other: Quantity,
-    ) -> Quantity | float: ...
+        self: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+        other: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+    ) -> Frequency: ...
 
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+        other: Quantity[Literal["0,0,-1,0,0,0,0"]],
+    ) -> Capacitance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> Time: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+        other: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+        other: Quantity[Literal["0,0,1,0,0,0,0"]],
+    ) -> Conductance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,-1,0,0,0,0"]],
+        other: Quantity[Literal["0,0,-1,0,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,0,0,1,0,0"]],
+        other: Quantity[Literal["0,0,0,0,1,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,0,1,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> Voltage: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,0,1,0,0,0"]],
+        other: Quantity[Literal["0,0,-1,0,0,0,0"]],
+    ) -> Charge: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,0,1,0,0,0"]],
+        other: Quantity[Literal["0,0,0,1,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,0,1,0,0,0"]],
+        other: Quantity[Literal["0,0,1,1,0,0,0"]],
+    ) -> Frequency: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,0,1,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+    ) -> Conductance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,0,2,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> Power: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,0,2,0,0,0"]],
+        other: Quantity[Literal["0,0,0,1,0,0,0"]],
+    ) -> Current: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,0,2,0,0,0"]],
+        other: Quantity[Literal["0,0,0,2,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,0,2,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,0,0,0,0"]],
+    ) -> Conductance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,1,0,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> Inductance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,1,0,0,0,0"]],
+        other: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+    ) -> Resistance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,1,0,0,0,0"]],
+        other: Quantity[Literal["0,0,-1,0,0,0,0"]],
+    ) -> Quantity[Literal["0,0,2,0,0,0,0"]]: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,1,0,0,0,0"]],
+        other: Quantity[Literal["0,0,1,0,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,1,0,0,0,0"]],
+        other: Quantity[Literal["0,0,2,0,0,0,0"]],
+    ) -> Frequency: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,1,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> Capacitance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,1,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+    ) -> Conductance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,1,1,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> MagneticFlux: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,1,1,0,0,0"]],
+        other: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+    ) -> Voltage: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,1,1,0,0,0"]],
+        other: Quantity[Literal["0,0,0,1,0,0,0"]],
+    ) -> Time: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,1,1,0,0,0"]],
+        other: Quantity[Literal["0,0,1,0,0,0,0"]],
+    ) -> Current: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,1,1,0,0,0"]],
+        other: Quantity[Literal["0,0,1,1,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,1,1,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+    ) -> Capacitance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,1,1,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+    ) -> Conductance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,2,0,0,0,0"]],
+        other: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+    ) -> Inductance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,2,0,0,0,0"]],
+        other: Quantity[Literal["0,0,1,0,0,0,0"]],
+    ) -> Time: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,2,0,0,0,0"]],
+        other: Quantity[Literal["0,0,2,0,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["0,0,2,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+    ) -> Capacitance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,0,-2,-1,0,0,0"]],
+        other: Quantity[Literal["1,0,-2,-1,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+        other: Quantity[Literal["0,0,-1,0,0,0,0"]],
+    ) -> Inductance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+    ) -> Frequency: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> Quantity[Literal["2,4,-6,-3,0,0,0"]]: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+        other: Quantity[Literal["0,0,-1,0,0,0,0"]],
+    ) -> MagneticFlux: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+        other: Quantity[Literal["0,0,0,1,0,0,0"]],
+    ) -> Resistance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> Current: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+    ) -> Frequency: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+        other: Quantity[Literal["2,4,-6,-3,0,0,0"]],
+    ) -> Conductance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,0,0,0,0"]],
+        other: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+    ) -> Quantity[Literal["2,4,-6,-2,0,0,0"]]: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,0,0,0,0"]],
+        other: Quantity[Literal["0,0,-1,0,0,0,0"]],
+    ) -> Energy: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,0,0,0,0"]],
+        other: Quantity[Literal["0,0,0,1,0,0,0"]],
+    ) -> Voltage: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,0,0,0,0"]],
+        other: Quantity[Literal["0,0,0,2,0,0,0"]],
+    ) -> Resistance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> Quantity[Literal["0,0,0,2,0,0,0"]]: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+    ) -> Current: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,0,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,0,0,0,0"]],
+    ) -> Frequency: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-3,0,0,0,0"]],
+        other: Quantity[Literal["2,4,-6,-2,0,0,0"]],
+    ) -> Conductance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+        other: Quantity[Literal["0,0,1,0,0,0,0"]],
+    ) -> Resistance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> Time: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+        other: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+    ) -> Quantity[Literal["2,4,-6,-3,0,0,0"]]: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+        other: Quantity[Literal["0,0,0,1,0,0,0"]],
+    ) -> Inductance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+        other: Quantity[Literal["0,0,1,0,0,0,0"]],
+    ) -> Voltage: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+        other: Quantity[Literal["0,0,1,1,0,0,0"]],
+    ) -> Resistance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> Charge: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+    ) -> Time: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+    ) -> Current: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+        other: Quantity[Literal["2,4,-6,-3,0,0,0"]],
+    ) -> Capacitance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,0,0,0,0"]],
+        other: Quantity[Literal["-1,-2,4,2,0,0,0"]],
+    ) -> Quantity[Literal["2,4,-6,-2,0,0,0"]]: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,0,0,0,0"]],
+        other: Quantity[Literal["0,0,0,1,0,0,0"]],
+    ) -> MagneticFlux: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,0,0,0,0"]],
+        other: Quantity[Literal["0,0,0,2,0,0,0"]],
+    ) -> Inductance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,0,0,0,0"]],
+        other: Quantity[Literal["0,0,1,0,0,0,0"]],
+    ) -> Power: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,0,0,0,0"]],
+        other: Quantity[Literal["0,0,1,1,0,0,0"]],
+    ) -> Voltage: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+    ) -> Charge: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,0,0,0,0"]],
+    ) -> Time: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-2,0,0,0"]],
+    ) -> Quantity[Literal["0,0,0,2,0,0,0"]]: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,-1,0,0,0"]],
+    ) -> Current: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,0,0,0,0"]],
+        other: Quantity[Literal["1,2,-2,0,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["1,2,-2,0,0,0,0"]],
+        other: Quantity[Literal["2,4,-6,-2,0,0,0"]],
+    ) -> Capacitance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["2,4,-6,-3,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> Voltage: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["2,4,-6,-3,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+    ) -> Resistance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["2,4,-6,-3,0,0,0"]],
+        other: Quantity[Literal["2,4,-6,-3,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["2,4,-6,-2,0,0,0"]],
+        other: Quantity[Literal["0,0,0,1,0,0,0"]],
+    ) -> Quantity[Literal["2,4,-6,-3,0,0,0"]]: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["2,4,-6,-2,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+    ) -> Power: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["2,4,-6,-2,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+    ) -> Voltage: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["2,4,-6,-2,0,0,0"]],
+        other: Quantity[Literal["1,2,-3,0,0,0,0"]],
+    ) -> Resistance: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["2,4,-6,-2,0,0,0"]],
+        other: Quantity[Literal["2,4,-6,-3,0,0,0"]],
+    ) -> Current: ...
+
+    @overload
+    def __truediv__(
+        self: Quantity[Literal["2,4,-6,-2,0,0,0"]],
+        other: Quantity[Literal["2,4,-6,-2,0,0,0"]],
+    ) -> float: ...
+
+    @overload
+    def __truediv__(self, other: Quantity) -> Quantity | float: ...
+
+    # END GENERATED __truediv__
     def __truediv__(
         self,
         other: float | Quantity,
@@ -141,6 +1120,23 @@ class Quantity:
 
         return NotImplemented
 
+    # BEGIN GENERATED __rtruediv__
+    @overload
+    def __rtruediv__(self: Quantity[Literal["-1,-2,3,2,0,0,0"]], other: float) -> Resistance: ...
+
+    @overload
+    def __rtruediv__(self: Quantity[Literal["0,0,-1,0,0,0,0"]], other: float) -> Time: ...
+
+    @overload
+    def __rtruediv__(self: Quantity[Literal["0,0,1,0,0,0,0"]], other: float) -> Frequency: ...
+
+    @overload
+    def __rtruediv__(self: Quantity[Literal["1,2,-3,-2,0,0,0"]], other: float) -> Conductance: ...
+
+    @overload
+    def __rtruediv__(self, other: float) -> Quantity: ...
+
+    # END GENERATED __rtruediv__
     def __rtruediv__(self, other: float) -> Quantity:
         if not isinstance(other, (int, float)):
             return NotImplemented
@@ -155,6 +1151,59 @@ class Quantity:
 
         return result
 
+    # BEGIN GENERATED __pow__
+    @overload
+    def __pow__(self, exponent: Literal[0]) -> float: ...
+
+    @overload
+    def __pow__(self, exponent: Literal[1]) -> Self: ...
+
+    @overload
+    def __pow__(
+        self: Quantity[Literal["-1,-2,3,2,0,0,0"]],
+        exponent: Literal[-1],
+    ) -> Resistance: ...
+
+    @overload
+    def __pow__(
+        self: Quantity[Literal["0,0,-1,0,0,0,0"]],
+        exponent: Literal[-2],
+    ) -> Quantity[Literal["0,0,2,0,0,0,0"]]: ...
+
+    @overload
+    def __pow__(self: Quantity[Literal["0,0,-1,0,0,0,0"]], exponent: Literal[-1]) -> Time: ...
+
+    @overload
+    def __pow__(
+        self: Quantity[Literal["0,0,0,1,0,0,0"]],
+        exponent: Literal[2],
+    ) -> Quantity[Literal["0,0,0,2,0,0,0"]]: ...
+
+    @overload
+    def __pow__(self: Quantity[Literal["0,0,1,0,0,0,0"]], exponent: Literal[-1]) -> Frequency: ...
+
+    @overload
+    def __pow__(
+        self: Quantity[Literal["0,0,1,0,0,0,0"]],
+        exponent: Literal[2],
+    ) -> Quantity[Literal["0,0,2,0,0,0,0"]]: ...
+
+    @overload
+    def __pow__(
+        self: Quantity[Literal["1,2,-3,-2,0,0,0"]],
+        exponent: Literal[-1],
+    ) -> Conductance: ...
+
+    @overload
+    def __pow__(
+        self: Quantity[Literal["1,2,-3,-1,0,0,0"]],
+        exponent: Literal[2],
+    ) -> Quantity[Literal["2,4,-6,-2,0,0,0"]]: ...
+
+    @overload
+    def __pow__(self, exponent: int) -> Quantity | float: ...
+
+    # END GENERATED __pow__
     def __pow__(self, exponent: int) -> Quantity | float:
         if not isinstance(exponent, int):
             return NotImplemented
@@ -164,6 +1213,20 @@ class Quantity:
             self.dimension**exponent,
         )
 
+    # BEGIN GENERATED sqrt
+    @overload
+    def sqrt(self: Quantity[Literal["0,0,0,2,0,0,0"]]) -> Current: ...
+
+    @overload
+    def sqrt(self: Quantity[Literal["0,0,2,0,0,0,0"]]) -> Time: ...
+
+    @overload
+    def sqrt(self: Quantity[Literal["2,4,-6,-2,0,0,0"]]) -> Voltage: ...
+
+    @overload
+    def sqrt(self) -> Quantity: ...
+
+    # END GENERATED sqrt
     def sqrt(self) -> Quantity:
         """Return the square root when dimensionally valid."""
         result = _make_quantity(
