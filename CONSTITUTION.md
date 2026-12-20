@@ -85,4 +85,3 @@ In particular, distinguish the device under test from its test bench; logical te
 - Automate enforceable rules: forbidden imports, domain invariants, adapter contracts, numerical regression and layout connectivity. Assess vocabulary, context boundaries and design quality through concrete examples and human review.
 - Read this constitution before work. Operational instructions in AGENTS.md and task descriptions implement it; they do not silently waive it. When a requested change conflicts with an article, identify the conflict and seek an explicit owner decision. Continue unaffected work where possible.
 - Amend this constitution only as an explicit, reviewable change approved by the owner. Never weaken it as an incidental part of implementing a task.
-
