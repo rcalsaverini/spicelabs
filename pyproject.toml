@@ -3,15 +3,16 @@ name = "spice-sandbox"
 version = "0.1.0"
 description = "SPICE sandbox: spicelab tool + electronics work folder"
 requires-python = ">=3.14"
-dependencies = ["electronics"]
+dependencies = ["electronics", "circuit"]
 
 [tool.uv]
-workspace.members = ["spicelab", "electronics", "dimensional"]
+workspace.members = ["spicelab", "electronics", "dimensional", "circuit"]
 
 [tool.uv.sources]
 dimensional = { workspace = true }
 spicelab = { workspace = true }
 electronics = { workspace = true }
+circuit = { workspace = true }
 
 [dependency-groups]
 dev = [
@@ -23,7 +24,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["electronics/tests", "spicelab/tests", "dimensional/tests"]
+testpaths = ["electronics/tests", "spicelab/tests", "dimensional/tests", "circuit/tests"]
 markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
     "integration: marks integration tests",
@@ -51,4 +52,4 @@ electronics_dir = "electronics"
 
 [tool.pyright]
 stubPath = "typings"
-extraPaths = ["spicelab/src", "dimensional/src", "electronics"]
+extraPaths = ["spicelab/src", "dimensional/src", "circuit/src", "electronics"]

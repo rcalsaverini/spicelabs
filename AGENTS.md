@@ -47,6 +47,9 @@ local branches and previously inspected files as potentially stale.
   SI units, dimensional algebra, and generated typing. It has no dependency on
   Spicelab or electronics. Spicelab consumes it and preserves the legacy unit
   imports from its domain API.
+- `circuit/` is the typed, backend-independent circuit declaration DSL library
+  specified in `docs/circuit-dsl-spec-v0.1.md`. It may depend on `dimensional`
+  but not on Spicelab, electronics or downstream simulator/layout adapters.
 - `spicelab/` is the reusable library and CLI. `electronics/` owns the
   circuits, component models, experiments, and electrical tests.
 - Keep `spicelab/domain/` independent of I/O and vendor libraries.

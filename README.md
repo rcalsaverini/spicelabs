@@ -1,8 +1,9 @@
 # SPICE sandbox
 
-Three-package [uv](https://docs.astral.sh/uv/) workspace:
+Four-package [uv](https://docs.astral.sh/uv/) workspace:
 
 - **`dimensional/`** — independent typed physical quantities and SI dimensional algebra.
+- **`circuit/`** — typed, backend-independent circuit declaration DSL ([spec](docs/circuit-dsl-spec-v0.1.md)).
 - **`spicelab/`** — ports-and-adapters library (`spicelab`). It does not embed your circuits.
 - **`electronics/`** — models, reusable blocks, experiments (runnable scripts), and tests.
 
