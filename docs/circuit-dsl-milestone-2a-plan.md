@@ -403,3 +403,49 @@ clarifications and actual verification results in the implementation
 milestone. The next increment can use the validated immediate-child registry
 to implement local nets, opens and exports without changing the definition
 protocol.
+
+
+## 7. Implementation results
+
+Milestone 2A is implemented. The registration mechanism uses
+`ContextVar[ConstructionFrame | None]` in `_core.py`; the frame is reset
+after each hook invocation, including exceptional exits. It captures
+occurrence and endpoint allocation records before the caller regains
+control. The builder in `_builder.py` validates the returned object by
+reference, checks named dataclass fields independently against its original
+allocation, and verifies the advertised inspection entries by exact handle
+identity. An occurrence identity set and endpoint dictionary enforce the
+builder-local namespace and ownership checks. Accepted records are retained
+until scope exit. The private construction frame is not retained by the
+published occurrence.
+
+The public generic signature remains as specified in §2. An ordinary
+structural wrapper can delegate to a trusted primitive constructor and
+preserve its result type. Independent structural result classes remain
+expressible to the checkers and require a supported trusted constructor at
+runtime. The implemented shape is the primitive frozen dataclass interface
+with direct terminal fields. Recursive interface reconstruction, declaration
+snapshots and electrical hierarchy belong to subsequent milestones.
+
+### Verification
+
+| Gate | Result |
+|---|---|
+| Baseline primitive selection (before builder implementation) | 219 passed, 243 deselected |
+| Implemented-contract selection, including scope | 285 passed, 236 deselected |
+| Independent primitive and scope checker contracts | Positive and negative fixtures pass mypy 2.4.1 and Pyright 1.1.414 |
+| Ruff | Passed |
+| Full conformance | 285 passed, 236 failed (521 collected) |
+
+The remaining 236 failures are in the contracts marked for later
+capabilities. Of these, 139 fail on missing `net`, 53 on missing
+`no_connect`, two on missing `build`, and 34 on missing `Block` imports.
+Three recursive-definition tests reach user hook recursion and fail their
+requirement for explicit cycle rejection, which is scheduled for milestone 3.
+Four full-DSL checker tests fail because the complete graph API and typing
+contracts are outstanding. The concurrent wiring integration test reports a
+broken barrier when its peer worker fails on the missing `net` operation.
+The independent concurrent registration test passes.
+
+The next milestone can build on the validated immediate-child registry
+for local net membership, declared opens and export bindings.

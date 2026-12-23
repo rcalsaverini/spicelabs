@@ -2,13 +2,12 @@
 
 The contract is [DSL specification v0.1](../../docs/circuit-dsl-spec-v0.1.md).
 The [typing and runtime investigation](../../docs/experiments/REPORT.md)
-supplies the experimental evidence. These tests target the eventual public
-`circuit` package. They can be collected while the package is still empty,
-and their behavioral and typing assertions are expected to fail until the
-implementation is written.
+supplies the experimental evidence. The suite includes acceptance contracts
+for the complete public `circuit` package, including capabilities scheduled
+for later implementation milestones.
 
 The [implementation plan](../../docs/circuit-dsl-implementation-plan.md)
-defines the proposed implemented-contract regression gate and the full
+defines the implemented-contract regression gate and the full
 conformance gate, and traces their progression through builder construction,
 hierarchical composition and reference circuits.
 
@@ -19,10 +18,32 @@ uv run --locked pytest circuit/tests
 uv run --locked pytest circuit/tests/unit/test_dsl_typecheck.py
 ```
 
+The capability markers identify the complete requirements of each test.
+The current implemented-contract gate includes primitive and scoped
+registration contracts:
+
+```sh
+uv run --locked pytest circuit/tests --strict-markers \
+  -m "not requires_local_block and not requires_hierarchy and not requires_full_dsl_typing"
+```
+
+To run only the primitive gate, also exclude `requires_scope`. To verify the
+independent primitive and scoped checker contracts directly:
+
+```sh
+uv run --locked pytest circuit/tests/unit/test_dsl_typecheck.py \
+  -k "primitive_typing_contracts or scope_typing_contracts or checker_harness"
+```
+
+The full suite remains available and includes the outstanding contracts.
+The markers describe required capabilities and are registered in both pytest
+configurations. Use `--strict-markers` to validate the selection.
+
 ## Coverage
 
 | Test | Contract |
 |---|---|
+| `unit/test_dsl_builder_scope.py` | One-shot lifetime, invocation provenance, exact endpoint registration, atomic rejection, structural delegation, nested and concurrent scope isolation (§§3–4, 8, 12, 15) |
 | `unit/test_dsl_graph.py` | Scoped occurrence and net identity, ownership, names, explicit local membership and opens, isolation, alias connectivity, hierarchy, containment, lifecycle, trusted construction and immutable finalization (§§3–8, 10, 12, 15.3) |
 | `unit/test_dsl_interfaces.py` | Immutable nominal interfaces, supported containers, cardinality, traversal, reification, constructor contracts, provenance and alias preservation (§§5, 8, 12, 15.3) |
 | `unit/test_dsl_components.py` | Concrete primitive interfaces, nominal component identity, capacitor families, physical quantities and ratings, tolerance and trusted pairing (§§4–5, 8–9, 12) |

@@ -16,6 +16,8 @@ from dimensional import Ohm, kOhm, mH, nF, uF
 
 import circuit
 
+pytestmark = pytest.mark.requires_local_block
+
 type Address = tuple[str | int, ...]
 
 
@@ -323,6 +325,7 @@ def test_rlc_lowpass():
     assert not hasattr(root.ports, "rl_junction")
 
 
+@pytest.mark.requires_hierarchy
 def test_wheatstone_bridge_preserves_differential_pairs():
     a, b, c, d = (circuit.ResistorSpec(value * kOhm) for value in (1, 2, 3, 4))
     expected = ExpectedBlock(
@@ -351,6 +354,7 @@ def test_wheatstone_bridge_preserves_differential_pairs():
     assert_definitions(root, {"LEFT.R1": a, "LEFT.R2": b, "RIGHT.R1": c, "RIGHT.R2": d})
 
 
+@pytest.mark.requires_hierarchy
 def test_cascaded_dividers():
     a, b, c, d = (circuit.ResistorSpec(value * kOhm) for value in (1, 2, 3, 4))
     expected = ExpectedBlock(
@@ -442,6 +446,7 @@ def test_rectifiers_preserve_diode_and_capacitor_orientation(factory, expected):
     assert connected is (factory == "half_wave_rectifier")
 
 
+@pytest.mark.requires_hierarchy
 @pytest.mark.parametrize(
     ("factory", "rectifier"),
     [
@@ -506,6 +511,7 @@ def test_rectifier_aliases_propagate_through_host_block(factory, rectifier):
     assert_reference(make, expected, groups)
 
 
+@pytest.mark.requires_hierarchy
 def test_common_emitter_has_private_bias_and_signal_nodes():
     transistor = circuit.NPNTransistorSpec(part="BC547A")
     top, bottom, collector, emitter = (
@@ -630,6 +636,7 @@ def test_wien_bridge_oscillator_has_feedback_and_distinct_supply_reference_nets(
     assert all(sum(name in group for name in ("vplus", "vminus", "ref")) <= 1 for group in groups)
 
 
+@pytest.mark.requires_hierarchy
 def test_wien_bridge_accepts_composite_opamp():
     expected = ExpectedBlock(
         interface="reference_circuits.DualSupplyOscillatorPorts",
@@ -792,6 +799,7 @@ def test_functional_555_reference_ladder_comparator_orientations_and_latch_conne
         assert not hasattr(root.ports, private)
 
 
+@pytest.mark.requires_hierarchy
 def test_functional_555_accepts_composite_definitions_of_all_active_primitives():
     comparator_fields = ("non_inverting", "inverting", "out", "vcc", "gnd")
     expected = ExpectedBlock(
@@ -882,7 +890,13 @@ ASTABLE = ExpectedBlock(
 )
 
 
-@pytest.mark.parametrize("functional", [False, True], ids=["IC", "functional"])
+@pytest.mark.parametrize(
+    "functional",
+    [
+        pytest.param(False, id="IC"),
+        pytest.param(True, id="functional", marks=pytest.mark.requires_hierarchy),
+    ],
+)
 def test_555_astable_internal_clock_topology(functional):
     if functional:
         timer = refs().ne555_functional
@@ -963,6 +977,7 @@ def test_pass_through_decoupler_preserves_public_aliases():
     assert_definitions(root, {"C1": capacitor})
 
 
+@pytest.mark.requires_hierarchy
 def test_pass_through_child_merges_parent_local_groups_only_when_interpreted():
     capacitor = circuit.CeramicCapacitorSpec(100 * nF)
     resistor = circuit.ResistorSpec(1 * kOhm)

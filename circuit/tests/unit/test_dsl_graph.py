@@ -20,6 +20,8 @@ from hypothesis import strategies as st
 
 import circuit as c
 
+pytestmark = pytest.mark.requires_local_block
+
 type Address = tuple[str | int, ...]
 
 # The specification leaves the concrete validation exception hierarchy open.
@@ -275,6 +277,7 @@ def test_empty_occurrences_still_have_distinct_identity() -> None:
     assert first != second, "structural occurrence equality erases instance identity"
 
 
+@pytest.mark.requires_hierarchy
 def test_composite_reuse_preserves_names_and_allocates_descendants() -> None:
     block = resistive_divider()
     assert not hasattr(block, "ports")
@@ -446,6 +449,7 @@ def test_empty_net_is_rejected_but_singleton_is_exportable() -> None:
     assert_well_formed(root)
 
 
+@pytest.mark.requires_hierarchy
 @pytest.mark.parametrize("source", ["foreign", "abandoned", "detached", "private", "export"])
 @pytest.mark.parametrize("action", ["net", "no_connect"])
 def test_wiring_rejects_every_nonlocal_or_nonendpoint_role(source: str, action: str) -> None:
@@ -518,7 +522,14 @@ def test_wiring_rejects_nonendpoint_values_without_consuming_valid_terminal(
 
 
 @pytest.mark.parametrize(
-    "source", ["foreign_active", "abandoned", "descendant", "endpoint", "object"]
+    "source",
+    [
+        "foreign_active",
+        "abandoned",
+        pytest.param("descendant", marks=pytest.mark.requires_hierarchy),
+        "endpoint",
+        "object",
+    ],
 )
 def test_expose_requires_a_local_declared_net(source: str) -> None:
     spec = c.ResistorSpec(10 * kOhm)
@@ -590,6 +601,7 @@ def test_finalization_rejects_missing_status_for_primitive_terminal() -> None:
         assert_rejected(lambda: builder.build(ports=()), "R_missing")
 
 
+@pytest.mark.requires_hierarchy
 def test_finalization_rejects_missing_status_for_composite_public_terminal() -> None:
     with c.BlockBuilder() as builder:
         node = builder.instantiate("VD_missing", resistive_divider())
@@ -624,6 +636,7 @@ def test_multiple_public_entries_can_bind_one_net_without_merging_handles() -> N
     assert_well_formed(root)
 
 
+@pytest.mark.requires_hierarchy
 def test_child_alias_connects_parent_junctions_without_collapsing_declaration() -> None:
     with c.BlockBuilder() as builder:
         left = builder.instantiate("LEFT", pass_through())
@@ -681,6 +694,7 @@ def test_child_alias_connects_parent_junctions_without_collapsing_declaration() 
     assert_well_formed(root)
 
 
+@pytest.mark.requires_hierarchy
 @pytest.mark.parametrize("join_grounds", [False, True], ids=["separate", "explicit"])
 def test_same_local_ground_names_never_imply_global_connectivity(join_grounds: bool) -> None:
     definition = resistive_divider()
@@ -707,6 +721,7 @@ def test_same_local_ground_names_never_imply_global_connectivity(join_grounds: b
     assert_well_formed(root)
 
 
+@pytest.mark.requires_hierarchy
 def test_finite_feedback_is_legal_even_with_nested_composites() -> None:
     with c.BlockBuilder() as builder:
         left = builder.instantiate("LEFT", resistive_divider())
@@ -726,6 +741,7 @@ def test_finite_feedback_is_legal_even_with_nested_composites() -> None:
     assert_well_formed(root)
 
 
+@pytest.mark.requires_hierarchy
 @pytest.mark.parametrize("depth", [1, 10, 140])
 def test_finite_generated_containment_has_no_fixed_128_level_cutoff(depth: int) -> None:
     with c.BlockBuilder() as builder:
@@ -747,6 +763,7 @@ def test_finite_generated_containment_has_no_fixed_128_level_cutoff(depth: int) 
     assert_well_formed(root)
 
 
+@pytest.mark.requires_hierarchy
 @pytest.mark.parametrize("kind", ["self", "mutual", "fresh"])
 def test_cyclic_or_infinite_definition_expansion_rejected_without_recursion_error(
     kind: str,
@@ -779,6 +796,7 @@ def test_cyclic_or_infinite_definition_expansion_rejected_without_recursion_erro
     assert_well_formed(resistive_divider().instantiate("AFTER"))
 
 
+@pytest.mark.requires_hierarchy
 def test_external_structural_definition_can_delegate_to_a_valid_block() -> None:
     """A third-party factory may wrap an existing definition with the same interface."""
 
@@ -919,6 +937,7 @@ def test_failed_finalization_does_not_publish_partial_graph_or_leak_state() -> N
     assert_well_formed(root)
 
 
+@pytest.mark.requires_hierarchy
 def test_nested_builder_scopes_are_isolated_and_outer_context_remains_active() -> None:
     spec = c.ResistorSpec(10 * kOhm)
     with c.BlockBuilder() as outer:

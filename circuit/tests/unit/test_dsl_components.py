@@ -89,6 +89,29 @@ def test_detached_primitive_occurrences_preserve_exact_type_and_fresh_identity(
         )
 
 
+@pytest.mark.requires_scope
+@pytest.mark.parametrize(
+    "spec_name,args,interface_name,terminal_names", COMPONENTS,
+    ids=[row[0] for row in COMPONENTS],
+)
+def test_every_primitive_registers_its_exact_interface(
+    spec_name, args, interface_name, terminal_names,
+) -> None:
+    specification = getattr(c, spec_name)(*args)
+    with c.BlockBuilder() as builder:
+        occurrence = builder.instantiate("PART", specification)
+        assert occurrence.definition is specification
+        assert type(occurrence.ports) is getattr(c, interface_name)
+        assert occurrence.path == ("PART",)
+        assert tuple(path for path, _ in occurrence.local_ports) == tuple(
+            (name,) for name in terminal_names
+        )
+        for path, port in occurrence.local_ports:
+            assert port is getattr(occurrence.ports, path[0])
+            assert port.address == ("PART", *path)
+        assert len({port.identity for _, port in occurrence.local_ports}) == len(terminal_names)
+
+
 @pytest.mark.parametrize("operation", [copy, deepcopy])
 def test_copying_an_immutable_occurrence_does_not_allocate_another_identity(operation) -> None:
     occurrence = c.ResistorSpec(10 * kOhm).instantiate("R")
@@ -123,6 +146,7 @@ def test_detached_occurrence_requires_valid_local_name(name) -> None:
         specification.instantiate(name)
 
 
+@pytest.mark.requires_local_block
 @pytest.mark.parametrize(
     "spec_name,args,interface_name,terminal_names", COMPONENTS,
     ids=[row[0] for row in COMPONENTS],
@@ -162,6 +186,7 @@ def test_primitive_definition_reifies_exact_interface(
     assert not root.nets
 
 
+@pytest.mark.requires_local_block
 @pytest.mark.parametrize(
     "spec_name,args,terminal_names",
     [
@@ -188,6 +213,7 @@ def test_structural_two_terminal_accessor_preserves_terminal_order(
         builder.build(ports=())
 
 
+@pytest.mark.requires_scope
 @pytest.mark.parametrize("name", ["CapacitorSpec", "ElectrolyticCapacitorSpec"])
 def test_capacitor_family_base_has_metadata_but_no_occurrence_interface(name) -> None:
     spec = getattr(c, name)(10 * uF)
@@ -199,6 +225,7 @@ def test_capacitor_family_base_has_metadata_but_no_occurrence_interface(name) ->
             builder.instantiate("INVALID", spec)
 
 
+@pytest.mark.requires_local_block
 @pytest.mark.parametrize(
     "name,technology,polarized",
     [
@@ -392,6 +419,7 @@ def test_valid_fractional_tolerance_values(tolerance) -> None:
     assert c.CeramicCapacitorSpec(100 * nF, tolerance=tolerance).tolerance == tolerance
 
 
+@pytest.mark.requires_scope
 @pytest.mark.parametrize(
     "name,alias,args",
     [
@@ -424,6 +452,7 @@ def test_equal_resistor_specifications_have_value_semantics() -> None:
     assert nominal != c.ResistorSpec(1 * kOhm, tolerance=0.05)
 
 
+@pytest.mark.requires_local_block
 @pytest.mark.parametrize("pairing", ["matching", "wrong-interface", "family-base"])
 def test_raw_reified_constructor_cannot_publish_untrusted_pairs(pairing) -> None:
     constructor = c.Reified
@@ -444,6 +473,7 @@ def test_raw_reified_constructor_cannot_publish_untrusted_pairs(pairing) -> None
     assert len(block.instantiate("ROOT").opens) == 2
 
 
+@pytest.mark.requires_local_block
 def test_nominal_capacitance_calculation_uses_declared_values_and_dimensions() -> None:
     with c.BlockBuilder() as builder:
         film = builder.instantiate("C1", c.FilmCapacitorSpec(100 * nF))

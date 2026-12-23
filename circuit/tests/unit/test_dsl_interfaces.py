@@ -94,6 +94,7 @@ def _assert_projection(occurrence, expected_bindings):
         assert port.address in [(*occurrence.path, *p) for p in corresponding_paths]
 
 
+@pytest.mark.requires_local_block
 @pytest.mark.parametrize("width", [1, 2, 4, 8, 13, 32])
 def test_port_vector_preserves_width_order_and_immutable_container(width) -> None:
     with c.BlockBuilder() as builder:
@@ -136,6 +137,7 @@ class IntegerSubclass(int):
     pass
 
 
+@pytest.mark.requires_local_block
 @pytest.mark.parametrize(
     "width", [0, -1, True, False, 1.0, "1", None, IntegerSubclass(1)],
 )
@@ -147,6 +149,7 @@ def test_port_vector_width_must_be_a_positive_builtin_integer(width) -> None:
             vector_type(width=width, ports=(first,))
 
 
+@pytest.mark.requires_local_block
 @pytest.mark.parametrize("width,count", [(1, 0), (1, 2), (4, 3), (8, 7), (8, 9)])
 def test_vector_constructor_validates_cardinality(width, count) -> None:
     with c.BlockBuilder() as builder:
@@ -155,6 +158,7 @@ def test_vector_constructor_validates_cardinality(width, count) -> None:
             c.PortVector(width=width, ports=(first,) * count)
 
 
+@pytest.mark.requires_local_block
 def test_specialized_vector_constructor_cannot_bypass_runtime_cardinality() -> None:
     vector_type = c.PortVector[c.Port, Literal[8]]
     with c.BlockBuilder() as builder:
@@ -170,6 +174,7 @@ class TupleSubclass(tuple):
     pass
 
 
+@pytest.mark.requires_local_block
 @pytest.mark.parametrize(
     "make_container",
     [
@@ -187,6 +192,7 @@ def test_vector_constructor_requires_plain_immutable_tuple(make_container) -> No
             c.PortVector(width=1, ports=make_container(first))
 
 
+@pytest.mark.requires_local_block
 def test_nested_dataclass_tuple_and_vector_reification_preserves_every_path() -> None:
     with c.BlockBuilder() as builder:
         a, b = _export_pair(builder, "FIRST")
@@ -214,6 +220,7 @@ def test_nested_dataclass_tuple_and_vector_reification_preserves_every_path() ->
     assert len({p.identity for _, p in root.local_ports}) == 6
 
 
+@pytest.mark.requires_local_block
 def test_inherited_frozen_interface_fields_and_concrete_type_are_preserved() -> None:
     with c.BlockBuilder() as builder:
         a, b = _export_pair(builder, "R1")
@@ -226,6 +233,7 @@ def test_inherited_frozen_interface_fields_and_concrete_type_are_preserved() -> 
     assert tuple(path for path, _ in root.local_ports) == tuple(expected)
 
 
+@pytest.mark.requires_local_block
 def test_keyword_constructible_custom_frozen_interface_is_supported() -> None:
     @dataclass(frozen=True, init=False)
     class KeywordInterface:
@@ -242,6 +250,7 @@ def test_keyword_constructible_custom_frozen_interface_is_supported() -> None:
     _assert_projection(root, {("pin",): "R_left"})
 
 
+@pytest.mark.requires_local_block
 @pytest.mark.parametrize("shape", ["port", "tuple", "empty-tuple", "empty-dataclass"])
 def test_top_level_and_empty_interfaces(shape) -> None:
     with c.BlockBuilder() as builder:
@@ -261,6 +270,7 @@ def test_top_level_and_empty_interfaces(shape) -> None:
     _assert_projection(root, expected)
 
 
+@pytest.mark.requires_local_block
 def test_distinct_export_calls_to_same_net_keep_distinct_endpoint_identity() -> None:
     with c.BlockBuilder() as builder:
         resistor = builder.instantiate("R", c.ResistorSpec(10 * kOhm))
@@ -274,6 +284,7 @@ def test_distinct_export_calls_to_same_net_keep_distinct_endpoint_identity() -> 
     assert root.ports.a != root.ports.b
 
 
+@pytest.mark.requires_hierarchy
 def test_repeated_export_handle_diamond_preserves_all_bindings() -> None:
     # T07 allocates per path, T08 per semantic handle. Both retain every
     # binding. The observable connectivity is required independently of
@@ -339,6 +350,7 @@ class StructuralButUnknown:
         self.pin = pin
 
 
+@pytest.mark.requires_local_block
 @pytest.mark.parametrize(
     "make_interface",
     [
@@ -381,6 +393,7 @@ def test_finalization_rejects_unsupported_interface_containers(make_interface) -
             builder.build(ports=interface)
 
 
+@pytest.mark.requires_local_block
 def test_arbitrary_iterables_are_rejected_without_consumption() -> None:
     with c.BlockBuilder() as builder:
         first, _ = _export_pair(builder)
@@ -395,6 +408,7 @@ def test_arbitrary_iterables_are_rejected_without_consumption() -> None:
         assert consumed == []
 
 
+@pytest.mark.requires_local_block
 @pytest.mark.parametrize("cycle", ["self", "mutual", "list", "mapping"])
 def test_cyclic_interface_containers_are_rejected_explicitly(cycle) -> None:
     @dataclass(frozen=True)
@@ -421,6 +435,7 @@ def test_cyclic_interface_containers_are_rejected_explicitly(cycle) -> None:
             builder.build(ports=interface)
 
 
+@pytest.mark.requires_local_block
 @pytest.mark.parametrize("mutation", ["wrong-width", "mutable-list", "wrong-element"])
 def test_finalization_revalidates_vector_contents(mutation) -> None:
     with c.BlockBuilder() as builder:
@@ -445,6 +460,7 @@ def test_finalization_revalidates_vector_contents(mutation) -> None:
                 builder.build(ports=vector)
 
 
+@pytest.mark.requires_local_block
 def test_mixed_source_scopes_cannot_merge_identically_named_nets() -> None:
     # T08's raw reifier collapsed separate NetIds when their local names
     # matched. The public builder must reject the foreign export before
@@ -457,6 +473,7 @@ def test_mixed_source_scopes_cannot_merge_identically_named_nets() -> None:
                 local.build(ports=Pair(local_port, foreign_port))
 
 
+@pytest.mark.requires_local_block
 @pytest.mark.parametrize("behavior", ["swap", "duplicate", "replace"])
 def test_interface_constructor_cannot_change_endpoint_binding_during_reification(
     behavior,
@@ -500,6 +517,7 @@ def test_interface_constructor_cannot_change_endpoint_binding_during_reification
     assert root.ports.a is not root.ports.b
 
 
+@pytest.mark.requires_local_block
 def test_rebuilding_interface_keeps_nominal_type_even_with_equal_shape() -> None:
     @dataclass(frozen=True)
     class OtherPair:
