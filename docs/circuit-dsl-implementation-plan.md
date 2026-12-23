@@ -28,7 +28,7 @@ the fraction of domain logic implemented.
 | Milestone | Deliverable | Acceptance |
 |---|---|---|
 | 1 | Primitive specifications, interfaces and occurrences | Implemented and verified in PR #31 |
-| 2A | Builder lifecycle and trusted occurrence registration | Fresh correctly typed local occurrences, isolated scopes, atomic rejection of invalid hook results |
+| 2A | Builder lifecycle and trusted occurrence registration | Implemented; [verification results](circuit-dsl-milestone-2a-plan.md#7-implementation-results) |
 | 2B | Local nets, explicit opens and export bindings | Complete disjoint local terminal assignment and provenance validation |
 | 2C | Immutable block templates and interface reconstruction | A finalized block can be instantiated with fresh identities and preserved bindings |
 | 2D | Voltage-divider vertical slice | Independent local topology and scoped identity tests pass end to end |

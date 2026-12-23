@@ -43,17 +43,20 @@ def validate_allocation(name: str, candidate: object, allocations: list[Allocati
     declared = fields(interface)
     if len(declared) != len(expected):
         raise ValueError(f"{name}: interface cardinality disagrees with allocation")
-    if type(occurrence.local_ports) is not tuple or occurrence.local_ports != tuple(
-        (entry.path, entry.port) for entry in expected
-    ):
+    inspection = occurrence.local_ports
+    if type(inspection) is not tuple or len(inspection) != len(expected):
         raise ValueError(f"{name}: local port inspection disagrees with allocation")
 
     identities: set[object] = set()
-    for field, entry in zip(declared, expected, strict=True):
+    for field, entry, pair in zip(declared, expected, inspection, strict=True):
         port = entry.port
         if (
-            entry.path != (field.name,)
-            or getattr(interface, field.name) is not port
+            type(pair) is not tuple
+            or len(pair) != 2
+            or pair[0] != entry.path
+            or pair[1] is not port
+            or entry.path != (field.name,)
+            or getattr(interface, field.name, None) is not port
             or port.identity is not entry.identity
             or port.address != entry.address
             or entry.address != (name, *entry.path)

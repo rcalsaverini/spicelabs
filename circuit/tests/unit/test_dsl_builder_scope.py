@@ -339,3 +339,25 @@ def test_wrong_requested_name_is_rejected():
         with pytest.raises(ValueError, match="R"):
             builder.instantiate("R", Hook(lambda _: spec.instantiate("OTHER")))
         assert_registered(builder, builder.instantiate("R", spec))
+
+
+def test_inspection_cannot_use_equality_to_impersonate_exact_endpoint():
+    spec = c.ResistorSpec(10 * kOhm)
+
+    class EqualToAnything:
+        def __eq__(self, other):
+            return True
+
+    def corrupt(name):
+        occurrence = spec.instantiate(name)
+        object.__setattr__(
+            occurrence,
+            "local_ports",
+            ((("a",), EqualToAnything()), occurrence.local_ports[1]),
+        )
+        return occurrence
+
+    with c.BlockBuilder() as builder:
+        with pytest.raises(ValueError, match="R"):
+            builder.instantiate("R", Hook(corrupt))
+        assert_registered(builder, builder.instantiate("R", spec))

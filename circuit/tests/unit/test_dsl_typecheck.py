@@ -251,6 +251,23 @@ def test_primitive_typing_contracts(checker: str, fixture_name: str, tmp_path: P
     assert_diagnostics(run_checker(checker, paths, expected, tmp_path), expected, checker)
 
 
+@pytest.mark.requires_scope
+@pytest.mark.parametrize("checker", ["mypy", "pyright"])
+@pytest.mark.parametrize("fixture_name", ["positive_scope.py", "negative_scope.py"])
+def test_scope_typing_contracts(checker: str, fixture_name: str, tmp_path: Path) -> None:
+    """Verify the typed registration boundary independently of the graph API."""
+    check_version(checker)
+    fixture = FIXTURES / fixture_name
+    expected = expected_locations([fixture], checker)
+    assert bool(expected) == fixture_name.startswith("negative_")
+    paths = [
+        *sorted(SOURCES.rglob("*.py")),
+        FIXTURES / "contract_helpers.py",
+        fixture,
+    ]
+    assert_diagnostics(run_checker(checker, paths, expected, tmp_path), expected, checker)
+
+
 @pytest.mark.parametrize("checker", ["mypy", "pyright"])
 def test_checker_harness_checks_reason_and_location(checker: str, tmp_path: Path) -> None:
     """Independent smoke check of the harness, using real checker output."""
