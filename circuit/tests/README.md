@@ -8,7 +8,7 @@ and their behavioral and typing assertions are expected to fail until the
 implementation is written.
 
 The [implementation plan](../../docs/circuit-dsl-implementation-plan.md)
-defines the proposed implemented-contract regression gate and the full
+defines the implemented-contract regression gate and the full
 conformance gate, and traces their progression through builder construction,
 hierarchical composition and reference circuits.
 
@@ -18,6 +18,18 @@ Run from the workspace root:
 uv run --locked pytest circuit/tests
 uv run --locked pytest circuit/tests/unit/test_dsl_typecheck.py
 ```
+
+The capability markers identify the complete requirements of each test.
+The primitive regression gate is:
+
+```sh
+uv run --locked pytest circuit/tests --strict-markers \
+  -m "not requires_scope and not requires_local_block and not requires_hierarchy and not requires_full_dsl_typing"
+```
+
+The full suite remains available and includes the outstanding contracts.
+The markers describe required capabilities and are registered in both pytest
+configurations. Use `--strict-markers` to validate the selection.
 
 ## Coverage
 

@@ -15,6 +15,12 @@ packages = ["src/circuit"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "requires_scope: requires scoped occurrence registration (circuit milestone 2A)",
+    "requires_local_block: requires local block construction and reification (circuit milestones 2B–2D)",
+    "requires_hierarchy: requires hierarchical block composition (circuit milestone 3)",
+    "requires_full_dsl_typing: requires all public DSL typing contracts (circuit milestone 4)",
+]
 
 [tool.pyright]
 extraPaths = ["src"]

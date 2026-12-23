@@ -200,6 +200,7 @@ def assert_diagnostics(
     )
 
 
+@pytest.mark.requires_full_dsl_typing
 @pytest.mark.parametrize("checker", ["mypy", "pyright"])
 def test_dsl_positive_typing_contracts(checker: str, tmp_path: Path) -> None:
     check_version(checker)
@@ -215,6 +216,7 @@ def test_dsl_positive_typing_contracts(checker: str, tmp_path: Path) -> None:
     assert_diagnostics(run_checker(checker, paths, {}, tmp_path), {}, checker)
 
 
+@pytest.mark.requires_full_dsl_typing
 @pytest.mark.parametrize("checker", ["mypy", "pyright"])
 def test_dsl_negative_typing_contracts(checker: str, tmp_path: Path) -> None:
     check_version(checker)
