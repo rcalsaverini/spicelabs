@@ -1,0 +1,702 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py": [
+        16
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py": [
+        16
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\ndocs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py:12: error: Argument 1 to \"requires_block\" has incompatible type \"Reified[Block[DividerPorts], DividerPorts]\"; expected \"Block[DividerPorts]\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py:16: error: Value of type variable \"I\" of \"instantiate\" of \"BlockBuilder\" cannot be \"NotConnectable\"  [type-var]\ndocs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py:11: error: Argument 1 to \"requires_divider\" has incompatible type \"Reified[ResistorSpec, NonPolarizedPorts]\"; expected \"Connectable[DividerPorts]\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py:7: error: Missing positional argument \"definition\" in call to \"instantiate\" of \"BlockBuilder\"  [call-arg]\ndocs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py:7: error: Missing named argument \"ports\" for \"build\" of \"BlockBuilder\"  [call-arg]\ndocs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py:7: note: \"build\" defined in \"runtime_model\"\ndocs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py:7: error: Argument 1 to \"expose\" of \"BlockBuilder\" has incompatible type \"Port\"; expected \"Net\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py:8: error: Argument 2 to \"net\" of \"BlockBuilder\" has incompatible type \"Block[DividerPorts]\"; expected \"Port\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py:7: error: Argument 2 to \"net\" of \"BlockBuilder\" has incompatible type \"ResistorSpec\"; expected \"Port\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py:7: error: Argument 2 to \"net\" of \"BlockBuilder\" has incompatible type \"Net\"; expected \"Port\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py:8: error: \"Block[DividerPorts]\" has no attribute \"ports\"  [attr-defined]\ndocs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py:11: error: Argument 1 to \"endpoints_of\" has incompatible type \"Block[DividerPorts]\"; expected \"Connectable[Never]\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py:10: error: Argument 1 to \"endpoints_of\" has incompatible type \"ResistorSpec\"; expected \"Connectable[Never]\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py:10: error: Argument 1 to \"consume_resistor\" has incompatible type \"ResistorSpec\"; expected \"Reified[ResistorSpec, NonPolarizedPorts]\"  [arg-type]\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py": [
+        16
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py": [
+        16
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py:10:18 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"value\" of type \"Resistor\" in function \"consume_resistor\"\n  \u00a0\u00a0\"ResistorSpec\" is not assignable to \"Reified[ResistorSpec, NonPolarizedPorts]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py:10:14 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"value\" of type \"Connectable[P@endpoints_of]\" in function \"endpoints_of\"\n  \u00a0\u00a0\"ResistorSpec\" is incompatible with protocol \"Connectable[P@endpoints_of]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py:11:14 - error: Argument of type \"Block[DividerPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[P@endpoints_of]\" in function \"endpoints_of\"\n  \u00a0\u00a0\"Block[DividerPorts]\" is incompatible with protocol \"Connectable[P@endpoints_of]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py:8:5 - error: Type of \"_\" is unknown (reportUnknownVariableType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py:8:9 - error: Type of \"ports\" is unknown (reportUnknownMemberType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py:8:17 - error: Cannot access attribute \"ports\" for class \"Block[DividerPorts]\"\n  \u00a0\u00a0Attribute \"ports\" is unknown (reportAttributeAccessIssue)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py:7:22 - error: Argument of type \"Net\" cannot be assigned to parameter \"endpoints\" of type \"Port\" in function \"net\"\n  \u00a0\u00a0\"Net\" is not assignable to \"Port\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py:7:22 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"endpoints\" of type \"Port\" in function \"net\"\n  \u00a0\u00a0\"ResistorSpec\" is not assignable to \"Port\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py:8:22 - error: Argument of type \"Block[DividerPorts]\" cannot be assigned to parameter \"endpoints\" of type \"Port\" in function \"net\"\n  \u00a0\u00a0\"Block[DividerPorts]\" is not assignable to \"Port\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py:7:24 - error: Argument of type \"Port\" cannot be assigned to parameter \"net\" of type \"Net\" in function \"expose\"\n  \u00a0\u00a0\"Port\" is not assignable to \"Net\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py:7:5 - error: Type of \"_\" is unknown (reportUnknownVariableType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py:7:9 - error: Argument missing for parameter \"ports\" (reportCallIssue)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py:7:5 - error: Type of \"_\" is unknown (reportUnknownVariableType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py:7:9 - error: Argument missing for parameter \"definition\" (reportCallIssue)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py:11:22 - error: Argument of type \"Resistor\" cannot be assigned to parameter \"value\" of type \"Connectable[DividerPorts]\" in function \"requires_divider\"\n  \u00a0\u00a0\"Reified[ResistorSpec, NonPolarizedPorts]\" is incompatible with protocol \"Connectable[DividerPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"NonPolarizedPorts\" is not assignable to type \"DividerPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"NonPolarizedPorts\" is not assignable to \"DividerPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py:16:5 - error: Type of \"_\" is unknown (reportUnknownVariableType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py:16:34 - error: Argument of type \"BadDefinition\" cannot be assigned to parameter \"definition\" of type \"Definition[I@instantiate]\" in function \"instantiate\"\n  \u00a0\u00a0\"BadDefinition\" is incompatible with protocol \"Definition[I@instantiate]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"I_co@Definition\" is covariant, but \"NotConnectable\" is not a subtype of \"I@instantiate\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"NotConnectable\" is not assignable to type \"Connectable[object]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"NotConnectable\" is incompatible with protocol \"Connectable[object]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"ports\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py:12:20 - error: Argument of type \"BlockInstance[DividerPorts]\" cannot be assigned to parameter \"value\" of type \"Block[DividerPorts]\" in function \"requires_block\"\n  \u00a0\u00a0\"Reified[Block[DividerPorts], DividerPorts]\" is not assignable to \"Block[DividerPorts]\" (reportArgumentType)\n18 errors, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py": [
+        16
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py": [
+        16
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py"
+    ],
+    "output": "error[invalid-argument-type]: Argument to function `consume_resistor` is incorrect\n  --> docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py:10:18\n   |\n10 | consume_resistor(ResistorSpec(10.0))  # expect-error\n   |                  ^^^^^^^^^^^^^^^^^^ Expected `Resistor`, found `ResistorSpec`\ninfo: Function defined here\n --> docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py:6:5\n  |\n6 | def consume_resistor(value: Resistor) -> None:\n  |     ^^^^^^^^^^^^^^^^ --------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `endpoints_of` is incorrect\n  --> docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py:10:14\n   |\n10 | endpoints_of(ResistorSpec(10.0))  # expect-error\n   |              ^^^^^^^^^^^^^^^^^^ Expected `Connectable[Unknown]`, found `ResistorSpec`\ninfo: type `ResistorSpec` is not assignable to protocol `Connectable[Unknown]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is not defined on type `ResistorSpec`\ninfo: Function defined here\n --> docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py:6:5\n  |\n6 | def endpoints_of[P](value: Connectable[P]) -> P:\n  |     ^^^^^^^^^^^^    --------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `endpoints_of` is incorrect\n  --> docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py:11:14\n   |\n11 | endpoints_of(divider)  # expect-error\n   |              ^^^^^^^ Expected `Connectable[Unknown]`, found `Block[DividerPorts]`\ninfo: type `Block[DividerPorts]` is not assignable to protocol `Connectable[Unknown]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is not defined on type `Block[DividerPorts]`\ninfo: Function defined here\n --> docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py:6:5\n  |\n6 | def endpoints_of[P](value: Connectable[P]) -> P:\n  |     ^^^^^^^^^^^^    --------------------- Parameter declared here\n\nerror[missing-attribute]: Object of type `Block[DividerPorts]` has no attribute `ports`\n --> docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py:8:9\n  |\n8 |     _ = divider.ports  # expect-error\n  |         ^^^^^^^^^^^^^\n\nerror[invalid-argument-type]: Argument to bound method `BlockBuilder.net` is incorrect\n --> docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py:7:22\n  |\n7 |     builder.net(\"n\", net)  # expect-error\n  |                      ^^^ Expected `Port`, found `Net`\ninfo: Method defined here\n    --> docs/experiments/T07-runtime-graph/runtime_model.py:1284:9\n     |\n1284 |     def net(self, name: str, *endpoints: Port) -> Net:\n     |         ^^^                  ---------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to bound method `BlockBuilder.net` is incorrect\n --> docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py:7:22\n  |\n7 |     builder.net(\"n\", ResistorSpec(10.0))  # expect-error\n  |                      ^^^^^^^^^^^^^^^^^^ Expected `Port`, found `ResistorSpec`\ninfo: Method defined here\n    --> docs/experiments/T07-runtime-graph/runtime_model.py:1284:9\n     |\n1284 |     def net(self, name: str, *endpoints: Port) -> Net:\n     |         ^^^                  ---------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to bound method `BlockBuilder.net` is incorrect\n --> docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py:8:22\n  |\n8 |     builder.net(\"n\", divider)  # expect-error\n  |                      ^^^^^^^ Expected `Port`, found `Block[DividerPorts]`\ninfo: Method defined here\n    --> docs/experiments/T07-runtime-graph/runtime_model.py:1284:9\n     |\n1284 |     def net(self, name: str, *endpoints: Port) -> Net:\n     |         ^^^                  ---------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to bound method `BlockBuilder.expose` is incorrect\n --> docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py:7:24\n  |\n7 |     _ = builder.expose(resistor.ports.a)  # expect-error\n  |                        ^^^^^^^^^^^^^^^^ Expected `Net`, found `Port`\ninfo: Method defined here\n    --> docs/experiments/T07-runtime-graph/runtime_model.py:1379:9\n     |\n1379 |     def expose(self, net: Net) -> Port:\n     |         ^^^^^^       -------- Parameter declared here\n\nerror[missing-argument]: No argument provided for required parameter `ports` of bound method `BlockBuilder.build`\n --> docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py:7:9\n  |\n7 |     _ = builder.build()  # expect-error\n  |         ^^^^^^^^^^^^^^^\ninfo: Parameter declared here\n    --> docs/experiments/T07-runtime-graph/runtime_model.py:1485:27\n     |\n1485 |     def build[P](self, *, ports: P) -> Block[P]:\n     |                           ^^^^^^^^\n\nerror[missing-argument]: No argument provided for required parameter `definition` of bound method `BlockBuilder.instantiate`\n --> docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py:7:9\n  |\n7 |     _ = builder.instantiate(\"R1\")  # expect-error\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^\ninfo: Parameter declared here\n    --> docs/experiments/T07-runtime-graph/runtime_model.py:1235:26\n     |\n1235 |         self, name: str, definition: Definition[I]\n     |                          ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[invalid-argument-type]: Argument to function `requires_divider` is incorrect\n  --> docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py:11:22\n   |\n11 |     requires_divider(resistor)  # expect-error\n   |                      ^^^^^^^^ Expected `Connectable[DividerPorts]`, found `Resistor`\ninfo: type `Reified[ResistorSpec, NonPolarizedPorts]` is not assignable to protocol `Connectable[DividerPorts]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is incompatible\ninfo:     \u2514\u2500\u2500 read type `NonPolarizedPorts` is not assignable to `DividerPorts`\ninfo: Function defined here\n --> docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py:6:5\n  |\n6 | def requires_divider(value: Connectable[DividerPorts]) -> None:\n  |     ^^^^^^^^^^^^^^^^ -------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to bound method `BlockBuilder.instantiate` is incorrect\n  --> docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py:16:34\n   |\n16 |     _ = builder.instantiate(\"X\", BadDefinition())  # expect-error\n   |                                  ^^^^^^^^^^^^^^^ Argument type `NotConnectable` does not satisfy upper bound `Connectable[object]` of type variable `I`\ninfo: Type variable defined here\n    --> docs/experiments/T07-runtime-graph/runtime_model.py:1234:21\n     |\n1234 |     def instantiate[I: Connectable[object]](\n     |                     ^^^^^^^^^^^^^^^^^^^^^^\n\nerror[invalid-argument-type]: Argument to function `requires_block` is incorrect\n  --> docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py:12:20\n   |\n12 |     requires_block(divider.instantiate(\"VD\"))  # expect-error\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `Block[DividerPorts]`, found `BlockInstance[DividerPorts]`\ninfo: Function defined here\n --> docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py:6:5\n  |\n6 | def requires_block(value: Block[DividerPorts]) -> None:\n  |     ^^^^^^^^^^^^^^ -------------------------- Parameter declared here\n\nFound 13 diagnostics\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py": [
+        16
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py": [
+        16
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py:10:18 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"value\" of type \"Resistor\" in function \"consume_resistor\"\n  \u00a0\u00a0\"ResistorSpec\" is not assignable to \"Reified[ResistorSpec, NonPolarizedPorts]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py:10:14 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"value\" of type \"Connectable[P@endpoints_of]\" in function \"endpoints_of\"\n  \u00a0\u00a0\"ResistorSpec\" is incompatible with protocol \"Connectable[P@endpoints_of]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py:11:14 - error: Argument of type \"Block[DividerPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[P@endpoints_of]\" in function \"endpoints_of\"\n  \u00a0\u00a0\"Block[DividerPorts]\" is incompatible with protocol \"Connectable[P@endpoints_of]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py:8:5 - error: Type of \"_\" is unknown (reportUnknownVariableType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py:8:9 - error: Type of \"ports\" is unknown (reportUnknownMemberType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py:8:17 - error: Cannot access attribute \"ports\" for class \"Block[DividerPorts]\"\n  \u00a0\u00a0Attribute \"ports\" is unknown (reportAttributeAccessIssue)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py:7:22 - error: Argument of type \"Net\" cannot be assigned to parameter \"endpoints\" of type \"Port\" in function \"net\"\n  \u00a0\u00a0\"Net\" is not assignable to \"Port\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py:7:22 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"endpoints\" of type \"Port\" in function \"net\"\n  \u00a0\u00a0\"ResistorSpec\" is not assignable to \"Port\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py:8:22 - error: Argument of type \"Block[DividerPorts]\" cannot be assigned to parameter \"endpoints\" of type \"Port\" in function \"net\"\n  \u00a0\u00a0\"Block[DividerPorts]\" is not assignable to \"Port\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py:7:24 - error: Argument of type \"Port\" cannot be assigned to parameter \"net\" of type \"Net\" in function \"expose\"\n  \u00a0\u00a0\"Port\" is not assignable to \"Net\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py:7:5 - error: Type of \"_\" is unknown (reportUnknownVariableType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py:7:9 - error: Argument missing for parameter \"ports\" (reportCallIssue)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py:7:5 - error: Type of \"_\" is unknown (reportUnknownVariableType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py:7:9 - error: Argument missing for parameter \"definition\" (reportCallIssue)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py:11:22 - error: Argument of type \"Resistor\" cannot be assigned to parameter \"value\" of type \"Connectable[DividerPorts]\" in function \"requires_divider\"\n  \u00a0\u00a0\"Reified[ResistorSpec, NonPolarizedPorts]\" is incompatible with protocol \"Connectable[DividerPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"NonPolarizedPorts\" is not assignable to type \"DividerPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"NonPolarizedPorts\" is not assignable to \"DividerPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py:16:5 - error: Type of \"_\" is unknown (reportUnknownVariableType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py:16:34 - error: Argument of type \"BadDefinition\" cannot be assigned to parameter \"definition\" of type \"Definition[I@instantiate]\" in function \"instantiate\"\n  \u00a0\u00a0\"BadDefinition\" is incompatible with protocol \"Definition[I@instantiate]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"I_co@Definition\" is covariant, but \"NotConnectable\" is not a subtype of \"I@instantiate\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"NotConnectable\" is not assignable to type \"Connectable[object]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"NotConnectable\" is incompatible with protocol \"Connectable[object]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"ports\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py:12:20 - error: Argument of type \"BlockInstance[DividerPorts]\" cannot be assigned to parameter \"value\" of type \"Block[DividerPorts]\" in function \"requires_block\"\n  \u00a0\u00a0\"Reified[Block[DividerPorts], DividerPorts]\" is not assignable to \"Block[DividerPorts]\" (reportArgumentType)\n18 errors, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py": [
+        16
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py": [
+        16
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\nERROR Argument `ResistorSpec` is not assignable to parameter `value` with type `Reified[ResistorSpec, NonPolarizedPorts]` in function `consume_resistor` [bad-argument-type]\n  --> docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py:10:18\n   |\n10 | consume_resistor(ResistorSpec(10.0))  # expect-error\n   |                  ^^^^^^^^^^^^^^^^^^\nERROR Argument `ResistorSpec` is not assignable to parameter `value` with type `Connectable[@_]` in function `endpoints_of` [bad-argument-type]\n  --> docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py:10:14\n   |\n10 | endpoints_of(ResistorSpec(10.0))  # expect-error\n   |              ^^^^^^^^^^^^^^^^^^\n  Protocol `Connectable` requires attribute `ports`\nERROR Argument `Block[DividerPorts]` is not assignable to parameter `value` with type `Connectable[@_]` in function `endpoints_of` [bad-argument-type]\n  --> docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py:11:14\n   |\n11 | endpoints_of(divider)  # expect-error\n   |              ^^^^^^^\n  Protocol `Connectable` requires attribute `ports`\nERROR Object of class `Block` has no attribute `ports` [missing-attribute]\n --> docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py:8:9\n  |\n8 |     _ = divider.ports  # expect-error\n  |         ^^^^^^^^^^^^^\nERROR Argument `Net` is not assignable to parameter `*endpoints` with type `Port` in function `runtime_model.BlockBuilder.net` [bad-argument-type]\n --> docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py:7:22\n  |\n7 |     builder.net(\"n\", net)  # expect-error\n  |                      ^^^\nERROR Argument `ResistorSpec` is not assignable to parameter `*endpoints` with type `Port` in function `runtime_model.BlockBuilder.net` [bad-argument-type]\n --> docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py:7:22\n  |\n7 |     builder.net(\"n\", ResistorSpec(10.0))  # expect-error\n  |                      ^^^^^^^^^^^^^^^^^^\nERROR Argument `Block[DividerPorts]` is not assignable to parameter `*endpoints` with type `Port` in function `runtime_model.BlockBuilder.net` [bad-argument-type]\n --> docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py:8:22\n  |\n8 |     builder.net(\"n\", divider)  # expect-error\n  |                      ^^^^^^^\nERROR Argument `Port` is not assignable to parameter `net` with type `Net` in function `runtime_model.BlockBuilder.expose` [bad-argument-type]\n --> docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py:7:24\n  |\n7 |     _ = builder.expose(resistor.ports.a)  # expect-error\n  |                        ^^^^^^^^^^^^^^^^\nERROR Missing argument `ports` in function `runtime_model.BlockBuilder.build` [missing-argument]\n --> docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py:7:22\n  |\n7 |     _ = builder.build()  # expect-error\n  |                      ^^\nERROR Missing argument `definition` in function `runtime_model.BlockBuilder.instantiate` [missing-argument]\n --> docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py:7:28\n  |\n7 |     _ = builder.instantiate(\"R1\")  # expect-error\n  |                            ^^^^^^\nERROR Argument `Reified[ResistorSpec, NonPolarizedPorts]` is not assignable to parameter `value` with type `Connectable[DividerPorts]` in function `requires_divider` [bad-argument-type]\n  --> docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py:11:22\n   |\n11 |     requires_divider(resistor)  # expect-error\n   |                      ^^^^^^^^\n  `Reified[ResistorSpec, NonPolarizedPorts].ports` has type `NonPolarizedPorts`, which is not assignable to `() -> DividerPorts`, the property getter for `Connectable.ports`\nERROR `NotConnectable` is not assignable to upper bound `Connectable[object]` of type variable `I` [bad-specialization]\n  --> docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py:16:28\n   |\n16 |     _ = builder.instantiate(\"X\", BadDefinition())  # expect-error\n   |                            ^^^^^^^^^^^^^^^^^^^^^^\nERROR Argument `Reified[Block[DividerPorts], DividerPorts]` is not assignable to parameter `value` with type `Block[DividerPorts]` in function `requires_block` [bad-argument-type]\n  --> docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py:12:20\n   |\n12 |     requires_block(divider.instantiate(\"VD\"))  # expect-error\n   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py": [
+        16
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py": [
+        8
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py": [
+        16
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T07-runtime-graph/cases/positive_public_surface.py"
+    ],
+    "output": "docs/experiments/T07-runtime-graph/cases/n01_spec_not_occurrence.py:10: error: Argument 1 to \"consume_resistor\" has incompatible type \"ResistorSpec\"; expected \"Reified[ResistorSpec, NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n02_spec_not_connectable.py:10: error: Argument 1 to \"endpoints_of\" has incompatible type \"ResistorSpec\"; expected \"Connectable[Never]\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n03_block_not_connectable.py:11: error: Argument 1 to \"endpoints_of\" has incompatible type \"Block[DividerPorts]\"; expected \"Connectable[Never]\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n04_block_ports_attribute.py:8: error: \"Block[DividerPorts]\" has no attribute \"ports\"  [attr-defined]\ndocs/experiments/T07-runtime-graph/cases/n05_net_not_endpoint.py:7: error: Argument 2 to \"net\" of \"BlockBuilder\" has incompatible type \"Net\"; expected \"Port\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n06_spec_not_endpoint.py:7: error: Argument 2 to \"net\" of \"BlockBuilder\" has incompatible type \"ResistorSpec\"; expected \"Port\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n07_block_not_endpoint.py:8: error: Argument 2 to \"net\" of \"BlockBuilder\" has incompatible type \"Block[DividerPorts]\"; expected \"Port\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n08_endpoint_not_export.py:7: error: Argument 1 to \"expose\" of \"BlockBuilder\" has incompatible type \"Port\"; expected \"Net\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n09_build_missing_ports.py:7: error: Missing named argument \"ports\" for \"build\" of \"BlockBuilder\"  [call-arg]\ndocs/experiments/T07-runtime-graph/cases/n10_instantiate_missing_definition.py:7: error: Missing positional argument \"definition\" in call to \"instantiate\" of \"BlockBuilder\"  [call-arg]\ndocs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py:11: error: Argument 1 to \"requires_divider\" has incompatible type \"Reified[ResistorSpec, NonPolarizedPorts]\"; expected \"Connectable[DividerPorts]\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py:11: note: Following member(s) of \"Reified[ResistorSpec, NonPolarizedPorts]\" have conflicts:\ndocs/experiments/T07-runtime-graph/cases/n11_wrong_nominal_interface.py:11: note:     ports: expected \"DividerPorts\", got \"NonPolarizedPorts\"\ndocs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py:16: error: Argument 2 to \"instantiate\" of \"BlockBuilder\" has incompatible type \"BadDefinition\"; expected \"Definition[Connectable[object]]\"  [arg-type]\ndocs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py:16: note: Following member(s) of \"BadDefinition\" have conflicts:\ndocs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py:16: note:     Expected:\ndocs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py:16: note:         def instantiate(self, name: str) -> I\ndocs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py:16: note:     Got:\ndocs/experiments/T07-runtime-graph/cases/n12_non_connectable_definition_result.py:16: note:         def instantiate(self, name: str) -> NotConnectable\ndocs/experiments/T07-runtime-graph/cases/n13_occurrence_not_block.py:12: error: Argument 1 to \"requires_block\" has incompatible type \"Reified[Block[DividerPorts], DividerPorts]\"; expected \"Block[DividerPorts]\"  [arg-type]\n",
+    "exit_code": 1
+  }
+]

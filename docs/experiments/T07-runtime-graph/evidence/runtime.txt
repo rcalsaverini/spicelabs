@@ -1,0 +1,99 @@
+T07 runtime probe summary
+=========================
+  §15.3 row 1: instantiate one ResistorSpec twice: 22 assertions, 0 expected rejections
+  §15.3 row 2: instantiate same composite twice: 30 assertions, 0 expected rejections
+  §15.3 row 3: construct equivalent blocks independently: 16 assertions, 0 expected rejections
+  §15.3 row 4: duplicate occurrence/net names; namespaces: 16 assertions, 2 expected rejections
+  §15.3 rows 5-6: repeated endpoint / endpoint on two nets: 13 assertions, 2 expected rejections
+  §15.3 rows 7-8, 25: foreign / descendant / export endpoints: 55 assertions, 14 expected rejections
+  §15.3 rows 9, 13: empty net rejected; singleton accepted/exposed: 14 assertions, 1 expected rejections
+  §15.3 rows 10, 12: no-connect conflict and intentional open: 17 assertions, 3 expected rejections
+  §15.3 row 11: finalize with unassigned terminal rejected: 17 assertions, 4 expected rejections
+  §15.3 rows 13-14: public aliases and exposed singleton: 15 assertions, 0 expected rejections
+  §15.3 row 15: child aliases join parent local groups: 7 assertions, 0 expected rejections
+  §15.3 row 16: same local names in separate children: 15 assertions, 0 expected rejections
+  §15.3 row 17: same-name grounds not implicitly wired: 5 assertions, 0 expected rejections
+  §15.3 row 18: finite feedback cycle accepted: 10 assertions, 0 expected rejections
+  §15.3 row 19: cyclic structural containment rejected: 29 assertions, 3 expected rejections
+  §15.3 rows 20-21: PortVector cardinality and width rejection: 29 assertions, 10 expected rejections
+  §15.3 row 22: ordered immutable vector preserved: 10 assertions, 3 expected rejections
+  §14.1 voltage_divider: independent counts and topology: 27 assertions, 0 expected rejections
+  §15.3 row 23: r2r_ladder n=1: 38 assertions, 0 expected rejections
+  §15.3 row 23: r2r_ladder n=4: 72 assertions, 0 expected rejections
+  §15.3 row 23: r2r_ladder n=8: 116 assertions, 0 expected rejections
+  §15.3 row 24: abstract comparator and timer: 22 assertions, 3 expected rejections
+  §15.3 row 26: deterministic rebuild of reference fixtures: 16 assertions, 0 expected rejections
+  immutable reusable blocks and handles: 19 assertions, 7 expected rejections
+  builder lifecycle, failure cleanup, deterministic exit: 48 assertions, 12 expected rejections
+  interface binding validation and unsupported containers: 13 assertions, 3 expected rejections
+TOTAL assertions: 691
+TOTAL expected rejection checks: 67
+Expected rejection contexts and exception types:
+  01. [DuplicateOccurrenceNameError] row4 duplicate occurrence: duplicate occurrence name 'R1' in block 'duplicate-occurrence'; occurrence names are unique within one builder occurrence namespace
+  02. [DuplicateNetNameError] row4 duplicate net: duplicate net name 'shared' in block 'duplicate-net'; net names are unique within one builder net namespace
+  03. [RepeatedEndpointError] row5 repeated endpoint: endpoint R1.a appears more than once in net 'dup' of block 'membership'
+  04. [EndpointAlreadyOnNetError] row6 endpoint on two nets: endpoint R1.a is already assigned to local net 'n1' and cannot join net 'n2' in block 'membership'
+  05. [ForeignEndpointError] row7 endpoint from another builder: net 'foreign_builder' in block 'scope': endpoint FR.a does not belong to this builder scope (endpoints are local to the builder that created them)
+  06. [ForeignEndpointError] row7 detached definition-hook endpoint: net 'detached_endpoint' in block 'scope': endpoint DET.a does not belong to this builder scope (endpoints are local to the builder that created them)
+  07. [ForeignEndpointError] row7 detached composite endpoint: net 'detached_composite' in block 'scope': endpoint DETD.vin does not belong to this builder scope (endpoints are local to the builder that created them)
+  08. [DescendantEndpointError] row25 inspected private descendant endpoint: net 'private_child' in block 'scope': endpoint LEFT.R1.a is a private descendant endpoint of a child occurrence; wire only that child's public ports
+  09. [DescendantEndpointError] row25 private descendant no-connect: no_connect in block 'scope': endpoint LEFT.R1.b is a private descendant endpoint of a child occurrence; wire only that child's public ports
+  10. [ExportHandleError] row8 export handle as local endpoint: net 'export_as_endpoint' in block 'scope': <export net='local_net'> is a declaration-side export handle, not a local child endpoint
+  11. [ExportHandleError] row8 export handle in no_connect: no_connect in block 'scope': <export net='local_net'> is a declaration-side export handle, not a local child endpoint
+  12. [InvalidEndpointError] row7 Net object as endpoint: net 'net_object' in block 'scope': expected a local occurrence endpoint, got Net
+  13. [InvalidEndpointError] row7 Block as endpoint: net 'block_object' in block 'scope': expected a local occurrence endpoint, got Block
+  14. [InvalidEndpointError] row7 specification as endpoint: net 'spec_object' in block 'scope': expected a local occurrence endpoint, got ResistorSpec
+  15. [InvalidExportError] expose occurrence endpoint: expose in block 'scope' requires a local Net, got Port
+  16. [ForeignNetError] expose foreign net: expose in block 'scope': net 'fn' does not belong to this builder scope
+  17. [DescendantNetError] expose private descendant net: expose in block 'scope' cannot bind private descendant net 'LEFT.net.vin'
+  18. [InvalidExportError] export handle from another builder in interface: interface entry 'only' in block 'foreign-export-interface' is an export handle owned by another builder scope
+  19. [EmptyNetError] row9 empty net: net 'empty' in block 'singleton' must declare at least one local occurrence endpoint; empty nets are invalid in v0.1
+  20. [NoConnectConflictError] row10 wired then no_connect: endpoint R1.a is already wired to net 'n' and cannot be marked no-connect in block 'no-connect-wired-first'
+  21. [NoConnectConflictError] row10 no_connect then wire: endpoint R1.a is already marked no-connect and cannot join net 'n' in block 'no-connect-first'
+  22. [DuplicateNoConnectError] duplicate no-connect: endpoint R1.a is already marked no-connect in block 'no-connect-first'
+  23. [UnassignedTerminalError] row11 primitive unassigned: finalization of block 'unassigned-primitive' failed: unassigned terminal(s) [R1.b]; assign each terminal to exactly one local net or mark it no_connect
+  24. [BuilderStateError] operations after failed build: builder 'unassigned-primitive' is not active (state='failed'); use it inside 'with BlockBuilder()'
+  25. [BuilderStateError] rebuild after failed build: builder 'unassigned-primitive' is not active (state='failed'); use it inside 'with BlockBuilder()'
+  26. [UnassignedTerminalError] row11 composite unassigned: finalization of block 'unassigned-composite' failed: unassigned terminal(s) [D.gnd, D.out]; assign each terminal to exactly one local net or mark it no_connect
+  27. [CyclicContainmentError] row19 self-recursive definition: cyclic or infinite structural containment: definition SelfRecursiveDefinition re-entered while active; containment path: SelfRecursiveDefinition:TOP -> SelfRecursiveDefinition:CHILD
+  28. [CyclicContainmentError] row19 mutual containment cycle: cyclic or infinite structural containment: definition MutualDefinition re-entered while active; containment path: MutualDefinition:TOP -> MutualDefinition:NEXT -> MutualDefinition:NEXT
+  29. [StructuralExpansionError] row19 unbounded fresh-definition expansion: structural expansion exceeded prototype containment depth 128: definition FreshRecursiveDefinition was not proven finite; recent path: FreshRecursiveDefinition:NEXT -> FreshRecursiveDefinition:NEXT -> FreshRecursiveDefinition:NEXT -> FreshRecursiveDefinition:NEXT -> FreshRecursiveDefinition:NEXT
+  30. [PortVectorError] row20 width 8 with 7 endpoints: Port-vector cardinality mismatch: width=8, ports=7
+  31. [PortVectorError] row21 width 0: Width must be a positive integer (not bool)
+  32. [PortVectorError] row21 width -1: Width must be a positive integer (not bool)
+  33. [PortVectorError] row21 width True: Width must be a positive integer (not bool)
+  34. [PortVectorError] row21 width False: Width must be a positive integer (not bool)
+  35. [PortVectorError] row21 negative width with matching length: Width must be a positive integer (not bool)
+  36. [ConstructionError] §14.9 invalid r2r width 0: At least one bit is required
+  37. [ConstructionError] §14.9 invalid r2r width -1: At least one bit is required
+  38. [ConstructionError] §14.9 invalid r2r width True: At least one bit is required
+  39. [ConstructionError] §14.9 invalid r2r width False: At least one bit is required
+  40. [FrozenInstanceError] PortVector interface dataclass immutability: cannot assign to field 'first'
+  41. [FrozenInstanceError] Port handle immutability: cannot assign to field 'owner'
+  42. [FrozenInstanceError] PortVector immutability: cannot assign to field 'width'
+  43. [UnsupportedModelError] row24 comparator unsupported consumer: unsupported abstract definition IdealComparatorSpec: no physical or simulation model supplied by this consumer
+  44. [UnsupportedModelError] row24 timer unsupported consumer: unsupported abstract definition Timer555Spec: no physical or simulation model supplied by this consumer
+  45. [UnassignedTerminalError] row24 abstract unassigned terminals: finalization of block 'abstract-unassigned' failed: unassigned terminal(s) [TIMER.control, TIMER.discharge, TIMER.gnd, TIMER.out, TIMER.reset, TIMER.threshold, TIMER.trigger]; assign each terminal to exactly one local net or mark it no_connect
+  46. [FrozenInstanceError] Block immutability: cannot assign to field '_interface'
+  47. [ConstructionError] forged Block constructor: Block values must be produced by BlockBuilder.build()
+  48. [FrozenInstanceError] occurrence immutability: cannot assign to field 'name'
+  49. [FrozenInstanceError] endpoint immutability: cannot assign to field 'owner'
+  50. [FrozenInstanceError] local net immutability: cannot assign to field 'name'
+  51. [FrozenInstanceError] public endpoint immutability: cannot assign to field 'address'
+  52. [ConstructionError] forged Reified occurrence: occurrences require trusted construction; use a builder
+  53. [BuilderStateError] operation before entering context: builder 'lifecycle' is not active (state='created'); use it inside 'with BlockBuilder()'
+  54. [BuilderStateError] build before entering context: builder 'lifecycle' is not active (state='created'); use it inside 'with BlockBuilder()'
+  55. [BuilderStateError] re-enter active builder: builder 'lifecycle' cannot be re-entered (state='active')
+  56. [BuilderStateError] operation after context exit: builder 'lifecycle' is not active (state='closed'); use it inside 'with BlockBuilder()'
+  57. [BuilderStateError] build after context exit: builder 'lifecycle' is not active (state='closed'); use it inside 'with BlockBuilder()'
+  58. [BuilderStateError] re-enter closed builder: builder 'lifecycle' cannot be re-entered (state='closed')
+  59. [BuilderStateError] instantiate after successful build: builder 'build-lifecycle' is not active (state='built'); use it inside 'with BlockBuilder()'
+  60. [BuilderStateError] second build: builder 'build-lifecycle' is not active (state='built'); use it inside 'with BlockBuilder()'
+  61. [BuilderStateError] operation after exception close: builder 'exception' is not active (state='closed'); use it inside 'with BlockBuilder()'
+  62. [ForeignEndpointError] abandoned endpoint rejected by clean builder: net 'bad' in block 'clean': endpoint R1.a does not belong to this builder scope (endpoints are local to the builder that created them)
+  63. [ForeignNetError] abandoned net rejected by clean builder: expose in block 'clean': net 'n' does not belong to this builder scope
+  64. [InvalidExportError] abandoned export handle in interface: interface entry 'only' in block 'foreign-export-build' is an export handle owned by another builder scope
+  65. [InvalidExportError] endpoint handle offered as public interface entry: interface entry 'only' in block 'endpoint-as-interface' must be an export handle from this builder, got R1.a
+  66. [InterfaceError] mutable interface dataclass rejected: Mutable dataclass MutablePorts at $
+  67. [InvalidExportError] forged export handle rejected: interface entry 'only' in block 'unexposed-interface' is an export handle owned by another builder scope
+runtime_probe: ALL ASSERTIONS PASSED

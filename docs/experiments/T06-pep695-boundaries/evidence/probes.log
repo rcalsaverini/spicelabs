@@ -1,0 +1,413 @@
+mypy 2.4.1: MISMATCH
+/dev/null: No [mypy] section in config file
+docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py:70: error: Argument 1 to "accept_attrs" has incompatible type "Attrs[DogSpec, DogPorts]"; expected "Attrs[Spec, Ports]"  [arg-type]
+docs/experiments/T06-pep695-boundaries/probes/function_specialization.py:13: error: Type application is only supported for generic classes  [misc]
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py": [
+      13
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py": [
+      70
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py": []
+  }
+}
+pyright 1.1.414: MISMATCH
+/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py:19:13 - error: "assert_type" mismatch: expected "DACPorts[Literal[8]]" but received "DACPorts[int]" (reportAssertTypeFailure)
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py:26:13 - error: "assert_type" mismatch: expected "DACPorts[Literal[8]]" but received "DACPorts[int]" (reportAssertTypeFailure)
+/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py:41:13 - error: "assert_type" mismatch: expected "tuple[Connectable[object], object]" but received "tuple[Connectable[Ports | OtherPorts], Ports | OtherPorts]" (reportAssertTypeFailure)
+/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py:13:1 - error: Object of type "(value: T@identity) -> T@identity" is not subscriptable (reportIndexIssue)
+/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py:43:13 - error: "assert_type" mismatch: expected "Block[DACPorts[Literal[8]]]" but received "Block[DACPorts[int]]" (reportAssertTypeFailure)
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py:44:16 - error: Argument of type "Block[DACPorts[int]]" cannot be assigned to parameter "dac" of type "Connectable[DACPorts[Literal[8]]]" in function "requires_8bits"
+    "Block[DACPorts[int]]" is incompatible with protocol "Connectable[DACPorts[Literal[8]]]"
+      "ports" is an incompatible type
+        Type "() -> DACPorts[int]" is not assignable to type "() -> P@Connectable"
+          "Connectable[P@Connectable]" is not assignable to "Block[DACPorts[int]]"
+          Function return type "DACPorts[int]" is incompatible with type "P@Connectable"
+            Type "DACPorts[int]" is not assignable to type "DACPorts[Literal[8]]" (reportArgumentType)
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py:47:13 - error: "assert_type" mismatch: expected "Block[DACPorts[Literal[4]]]" but received "Block[DACPorts[int]]" (reportAssertTypeFailure)
+/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py:90:18 - error: Argument of type "PortVector[Port, Literal[8]]" cannot be assigned to parameter "value" of type "PortVector[Port, int]" in function "accept_frozen_pv"
+    "PortVector[Port, Literal[8]]" is not assignable to "PortVector[Port, int]"
+      Type parameter "N@PortVector" is invariant, but "Literal[8]" is not the same as "int" (reportArgumentType)
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py:93:12 - error: Argument of type "DACPorts[Literal[8]]" cannot be assigned to parameter "value" of type "DACPorts[int]" in function "accept_dac"
+    "DACPorts[Literal[8]]" is not assignable to "DACPorts[int]"
+      Type parameter "N@DACPorts" is invariant, but "Literal[8]" is not the same as "int" (reportArgumentType)
+/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py:70:14 - error: Argument of type "Attrs[DogSpec, DogPorts]" cannot be assigned to parameter "value" of type "Attrs[Spec, Ports]" in function "accept_attrs"
+    "Attrs[DogSpec, DogPorts]" is not assignable to "Attrs[Spec, Ports]"
+      Type parameter "D@Attrs" is invariant, but "DogSpec" is not the same as "Spec"
+      Type parameter "P@Attrs" is invariant, but "DogPorts" is not the same as "Ports" (reportArgumentType)
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py:73:15 - error: Argument of type "Frozen[DogSpec, DogPorts]" cannot be assigned to parameter "value" of type "Frozen[Spec, Ports]" in function "accept_frozen"
+    "Frozen[DogSpec, DogPorts]" is not assignable to "Frozen[Spec, Ports]"
+      Type parameter "D@Frozen" is invariant, but "DogSpec" is not the same as "Spec"
+      Type parameter "P@Frozen" is invariant, but "DogPorts" is not the same as "Ports" (reportArgumentType)
+/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py:36:13 - error: "assert_type" mismatch: expected "tuple[Animal, Animal]" but received "tuple[Dog | Cat, Dog | Cat]" (reportAssertTypeFailure)
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py:39:13 - error: "assert_type" mismatch: expected "tuple[object, object]" but received "tuple[Dog | Rock, Dog | Rock]" (reportAssertTypeFailure)
+13 errors, 0 warnings, 0 informations
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py": [
+      19,
+      26
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py": [
+      41
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py": [
+      13
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py": [
+      43,
+      44,
+      47
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py": [
+      90,
+      93
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py": [
+      70,
+      73
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py": [
+      36,
+      39
+    ]
+  }
+}
+ty 1.5.0: MISMATCH
+error[type-assertion-failure]: Argument does not have asserted type `tuple[Connectable[object], object]`
+  --> docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py:41:1
+   |
+41 | assert_type(mixed, tuple[Connectable[object], object])
+   | ^^^^^^^^^^^^-----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |             |
+   |             Inferred type is `tuple[Connectable[Ports | OtherPorts], Ports | OtherPorts]`
+info: `tuple[Connectable[Ports | OtherPorts], Ports | OtherPorts]` is a subtype of `tuple[Connectable[object], object]`, but they are not equivalent
+
+error[not-subscriptable]: Cannot subscript object of type `def identity[T](value: T) -> T` with no `__getitem__` method
+  --> docs/experiments/T06-pep695-boundaries/probes/function_specialization.py:13:1
+   |
+13 | identity[int](1)
+   | ^^^^^^^^^^^^^
+
+error[type-assertion-failure]: Argument does not have asserted type `Block[DACPorts[int]]`
+  --> docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py:53:1
+   |
+53 | assert_type(bare8, Block[DACPorts[int]])
+   | ^^^^^^^^^^^^-----^^^^^^^^^^^^^^^^^^^^^^^
+   |             |
+   |             Inferred type is `Block[DACPorts[Literal[8]]]`
+info: `Block[DACPorts[Literal[8]]]` is a subtype of `Block[DACPorts[int]]`, but they are not equivalent
+
+error[invalid-argument-type]: Argument to function `accept_frozen_pv` is incorrect
+  --> docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py:90:18
+   |
+90 | accept_frozen_pv(make_frozen_pv())
+   |                  ^^^^^^^^^^^^^^^^ Expected `PortVector[Port, int]`, found `PortVector[Port, Literal[8]]`
+info: Function defined here
+  --> docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py:74:5
+   |
+74 | def accept_frozen_pv(value: PortVector[Port, int]) -> None:
+   |     ^^^^^^^^^^^^^^^^ ---------------------------- Parameter declared here
+info: `PortVector` is invariant in its second type parameter
+info: For more information, see https://docs.astral.sh/ty/reference/typing-faq/#invariant-generics
+
+error[invalid-argument-type]: Argument to function `accept_dac` is incorrect
+  --> docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py:93:12
+   |
+93 | accept_dac(make_dac())
+   |            ^^^^^^^^^^ Expected `DACPorts[int]`, found `DACPorts[Literal[8]]`
+info: Function defined here
+  --> docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py:86:5
+   |
+86 | def accept_dac(value: DACPorts[int]) -> None:
+   |     ^^^^^^^^^^ -------------------- Parameter declared here
+info: `DACPorts` is invariant in its type parameter
+info: For more information, see https://docs.astral.sh/ty/reference/typing-faq/#invariant-generics
+
+error[invalid-argument-type]: Argument to function `accept_attrs` is incorrect
+  --> docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py:70:14
+   |
+70 | accept_attrs(attrs_value)
+   |              ^^^^^^^^^^^ Expected `Attrs[Spec, Ports]`, found `Attrs[DogSpec, DogPorts]`
+info: Function defined here
+  --> docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py:58:5
+   |
+58 | def accept_attrs(value: Attrs[Spec, Ports]) -> None:
+   |     ^^^^^^^^^^^^ ------------------------- Parameter declared here
+info: `Attrs` is invariant in its first and second type parameters
+info: For more information, see https://docs.astral.sh/ty/reference/typing-faq/#invariant-generics
+
+error[invalid-argument-type]: Argument to function `accept_frozen` is incorrect
+  --> docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py:73:15
+   |
+73 | accept_frozen(frozen_value)
+   |               ^^^^^^^^^^^^ Expected `Frozen[Spec, Ports]`, found `Frozen[DogSpec, DogPorts]`
+info: Function defined here
+  --> docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py:62:5
+   |
+62 | def accept_frozen(value: Frozen[Spec, Ports]) -> None:
+   |     ^^^^^^^^^^^^^ -------------------------- Parameter declared here
+info: `Frozen` is invariant in its first and second type parameters
+info: For more information, see https://docs.astral.sh/ty/reference/typing-faq/#invariant-generics
+
+error[type-assertion-failure]: Argument does not have asserted type `tuple[Animal, Animal]`
+  --> docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py:36:1
+   |
+36 | assert_type(mismatched, tuple[Animal, Animal])
+   | ^^^^^^^^^^^^----------^^^^^^^^^^^^^^^^^^^^^^^^
+   |             |
+   |             Inferred type is `tuple[Dog | Cat, Dog | Cat]`
+info: `tuple[Dog | Cat, Dog | Cat]` is a subtype of `tuple[Animal, Animal]`, but they are not equivalent
+
+error[type-assertion-failure]: Argument does not have asserted type `tuple[object, object]`
+  --> docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py:39:1
+   |
+39 | assert_type(unrelated, tuple[object, object])
+   | ^^^^^^^^^^^^---------^^^^^^^^^^^^^^^^^^^^^^^^
+   |             |
+   |             Inferred type is `tuple[Dog | Rock, Dog | Rock]`
+info: `tuple[Dog | Rock, Dog | Rock]` is a subtype of `tuple[object, object]`, but they are not equivalent
+
+Found 9 diagnostics
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py": [
+      41
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py": [
+      13
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py": [
+      53
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py": [
+      90,
+      93
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py": [
+      70,
+      73
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py": [
+      36,
+      39
+    ]
+  }
+}
+basedpyright 1.40.2: MISMATCH
+/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py:19:13 - error: "assert_type" mismatch: expected "DACPorts[Literal[8]]" but received "DACPorts[int]" (reportAssertTypeFailure)
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py:26:13 - error: "assert_type" mismatch: expected "DACPorts[Literal[8]]" but received "DACPorts[int]" (reportAssertTypeFailure)
+/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py:41:13 - error: "assert_type" mismatch: expected "tuple[Connectable[object], object]" but received "tuple[Connectable[Ports | OtherPorts], Ports | OtherPorts]" (reportAssertTypeFailure)
+/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py:13:1 - error: Object of type "(value: T@identity) -> T@identity" is not subscriptable (reportIndexIssue)
+/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py:43:13 - error: "assert_type" mismatch: expected "Block[DACPorts[Literal[8]]]" but received "Block[DACPorts[int]]" (reportAssertTypeFailure)
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py:44:16 - error: Argument of type "Block[DACPorts[int]]" cannot be assigned to parameter "dac" of type "Connectable[DACPorts[Literal[8]]]" in function "requires_8bits"
+    "Block[DACPorts[int]]" is incompatible with protocol "Connectable[DACPorts[Literal[8]]]"
+      "ports" is an incompatible type
+        Type "() -> DACPorts[int]" is not assignable to type "() -> P@Connectable"
+          "Connectable[P@Connectable]" is not assignable to "Block[DACPorts[int]]"
+          Function return type "DACPorts[int]" is incompatible with type "P@Connectable"
+            Type "DACPorts[int]" is not assignable to type "DACPorts[Literal[8]]" (reportArgumentType)
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py:47:13 - error: "assert_type" mismatch: expected "Block[DACPorts[Literal[4]]]" but received "Block[DACPorts[int]]" (reportAssertTypeFailure)
+/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py:90:18 - error: Argument of type "PortVector[Port, Literal[8]]" cannot be assigned to parameter "value" of type "PortVector[Port, int]" in function "accept_frozen_pv"
+    "PortVector[Port, Literal[8]]" is not assignable to "PortVector[Port, int]"
+      Type parameter "N@PortVector" is invariant, but "Literal[8]" is not the same as "int" (reportArgumentType)
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py:93:12 - error: Argument of type "DACPorts[Literal[8]]" cannot be assigned to parameter "value" of type "DACPorts[int]" in function "accept_dac"
+    "DACPorts[Literal[8]]" is not assignable to "DACPorts[int]"
+      Type parameter "N@DACPorts" is invariant, but "Literal[8]" is not the same as "int" (reportArgumentType)
+/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py:70:14 - error: Argument of type "Attrs[DogSpec, DogPorts]" cannot be assigned to parameter "value" of type "Attrs[Spec, Ports]" in function "accept_attrs"
+    "Attrs[DogSpec, DogPorts]" is not assignable to "Attrs[Spec, Ports]"
+      Type parameter "D@Attrs" is invariant, but "DogSpec" is not the same as "Spec"
+      Type parameter "P@Attrs" is invariant, but "DogPorts" is not the same as "Ports" (reportArgumentType)
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py:73:15 - error: Argument of type "Frozen[DogSpec, DogPorts]" cannot be assigned to parameter "value" of type "Frozen[Spec, Ports]" in function "accept_frozen"
+    "Frozen[DogSpec, DogPorts]" is not assignable to "Frozen[Spec, Ports]"
+      Type parameter "D@Frozen" is invariant, but "DogSpec" is not the same as "Spec"
+      Type parameter "P@Frozen" is invariant, but "DogPorts" is not the same as "Ports" (reportArgumentType)
+/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py:36:13 - error: "assert_type" mismatch: expected "tuple[Animal, Animal]" but received "tuple[Dog | Cat, Dog | Cat]" (reportAssertTypeFailure)
+  /home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py:39:13 - error: "assert_type" mismatch: expected "tuple[object, object]" but received "tuple[Dog | Rock, Dog | Rock]" (reportAssertTypeFailure)
+13 errors, 0 warnings, 0 notes
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py": [
+      19,
+      26
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py": [
+      41
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py": [
+      13
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py": [
+      43,
+      44,
+      47
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py": [
+      90,
+      93
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py": [
+      70,
+      73
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py": [
+      36,
+      39
+    ]
+  }
+}
+pyrefly 1.5.3: MISMATCH
+ WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes`. Checks in other environments may not include these paths.
+ WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist
+ERROR assert_type(tuple[Connectable[OtherPorts | Ports], OtherPorts | Ports], tuple[Connectable[object], object]) failed [assert-type]
+  --> docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py:41:12
+   |
+41 | assert_type(mixed, tuple[Connectable[object], object])
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR `identity` is not subscriptable [unsupported-operation]
+  --> docs/experiments/T06-pep695-boundaries/probes/function_specialization.py:13:1
+   |
+13 | identity[int](1)
+   | ^^^^^^^^^^^^^
+ERROR Argument `Attrs[DogSpec, DogPorts]` is not assignable to parameter `value` with type `Attrs[Spec, Ports]` in function `accept_attrs` [bad-argument-type]
+  --> docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py:70:14
+   |
+70 | accept_attrs(attrs_value)
+   |              ^^^^^^^^^^^
+ERROR assert_type(tuple[Cat | Dog, Cat | Dog], tuple[Animal, Animal]) failed [assert-type]
+  --> docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py:36:12
+   |
+36 | assert_type(mismatched, tuple[Animal, Animal])
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR assert_type(tuple[Dog | Rock, Dog | Rock], tuple[object, object]) failed [assert-type]
+  --> docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py:39:12
+   |
+39 | assert_type(unrelated, tuple[object, object])
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py": [
+      41
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py": [
+      13
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py": [
+      70
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py": [
+      36,
+      39
+    ]
+  }
+}
+zuban 0.11.2: MISMATCH
+docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py:41: error: Expression is of type "tuple[Connectable[Ports | OtherPorts], Ports | OtherPorts]", not "tuple[Connectable[object], object]"  [assert-type]
+docs/experiments/T06-pep695-boundaries/probes/function_specialization.py:13: error: Type application is only supported for generic classes  [misc]
+docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py:70: error: Argument 1 to "accept_attrs" has incompatible type "Attrs[DogSpec, DogPorts]"; expected "Attrs[Spec, Ports]"  [arg-type]
+docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py:36: error: Expression is of type "tuple[Dog | Cat, Dog | Cat]", not "tuple[Animal, Animal]"  [assert-type]
+docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py:39: error: Expression is of type "tuple[Dog | Rock, Dog | Rock]", not "tuple[object, object]"  [assert-type]
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/alias_default_bare.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/expose_relationship.py": [
+      41
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/function_specialization.py": [
+      13
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/literal_generic_inference.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/portvector_variance.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/reified_frozen_variance.py": [
+      70
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/probes/same_type_inference.py": [
+      36,
+      39
+    ]
+  }
+}

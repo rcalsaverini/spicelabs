@@ -1,0 +1,47 @@
+Probe: probes/variance_inference.py
+Expected divergence: PEP 695 frozen dataclass covariance (from_pep695_frozen line 56).
+All other covariance helpers are controls and are clean in every tool.
+
+=== mypy 2.4.1 ===
+exit=0
+
+=== pyright 1.1.414 ===
+/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/probes/variance_inference.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/probes/variance_inference.py:56:25 - error: Argument of type "Pep695Frozen[Ports]" cannot be assigned to parameter "value" of type "Pep695Frozen[object]" in function "takes_pep695_frozen"
+    "Pep695Frozen[Ports]" is not assignable to "Pep695Frozen[object]"
+      Type parameter "P@Pep695Frozen" is invariant, but "Ports" is not the same as "object" (reportArgumentType)
+1 error, 0 warnings, 0 informations
+exit=1
+
+=== ty 1.5.0 ===
+error[invalid-argument-type]: Argument to function `takes_pep695_frozen` is incorrect
+  --> docs/experiments/T01-core-occurrences/probes/variance_inference.py:56:25
+   |
+56 |     takes_pep695_frozen(value)
+   |                         ^^^^^ Expected `Pep695Frozen[object]`, found `Pep695Frozen[Ports]`
+info: Function defined here
+  --> docs/experiments/T01-core-occurrences/probes/variance_inference.py:51:5
+   |
+51 | def takes_pep695_frozen(value: Pep695Frozen[object]) -> None:
+   |     ^^^^^^^^^^^^^^^^^^^ --------------------------- Parameter declared here
+info: `Pep695Frozen` is invariant in its type parameter
+info: For more information, see https://docs.astral.sh/ty/reference/typing-faq/#invariant-generics
+
+Found 1 diagnostic
+exit=1
+
+=== basedpyright 1.40.2 ===
+/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/probes/variance_inference.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/probes/variance_inference.py:56:25 - error: Argument of type "Pep695Frozen[Ports]" cannot be assigned to parameter "value" of type "Pep695Frozen[object]" in function "takes_pep695_frozen"
+    "Pep695Frozen[Ports]" is not assignable to "Pep695Frozen[object]"
+      Type parameter "P@Pep695Frozen" is invariant, but "Ports" is not the same as "object" (reportArgumentType)
+1 error, 0 warnings, 0 notes
+exit=1
+
+=== pyrefly 1.5.3 ===
+exit=0
+
+=== zuban 0.11.2 ===
+
+exit=0
+

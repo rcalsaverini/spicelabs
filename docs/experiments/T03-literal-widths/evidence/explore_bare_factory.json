@@ -1,0 +1,182 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py": [
+        35,
+        36,
+        39
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\ndocs/experiments/T03-literal-widths/results/explore_bare_factory.py:35: error: Expression is of type \"Block[DACPorts[int]]\", not \"Block[DACPorts[Literal[8]]]\"  [assert-type]\ndocs/experiments/T03-literal-widths/results/explore_bare_factory.py:36: error: Expression is of type \"Block[DACPorts[int]]\", not \"Block[DACPorts[Literal[8]]]\"  [assert-type]\ndocs/experiments/T03-literal-widths/results/explore_bare_factory.py:39: error: Expression is of type \"Block[DACPorts[int]]\", not \"Block[DACPorts[Literal[8]]]\"  [assert-type]\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        39
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py:33:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[4]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py:34:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[8]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py:35:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[8]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py:36:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[8]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py:37:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[8]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py:39:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[8]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n6 errors, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py"
+    ],
+    "output": "All checks passed!\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        39
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py:33:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[4]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py:34:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[8]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py:35:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[8]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py:36:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[8]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py:37:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[8]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py:39:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[8]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n6 errors, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py": [
+        35,
+        36,
+        39
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\nERROR assert_type(Block[DACPorts[int]], Block[DACPorts[Literal[8]]]) failed [assert-type]\n  --> docs/experiments/T03-literal-widths/results/explore_bare_factory.py:35:16\n   |\n35 |     assert_type(bare_r2r_ladder(8, 10 * kOhm), Block[DACPorts[Literal[8]]])\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR assert_type(Block[DACPorts[int]], Block[DACPorts[Literal[8]]]) failed [assert-type]\n  --> docs/experiments/T03-literal-widths/results/explore_bare_factory.py:36:16\n   |\n36 |     assert_type(bare_r2r_ladder(FINAL_WIDTH, 10 * kOhm), Block[DACPorts[Literal[8]]])\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR assert_type(Block[DACPorts[int]], Block[DACPorts[Literal[8]]]) failed [assert-type]\n  --> docs/experiments/T03-literal-widths/results/explore_bare_factory.py:39:16\n   |\n39 |     assert_type(bare_r2r_ladder(local_final8, 10 * kOhm), Block[DACPorts[Literal[8]]])\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py": [
+        35,
+        36,
+        39
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_bare_factory.py"
+    ],
+    "output": "docs/experiments/T03-literal-widths/results/explore_bare_factory.py:35: error: Expression is of type \"Block[DACPorts[int]]\", not \"Block[DACPorts[Literal[8]]]\"  [assert-type]\ndocs/experiments/T03-literal-widths/results/explore_bare_factory.py:36: error: Expression is of type \"Block[DACPorts[int]]\", not \"Block[DACPorts[Literal[8]]]\"  [assert-type]\ndocs/experiments/T03-literal-widths/results/explore_bare_factory.py:39: error: Expression is of type \"Block[DACPorts[int]]\", not \"Block[DACPorts[Literal[8]]]\"  [assert-type]\n",
+    "exit_code": 1
+  }
+]

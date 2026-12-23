@@ -1,0 +1,174 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py": [
+        41,
+        42
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\ndocs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:41: error: Argument 1 to \"requires_third_party_coupled\" has incompatible type \"ResistorSpec\"; expected \"CoupledDefinition[Never, ThirdPartyPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:42: error: Argument 1 to \"requires_polarized_coupled\" has incompatible type \"ResistorSpec\"; expected \"CoupledDefinition[Never, PolarizedPorts]\"  [arg-type]\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py": [
+        41,
+        42
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:41:34 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"definition\" of type \"CoupledDefinition[D@requires_third_party_coupled, ThirdPartyPorts]\" in function \"requires_third_party_coupled\"\n  \u00a0\u00a0\"ResistorSpec\" is incompatible with protocol \"CoupledDefinition[D@requires_third_party_coupled, ThirdPartyPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"instantiate\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"(name: str) -> Resistor\" is not assignable to type \"(name: str) -> Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Function return type \"Resistor\" is incompatible with type \"Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Reified[ResistorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[D@CoupledDefinition, P@CoupledDefinition]\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:42:32 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"definition\" of type \"CoupledDefinition[D@requires_polarized_coupled, PolarizedPorts]\" in function \"requires_polarized_coupled\"\n  \u00a0\u00a0\"ResistorSpec\" is incompatible with protocol \"CoupledDefinition[D@requires_polarized_coupled, PolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"instantiate\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"(name: str) -> Resistor\" is not assignable to type \"(name: str) -> Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Function return type \"Resistor\" is incompatible with type \"Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Reified[ResistorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[D@CoupledDefinition, P@CoupledDefinition]\" (reportArgumentType)\n2 errors, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py": [
+        41,
+        42
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py"
+    ],
+    "output": "error[invalid-argument-type]: Argument to function `requires_third_party_coupled` is incorrect\n  --> docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:41:34\n   |\n41 |     requires_third_party_coupled(ResistorSpec(10_000.0))\n   |                                  ^^^^^^^^^^^^^^^^^^^^^^ Expected `CoupledDefinition[Unknown, ThirdPartyPorts]`, found `ResistorSpec`\ninfo: type `ResistorSpec` is not assignable to protocol `CoupledDefinition[Unknown, ThirdPartyPorts]`\ninfo: \u2514\u2500\u2500 protocol member `instantiate` is incompatible\ninfo:     \u2514\u2500\u2500 incompatible return types: `Resistor` is not assignable to `Reified[Unknown, ThirdPartyPorts]`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:501:5\n    |\n501 | def requires_third_party_coupled[D](\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n502 |     definition: CoupledDefinition[D, ThirdPartyPorts],\n    |     ------------------------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_polarized_coupled` is incorrect\n  --> docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:42:32\n   |\n42 |     requires_polarized_coupled(ResistorSpec(10_000.0))\n   |                                ^^^^^^^^^^^^^^^^^^^^^^ Expected `CoupledDefinition[Unknown, PolarizedPorts]`, found `ResistorSpec`\ninfo: type `ResistorSpec` is not assignable to protocol `CoupledDefinition[Unknown, PolarizedPorts]`\ninfo: \u2514\u2500\u2500 protocol member `instantiate` is incompatible\ninfo:     \u2514\u2500\u2500 incompatible return types: `Resistor` is not assignable to `Reified[Unknown, PolarizedPorts]`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:495:5\n    |\n495 | def requires_polarized_coupled[D](\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^\n496 |     definition: CoupledDefinition[D, PolarizedPorts],\n    |     ------------------------------------------------ Parameter declared here\n\nFound 2 diagnostics\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py": [
+        41,
+        42
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:41:34 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"definition\" of type \"CoupledDefinition[D@requires_third_party_coupled, ThirdPartyPorts]\" in function \"requires_third_party_coupled\"\n  \u00a0\u00a0\"ResistorSpec\" is incompatible with protocol \"CoupledDefinition[D@requires_third_party_coupled, ThirdPartyPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"instantiate\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"(name: str) -> Resistor\" is not assignable to type \"(name: str) -> Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Function return type \"Resistor\" is incompatible with type \"Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Reified[ResistorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[D@CoupledDefinition, P@CoupledDefinition]\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:42:32 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"definition\" of type \"CoupledDefinition[D@requires_polarized_coupled, PolarizedPorts]\" in function \"requires_polarized_coupled\"\n  \u00a0\u00a0\"ResistorSpec\" is incompatible with protocol \"CoupledDefinition[D@requires_polarized_coupled, PolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"instantiate\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"(name: str) -> Resistor\" is not assignable to type \"(name: str) -> Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Function return type \"Resistor\" is incompatible with type \"Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Reified[ResistorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[D@CoupledDefinition, P@CoupledDefinition]\" (reportArgumentType)\n2 errors, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py": [
+        41,
+        42
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\nERROR Argument `ResistorSpec` is not assignable to parameter `definition` with type `CoupledDefinition[ResistorSpec, ThirdPartyPorts]` in function `prototype.requires_third_party_coupled` [bad-argument-type]\n  --> docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:41:34\n   |\n41 |     requires_third_party_coupled(ResistorSpec(10_000.0))\n   |                                  ^^^^^^^^^^^^^^^^^^^^^^\n  `ResistorSpec.instantiate` has type `(name: str) -> Reified[ResistorSpec, NonPolarizedPorts]`, which is not assignable to `(name: str) -> Reified[@_, ThirdPartyPorts]`, the type of `CoupledDefinition.instantiate`\nERROR Argument `ResistorSpec` is not assignable to parameter `definition` with type `CoupledDefinition[ResistorSpec, PolarizedPorts]` in function `prototype.requires_polarized_coupled` [bad-argument-type]\n  --> docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:42:32\n   |\n42 |     requires_polarized_coupled(ResistorSpec(10_000.0))\n   |                                ^^^^^^^^^^^^^^^^^^^^^^\n  `ResistorSpec.instantiate` has type `(name: str) -> Reified[ResistorSpec, NonPolarizedPorts]`, which is not assignable to `(name: str) -> Reified[@_, PolarizedPorts]`, the type of `CoupledDefinition.instantiate`\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py": [
+        41,
+        42
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py"
+    ],
+    "output": "docs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:41: error: Argument 1 to \"requires_third_party_coupled\" has incompatible type \"ResistorSpec\"; expected \"CoupledDefinition[ResistorSpec, ThirdPartyPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:41: note: Following member(s) of \"ResistorSpec\" have conflicts:\ndocs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:41: note:     Expected:\ndocs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:41: note:         def instantiate(name: str) -> Reified[D, ThirdPartyPorts]\ndocs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:41: note:     Got:\ndocs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:41: note:         def instantiate(name: str) -> Reified[ResistorSpec, NonPolarizedPorts]\ndocs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:42: error: Argument 1 to \"requires_polarized_coupled\" has incompatible type \"ResistorSpec\"; expected \"CoupledDefinition[ResistorSpec, PolarizedPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:42: note: Following member(s) of \"ResistorSpec\" have conflicts:\ndocs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:42: note:     Expected:\ndocs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:42: note:         def instantiate(name: str) -> Reified[D, PolarizedPorts]\ndocs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:42: note:     Got:\ndocs/experiments/T02-interfaces-protocols/results/explore_builder_bounds.py:42: note:         def instantiate(name: str) -> Reified[ResistorSpec, NonPolarizedPorts]\n",
+    "exit_code": 1
+  }
+]

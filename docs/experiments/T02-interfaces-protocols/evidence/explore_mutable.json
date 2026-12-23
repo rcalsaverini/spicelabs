@@ -1,0 +1,169 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py": [
+        28
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\ndocs/experiments/T02-interfaces-protocols/results/explore_mutable.py:28: error: Covariant type variable \"T_co\" used in protocol where invariant one is expected  [misc]\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py": [
+        28,
+        43
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py:28:7 - error: Type variable \"T_co\" used in generic Protocol \"MutableProtocol\" should be invariant (reportInvalidTypeVarUse)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py:43:21 - error: Cannot assign to attribute \"value\" for class \"LegacyMutable[Derived]\"\n  \u00a0\u00a0\"Base\" is not assignable to \"Derived\" (reportAttributeAccessIssue)\n2 errors, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py": [
+        28,
+        43
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py"
+    ],
+    "output": "error[invalid-protocol]: Type variable `T_co` in protocol `MutableProtocol` should be invariant, but is covariant\n  --> docs/experiments/T02-interfaces-protocols/results/explore_mutable.py:28:7\n   |\n28 | class MutableProtocol(Protocol[T_co]):\n   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[invalid-assignment]: Object of type `Base` is not assignable to attribute `value` of type `Derived`\n  --> docs/experiments/T02-interfaces-protocols/results/explore_mutable.py:43:5\n   |\n43 |     widened.value = Base()\n   |     ^^^^^^^^^^^^^\n\nFound 2 diagnostics\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py": [
+        28,
+        43
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py:28:7 - error: Type variable \"T_co\" used in generic Protocol \"MutableProtocol\" should be invariant (reportInvalidTypeVarUse)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py:43:21 - error: Cannot assign to attribute \"value\" for class \"LegacyMutable[Derived]\"\n  \u00a0\u00a0\"Base\" is not assignable to \"Derived\" (reportAttributeAccessIssue)\n2 errors, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py": [
+        28
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_mutable.py"
+    ],
+    "output": "docs/experiments/T02-interfaces-protocols/results/explore_mutable.py:28: error: Covariant type variable \"T_co\" used in protocol where Invariant one is expected  [misc]\n",
+    "exit_code": 1
+  }
+]

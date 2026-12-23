@@ -1,0 +1,198 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\ndocs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:19: error: Expression is of type \"Animal\", not \"int\"  [assert-type]\ndocs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:20: error: Expression is of type \"Dog\", not \"int\"  [assert-type]\ndocs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:21: error: Expression is of type \"Animal\", not \"int\"  [assert-type]\ndocs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:22: error: Expression is of type \"Animal\", not \"int\"  [assert-type]\ndocs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:23: error: Expression is of type \"object\", not \"int\"  [assert-type]\ndocs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:24: error: Expression is of type \"Reified[object, NonPolarizedPorts]\", not \"int\"  [assert-type]\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:19:17 - error: \"assert_type\" mismatch: expected \"int\" but received \"Dog | Cat\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:20:17 - error: \"assert_type\" mismatch: expected \"int\" but received \"Dog\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:21:17 - error: \"assert_type\" mismatch: expected \"int\" but received \"Animal\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:22:17 - error: \"assert_type\" mismatch: expected \"int\" but received \"Dog | Cat\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:23:17 - error: \"assert_type\" mismatch: expected \"int\" but received \"int | str\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:24:17 - error: \"assert_type\" mismatch: expected \"int\" but received \"Reified[ResistorSpec, NonPolarizedPorts] | Reified[InductorSpec, NonPolarizedPorts]\" (reportAssertTypeFailure)\n6 errors, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py"
+    ],
+    "output": "error[type-assertion-failure]: Argument does not have asserted type `int`\n  --> docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:19:5\n   |\n19 |     assert_type(same_type(dog, cat), int)\n   |     ^^^^^^^^^^^^-------------------^^^^^^\n   |                 |\n   |                 Inferred type is `Dog | Cat`\ninfo: `int` and `Dog | Cat` are not equivalent types\n\nerror[type-assertion-failure]: Argument does not have asserted type `int`\n  --> docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:20:5\n   |\n20 |     assert_type(same_type(dog, Dog()), int)\n   |     ^^^^^^^^^^^^---------------------^^^^^^\n   |                 |\n   |                 Inferred type is `Dog`\ninfo: `int` and `Dog` are not equivalent types\n\nerror[type-assertion-failure]: Argument does not have asserted type `int`\n  --> docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:21:5\n   |\n21 |     assert_type(same_type(dog, animal), int)\n   |     ^^^^^^^^^^^^----------------------^^^^^^\n   |                 |\n   |                 Inferred type is `Animal`\ninfo: `int` and `Animal` are not equivalent types\n\nerror[type-assertion-failure]: Argument does not have asserted type `int`\n  --> docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:22:5\n   |\n22 |     assert_type(same_with_bound(dog, cat), int)\n   |     ^^^^^^^^^^^^-------------------------^^^^^^\n   |                 |\n   |                 Inferred type is `Dog | Cat`\ninfo: `int` and `Dog | Cat` are not equivalent types\n\nerror[type-assertion-failure]: Argument does not have asserted type `int`\n  --> docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:23:5\n   |\n23 |     assert_type(same_type(1, \"one\"), int)\n   |     ^^^^^^^^^^^^-------------------^^^^^^\n   |                 |\n   |                 Inferred type is `Literal[1, \"one\"]`\ninfo: `int` and `Literal[1, \"one\"]` are not equivalent types\n\nerror[type-assertion-failure]: Argument does not have asserted type `int`\n  --> docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:24:5\n   |\n24 |     assert_type(same_type(resistor, inductor), int)\n   |     ^^^^^^^^^^^^-----------------------------^^^^^^\n   |                 |\n   |                 Inferred type is `Reified[ResistorSpec, NonPolarizedPorts] | Reified[InductorSpec, NonPolarizedPorts]`\ninfo: `int` and `Reified[ResistorSpec, NonPolarizedPorts] | Reified[InductorSpec, NonPolarizedPorts]` are not equivalent types\n\nFound 6 diagnostics\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:19:17 - error: \"assert_type\" mismatch: expected \"int\" but received \"Dog | Cat\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:20:17 - error: \"assert_type\" mismatch: expected \"int\" but received \"Dog\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:21:17 - error: \"assert_type\" mismatch: expected \"int\" but received \"Animal\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:22:17 - error: \"assert_type\" mismatch: expected \"int\" but received \"Dog | Cat\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:23:17 - error: \"assert_type\" mismatch: expected \"int\" but received \"int | str\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:24:17 - error: \"assert_type\" mismatch: expected \"int\" but received \"Reified[ResistorSpec, NonPolarizedPorts] | Reified[InductorSpec, NonPolarizedPorts]\" (reportAssertTypeFailure)\n6 errors, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\nERROR assert_type(Cat | Dog, int) failed [assert-type]\n  --> docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:19:16\n   |\n19 |     assert_type(same_type(dog, cat), int)\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR assert_type(Dog, int) failed [assert-type]\n  --> docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:20:16\n   |\n20 |     assert_type(same_type(dog, Dog()), int)\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR assert_type(Animal, int) failed [assert-type]\n  --> docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:21:16\n   |\n21 |     assert_type(same_type(dog, animal), int)\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR assert_type(Cat | Dog, int) failed [assert-type]\n  --> docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:22:16\n   |\n22 |     assert_type(same_with_bound(dog, cat), int)\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR assert_type(int | str, int) failed [assert-type]\n  --> docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:23:16\n   |\n23 |     assert_type(same_type(1, \"one\"), int)\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR assert_type(Reified[InductorSpec, NonPolarizedPorts] | Reified[ResistorSpec, NonPolarizedPorts], int) failed [assert-type]\n  --> docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:24:16\n   |\n24 |     assert_type(same_type(resistor, inductor), int)\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py"
+    ],
+    "output": "docs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:19: error: Expression is of type \"Dog | Cat\", not \"int\"  [assert-type]\ndocs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:20: error: Expression is of type \"Dog\", not \"int\"  [assert-type]\ndocs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:21: error: Expression is of type \"Animal\", not \"int\"  [assert-type]\ndocs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:22: error: Expression is of type \"Dog | Cat\", not \"int\"  [assert-type]\ndocs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:23: error: Expression is of type \"int | str\", not \"int\"  [assert-type]\ndocs/experiments/T02-interfaces-protocols/results/explore_common_supertype.py:24: error: Expression is of type \"Reified[ResistorSpec, NonPolarizedPorts] | Reified[InductorSpec, NonPolarizedPorts]\", not \"int\"  [assert-type]\n",
+    "exit_code": 1
+  }
+]

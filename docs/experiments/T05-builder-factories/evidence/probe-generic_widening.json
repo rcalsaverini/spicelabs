@@ -1,0 +1,156 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\ndocs/experiments/T05-builder-factories/probes/generic_widening.py:40: note: Revealed type is \"t05_dsl.Timer555Ports\"\ndocs/experiments/T05-builder-factories/probes/generic_widening.py:45: note: Revealed type is \"object\"\ndocs/experiments/T05-builder-factories/probes/generic_widening.py:47: note: Revealed type is \"t05_dsl.NE555Spec | t05_dsl.Block[t05_dsl.Timer555Ports]\"\ndocs/experiments/T05-builder-factories/probes/generic_widening.py:49: note: Revealed type is \"t05_dsl.Reified[object, t05_dsl.Timer555Ports]\"\ndocs/experiments/T05-builder-factories/probes/generic_widening.py:50: note: Revealed type is \"t05_dsl.Timer555Ports\"\ndocs/experiments/T05-builder-factories/probes/generic_widening.py:52: note: Revealed type is \"t05_dsl.Timer555Ports\"\ndocs/experiments/T05-builder-factories/probes/generic_widening.py:54: note: Revealed type is \"t05_dsl.Definition[t05_dsl.Connectable[t05_dsl.Timer555Ports]]\"\ndocs/experiments/T05-builder-factories/probes/generic_widening.py:56: note: Revealed type is \"Literal[8]\"\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py"
+    ],
+    "output": "0 errors, 0 warnings, 0 informations\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py"
+    ],
+    "output": "info[revealed-type]: Revealed type\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:40:17\n   |\n40 |     reveal_type(same)\n   |                 ^^^^ `Timer555Ports`\n\ninfo[revealed-type]: Revealed type\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:45:17\n   |\n45 |     reveal_type(mixed)\n   |                 ^^^^^ `Timer555Ports | DividerPorts`\n\ninfo[revealed-type]: Revealed type\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:47:17\n   |\n47 |     reveal_type(union)\n   |                 ^^^^^ `NE555Spec | Block[Timer555Ports]`\n\ninfo[revealed-type]: Revealed type\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:49:17\n   |\n49 |     reveal_type(occurrence)\n   |                 ^^^^^^^^^^ `Reified[NE555Spec, Timer555Ports] | Reified[Block[Timer555Ports], Timer555Ports]`\n\ninfo[revealed-type]: Revealed type\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:50:17\n   |\n50 |     reveal_type(occurrence.ports)\n   |                 ^^^^^^^^^^^^^^^^ `Timer555Ports`\n\ninfo[revealed-type]: Revealed type\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:52:17\n   |\n52 |     reveal_type(erased)\n   |                 ^^^^^^ `Timer555Ports`\n\ninfo[revealed-type]: Revealed type\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:54:17\n   |\n54 |     reveal_type(erased_boundary)\n   |                 ^^^^^^^^^^^^^^^ `NE555Spec | Block[Timer555Ports]`\n\ninfo[revealed-type]: Revealed type\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:56:17\n   |\n56 |     reveal_type(literal_width)\n   |                 ^^^^^^^^^^^^^ `Literal[8]`\n\nFound 8 diagnostics\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py"
+    ],
+    "output": "0 errors, 0 warnings, 0 notes\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\n INFO revealed type: Timer555Ports [reveal-type]\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:40:16\n   |\n40 |     reveal_type(same)\n   |                ------\n INFO revealed type: DividerPorts | Timer555Ports [reveal-type]\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:45:16\n   |\n45 |     reveal_type(mixed)\n   |                -------\n INFO revealed type: Block[Timer555Ports] | NE555Spec [reveal-type]\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:47:16\n   |\n47 |     reveal_type(union)\n   |                -------\n INFO revealed type: Reified[Block[Timer555Ports], Timer555Ports] | Reified[NE555Spec, Timer555Ports] [reveal-type]\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:49:16\n   |\n49 |     reveal_type(occurrence)\n   |                ------------\n INFO revealed type: Timer555Ports [reveal-type]\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:50:16\n   |\n50 |     reveal_type(occurrence.ports)\n   |                ------------------\n INFO revealed type: Timer555Ports [reveal-type]\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:52:16\n   |\n52 |     reveal_type(erased)\n   |                --------\n INFO revealed type: Definition[Connectable[Timer555Ports]] [reveal-type]\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:54:16\n   |\n54 |     reveal_type(erased_boundary)\n   |                -----------------\n INFO revealed type: Literal[8] [reveal-type]\n  --> docs/experiments/T05-builder-factories/probes/generic_widening.py:56:16\n   |\n56 |     reveal_type(literal_width)\n   |                ---------------\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/generic_widening.py"
+    ],
+    "output": "docs/experiments/T05-builder-factories/probes/generic_widening.py:40: note: Revealed type is \"t05_dsl.Timer555Ports\"\ndocs/experiments/T05-builder-factories/probes/generic_widening.py:45: note: Revealed type is \"t05_dsl.Timer555Ports | t05_dsl.DividerPorts\"\ndocs/experiments/T05-builder-factories/probes/generic_widening.py:47: note: Revealed type is \"t05_dsl.NE555Spec | t05_dsl.Block[t05_dsl.Timer555Ports]\"\ndocs/experiments/T05-builder-factories/probes/generic_widening.py:49: note: Revealed type is \"t05_dsl.Reified[t05_dsl.NE555Spec, t05_dsl.Timer555Ports] | t05_dsl.Reified[t05_dsl.Block[t05_dsl.Timer555Ports], t05_dsl.Timer555Ports]\"\ndocs/experiments/T05-builder-factories/probes/generic_widening.py:50: note: Revealed type is \"t05_dsl.Timer555Ports\"\ndocs/experiments/T05-builder-factories/probes/generic_widening.py:52: note: Revealed type is \"t05_dsl.Timer555Ports\"\ndocs/experiments/T05-builder-factories/probes/generic_widening.py:54: note: Revealed type is \"t05_dsl.Definition[t05_dsl.Connectable[t05_dsl.Timer555Ports]]\"\ndocs/experiments/T05-builder-factories/probes/generic_widening.py:56: note: Revealed type is \"Literal[8]\"\n",
+    "exit_code": 0
+  }
+]

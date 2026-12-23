@@ -1,0 +1,56 @@
+{
+  "python": "3.14.10",
+  "lazy_aliases": {
+    "before_definitions": [
+      "NameError",
+      "NameError"
+    ],
+    "BlockInstance_kind": "TypeAliasType",
+    "BlockInstance_value": "__main__.Reified[__main__.Block[P], P]",
+    "BlockInstance_specialized_origin": "BlockInstance",
+    "Component_value": "__main__.Reified[D, P]"
+  },
+  "named_alias": {
+    "Resistor_kind": "TypeAliasType",
+    "Resistor_value": "__main__.Reified[__main__.ResistorSpec, __main__.ResistorPorts]",
+    "call_error": "'typing.TypeAliasType' object is not callable",
+    "isinstance_error": "isinstance() arg 2 must be a type, a tuple of types, or a union",
+    "component_specialization_error": "'typing.TypeAliasType' object is not callable",
+    "protocol_isinstance_error": "Instance and class checks can only be used with @runtime_checkable protocols"
+  },
+  "dac_default": {
+    "bound": "<class 'int'>",
+    "default": "typing.Literal[8]",
+    "constructor_default_width": 8,
+    "constructor_override_width": 16,
+    "omitted_parameter_has_orig_class": false,
+    "explicit_specialization": "__main__.DACPorts[int]",
+    "runtime_wrong_bound_accepted": "__main__.DACPorts[str]",
+    "alias_specialization": "DACAlias[typing.Literal[4]]",
+    "alias_specialization_origin": "DACAlias",
+    "class_specialization_kind": "_GenericAlias",
+    "alias_specialization_kind": "GenericAlias",
+    "fixed_alias_value_origin": "DACAlias"
+  },
+  "generic_rules": {
+    "bad_default_order": "non-default type parameter 'U' follows default type parameter (<bad>, line 1)",
+    "dependent_bound_compiles_and_executes": true,
+    "dependent_bound_repr": "C[P]",
+    "explicit_function_specialization": "'function' object is not subscriptable"
+  },
+  "variance": {
+    "pep695_infer_variance": true,
+    "pep695_explicit_covariant": false,
+    "pep695_explicit_contravariant": false,
+    "protocol_infer_variance": true,
+    "sink_infer_variance": true,
+    "legacy_infer_variance": false,
+    "legacy_covariant": true,
+    "legacy_has_default": false,
+    "legacy_default_is_nodefault": true,
+    "legacy_typevar_default": "typing.Literal[8]",
+    "legacy_class_type_params": "()",
+    "legacy_class_parameters": "(+T_co,)"
+  }
+}
+runtime probe: PASS (all independent assertions succeeded)

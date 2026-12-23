@@ -1,0 +1,63 @@
+Python 3.14.10
+PASS Port is frozen
+PASS NonPolarizedPorts is frozen
+PASS PolarizedPorts is frozen
+PASS DiodePorts is frozen
+PASS VoltageRegulatorPorts is frozen
+PASS DividerPorts is frozen
+PASS SignalSourcePorts is frozen
+PASS ThirdPartyPorts is frozen
+PASS SpecializedThirdPartyPorts is frozen
+PASS NonPolarizedPorts.terminals
+PASS PolarizedPorts.terminals
+PASS DiodePorts.terminals
+PASS terminals property cannot be replaced
+PASS four structurally identical interfaces are distinct classes
+PASS VoltageRegulatorPorts has structurally identical fields
+PASS VoltageRegulatorPorts is a dataclass
+PASS DividerPorts has structurally identical fields
+PASS DividerPorts is a dataclass
+PASS SignalSourcePorts has structurally identical fields
+PASS SignalSourcePorts is a dataclass
+PASS ThirdPartyPorts has structurally identical fields
+PASS ThirdPartyPorts is a dataclass
+PASS SpecializedThirdPartyPorts has structurally identical fields
+PASS SpecializedThirdPartyPorts is a dataclass
+PASS isinstance does not equate structurally identical nominal interfaces
+PASS dataclass equality is nominal across distinct interface classes
+PASS two-terminal nominal interfaces are mutually distinct
+PASS equal-shaped two-terminal values compare unequal across classes
+PASS explicit dataclass inheritance does establish subclass identity
+PASS subclass relation is directional
+PASS occurrence runtime class is Reified
+PASS PEP 695 Resistor alias is not a runtime class
+PASS isinstance(value, Resistor alias) raises TypeError
+PASS Reified.ports is frozen
+PASS Reified.definition is frozen
+PASS ResistorSpec is frozen
+PASS TwoTerminalPorts isinstance accepts all three nominal two-terminal types
+PASS TwoTerminalPorts isinstance rejects a three-terminal interface
+PASS TwoTerminalPorts isinstance ignores the tuple length
+PASS PoweredSignalSource isinstance accepts structurally matching interfaces
+PASS PoweredSignalSource isinstance rejects missing members
+PASS PoweredSignalSource isinstance ignores wrong member types (gnd: str)
+PASS read-only property implementation passes PoweredSignalSource isinstance
+PASS mutable attribute implementation also passes isinstance
+PASS frozen interface also passes PoweredSignalSource isinstance
+PASS non-runtime-checkable mutable protocol rejects isinstance
+PASS mutable interface permits attribute writes at runtime
+PASS property-only interface rejects vin writes
+PASS AutoReifiedReadOnly property rejects direct writes
+PASS AutoReifiedReadOnly private storage is mutable at runtime
+PASS Reified satisfies Connectable runtime check
+PASS ResistorSpec is not Connectable
+PASS PropertyOnlyPorts without ports is not Connectable
+PASS third-party occurrence satisfies Connectable at runtime
+PASS third-party occurrence.ports satisfies PoweredSignalSource at runtime
+PASS occurrence wrapper itself does not expose vin/out/gnd directly
+PASS same_type(1, 2) returns first argument
+PASS same_type does not return second argument
+PASS same_type accepts unrelated runtime types
+PASS same_type(Dog(), Cat()) returns first object
+PASS same_type made no attempt to equate the two objects
+61 runtime checks passed on Python 3.14.10

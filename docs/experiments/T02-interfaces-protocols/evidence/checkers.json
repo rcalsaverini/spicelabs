@@ -1,0 +1,1450 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py": [
+        23
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py": [
+        9,
+        13
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py": [
+        6
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py": [
+        23
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py": [
+        9,
+        13
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py": [
+        6
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\ndocs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py:6: error: Covariant type variable \"T_co\" used in protocol where invariant one is expected  [misc]\ndocs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py:23: error: Argument 1 to \"take_base\" has incompatible type \"AutoMutable[Derived]\"; expected \"AutoMutable[Base]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py:5: error: Argument 1 to \"accept_two_terminal_interface\" has incompatible type \"WrongTerminalsPorts\"; expected \"TwoTerminalPorts\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py:5: note: Following member(s) of \"WrongTerminalsPorts\" have conflicts:\ndocs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py:5: note:     terminals: expected \"tuple[Port, Port]\", got \"tuple[Port, Port, Port]\"\ndocs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py:7: error: Value of type variable \"P\" of \"requires_powered\" cannot be \"WrongPoweredPorts\"  [type-var]\ndocs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py:12: error: Value of type variable \"D\" of \"requires_two_terminal_resistive\" cannot be \"DiodeSpec\"  [type-var]\ndocs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py:11: error: Argument 1 to \"requires_two_terminals\" has incompatible type \"Connectable[VoltageRegulatorPorts]\"; expected \"Connectable[TwoTerminalPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py:5: error: Argument 1 to \"needs_dog\" has incompatible type \"Animal\"; expected \"Dog\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py:7: error: Argument 2 to \"same_type\" has incompatible type \"Reified[InductorSpec, NonPolarizedPorts]\"; expected \"Reified[ResistorSpec, NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py:12: error: Value of type variable \"P\" of \"requires_powered\" cannot be \"TwoOfThreePorts\"  [type-var]\ndocs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py:7: error: Argument 1 to \"requires_nonpolarized\" has incompatible type \"Connectable[PolarizedPorts]\"; expected \"Connectable[NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py:7: error: Argument 1 to \"requires_regulator\" has incompatible type \"Connectable[ThirdPartyPorts]\"; expected \"Connectable[VoltageRegulatorPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py:7: error: Argument 1 to \"requires_regulator\" has incompatible type \"Connectable[SignalSourcePorts]\"; expected \"Connectable[VoltageRegulatorPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py:7: error: Argument 1 to \"requires_regulator\" has incompatible type \"Connectable[DividerPorts]\"; expected \"Connectable[VoltageRegulatorPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py:5: error: Argument 1 to \"requires_polarized_ports\" has incompatible type \"Connectable[DiodePorts]\"; expected \"Connectable[PolarizedPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py:5: error: Argument 1 to \"requires_nonpolarized\" has incompatible type \"Connectable[DiodePorts]\"; expected \"Connectable[NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py:5: error: Argument 1 to \"requires_resistor\" has incompatible type \"Reified[InductorSpec, NonPolarizedPorts]\"; expected \"Reified[ResistorSpec, NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py:5: error: Argument 1 to \"requires_mutable_powered\" has incompatible type \"PropertyOnlyPorts\"; expected \"MutablePoweredSignalSource\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py:5: note: Protocol member MutablePoweredSignalSource.gnd expected settable variable, got read-only attribute\ndocs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py:5: note: Protocol member MutablePoweredSignalSource.out expected settable variable, got read-only attribute\ndocs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py:5: note:     <1 more conflict(s) not shown>\ndocs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py:12: error: Value of type variable \"P\" of \"requires_powered\" cannot be \"NonPolarizedPorts\"  [type-var]\ndocs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py:12: error: Value of type variable \"P\" of \"terminal_ports\" cannot be \"VoltageRegulatorPorts\"  [type-var]\ndocs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py:5: error: Argument 1 to \"requires_mutable_powered\" has incompatible type \"SignalSourcePorts\"; expected \"MutablePoweredSignalSource\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py:5: note: Protocol member MutablePoweredSignalSource.gnd expected settable variable, got read-only attribute\ndocs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py:5: note: Protocol member MutablePoweredSignalSource.out expected settable variable, got read-only attribute\ndocs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py:5: note:     <1 more conflict(s) not shown>\ndocs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py:5: error: Argument 1 to \"requires_two_terminals\" has incompatible type \"ResistorSpec\"; expected \"Connectable[TwoTerminalPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py:5: error: Value of type variable \"D\" of \"requires_resistance\" cannot be \"DiodeSpec\"  [type-var]\ndocs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:9: error: Argument 1 to \"requires_polarized_coupled\" has incompatible type \"ResistorSpec\"; expected \"CoupledDefinition[Never, PolarizedPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:13: error: Argument 1 to \"requires_third_party_coupled\" has incompatible type \"ResistorSpec\"; expected \"CoupledDefinition[Never, ThirdPartyPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py:5: error: Value of type variable \"I\" of \"make_two_terminal_instance\" cannot be \"Reified[ThirdPartySpec, ThirdPartyPorts]\"  [type-var]\ndocs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py:10: error: Value of type variable \"I\" of \"make_instance_any\" cannot be \"int\"  [type-var]\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py": [
+        23
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py": [
+        9,
+        13
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py": [
+        6
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py": [
+        23
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py": [
+        9,
+        13
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py": [
+        6
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py:10:28 - error: Argument of type \"PlainDefinition\" cannot be assigned to parameter \"definition\" of type \"Definition[I@make_instance_any]\" in function \"make_instance_any\"\n  \u00a0\u00a0\"PlainDefinition\" is incompatible with protocol \"Definition[I@make_instance_any]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"I_co@Definition\" is covariant, but \"int\" is not a subtype of \"I@make_instance_any\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"int\" is not assignable to type \"AnyConnectable\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"int\" is incompatible with protocol \"AnyConnectable\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"ports\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py:23:15 - error: Argument of type \"AutoMutable[Derived]\" cannot be assigned to parameter \"value\" of type \"AutoMutable[Base]\" in function \"take_base\"\n  \u00a0\u00a0\"AutoMutable[Derived]\" is not assignable to \"AutoMutable[Base]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"T@AutoMutable\" is invariant, but \"Derived\" is not the same as \"Base\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py:5:38 - error: Argument of type \"ThirdPartySpec\" cannot be assigned to parameter \"definition\" of type \"Definition[I@make_two_terminal_instance]\" in function \"make_two_terminal_instance\"\n  \u00a0\u00a0\"ThirdPartySpec\" is incompatible with protocol \"Definition[I@make_two_terminal_instance]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"I_co@Definition\" is covariant, but \"ThirdPartyOccurrence\" is not a subtype of \"I@make_two_terminal_instance\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"ThirdPartyOccurrence\" is not assignable to type \"Connectable[TwoTerminalPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Reified[ThirdPartySpec, ThirdPartyPorts]\" is incompatible with protocol \"Connectable[TwoTerminalPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:9:32 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"definition\" of type \"CoupledDefinition[D@requires_polarized_coupled, PolarizedPorts]\" in function \"requires_polarized_coupled\"\n  \u00a0\u00a0\"ResistorSpec\" is incompatible with protocol \"CoupledDefinition[D@requires_polarized_coupled, PolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"instantiate\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"(name: str) -> Resistor\" is not assignable to type \"(name: str) -> Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Function return type \"Resistor\" is incompatible with type \"Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Reified[ResistorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[D@CoupledDefinition, P@CoupledDefinition]\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:13:34 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"definition\" of type \"CoupledDefinition[D@requires_third_party_coupled, ThirdPartyPorts]\" in function \"requires_third_party_coupled\"\n  \u00a0\u00a0\"ResistorSpec\" is incompatible with protocol \"CoupledDefinition[D@requires_third_party_coupled, ThirdPartyPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"instantiate\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"(name: str) -> Resistor\" is not assignable to type \"(name: str) -> Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Function return type \"Resistor\" is incompatible with type \"Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Reified[ResistorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[D@CoupledDefinition, P@CoupledDefinition]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py:6:7 - error: Type variable \"T_co\" used in generic Protocol \"MutableBoxProtocol\" should be invariant (reportInvalidTypeVarUse)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py:5:25 - error: Argument of type \"Reified[DiodeSpec, DiodePorts]\" cannot be assigned to parameter \"value\" of type \"Reified[D@requires_resistance, P@requires_resistance]\" in function \"requires_resistance\"\n  \u00a0\u00a0\"Reified[DiodeSpec, DiodePorts]\" is not assignable to \"Reified[D@requires_resistance, DiodePorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"DiodeSpec\" is not a subtype of \"D@requires_resistance\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DiodeSpec\" is not assignable to type \"HasResistance\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DiodeSpec\" is incompatible with protocol \"HasResistance\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"resistance\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py:5:28 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"value\" of type \"Connectable[TwoTerminalPorts]\" in function \"requires_two_terminals\"\n  \u00a0\u00a0\"ResistorSpec\" is incompatible with protocol \"Connectable[TwoTerminalPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py:5:30 - error: Argument of type \"SignalSourcePorts\" cannot be assigned to parameter \"value\" of type \"MutablePoweredSignalSource\" in function \"requires_mutable_powered\"\n  \u00a0\u00a0\"SignalSourcePorts\" is incompatible with protocol \"MutablePoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\"vin\" is not read-only in protocol\n  \u00a0\u00a0\u00a0\u00a0\"vin\" is writable in protocol\n  \u00a0\u00a0\u00a0\u00a0\"out\" is not read-only in protocol\n  \u00a0\u00a0\u00a0\u00a0\"out\" is writable in protocol\n  \u00a0\u00a0\u00a0\u00a0\"gnd\" is not read-only in protocol\n  \u00a0\u00a0\u00a0\u00a0\"gnd\" is writable in protocol (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py:12:20 - error: Argument of type \"Reified[ResistorSpec, VoltageRegulatorPorts]\" cannot be assigned to parameter \"value\" of type \"Reified[D@terminal_ports, P@terminal_ports]\" in function \"terminal_ports\"\n  \u00a0\u00a0\"Reified[ResistorSpec, VoltageRegulatorPorts]\" is not assignable to \"Reified[ResistorSpec, P@terminal_ports]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Reified\" is covariant, but \"VoltageRegulatorPorts\" is not a subtype of \"P@terminal_ports\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"VoltageRegulatorPorts\" is not assignable to type \"TwoTerminalPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"VoltageRegulatorPorts\" is incompatible with protocol \"TwoTerminalPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"terminals\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py:12:22 - error: Argument of type \"Reified[ResistorSpec, NonPolarizedPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[P@requires_powered]\" in function \"requires_powered\"\n  \u00a0\u00a0\"Reified[ResistorSpec, NonPolarizedPorts]\" is incompatible with protocol \"Connectable[P@requires_powered]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"NonPolarizedPorts\" is not a subtype of \"P@requires_powered\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"NonPolarizedPorts\" is not assignable to type \"PoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"NonPolarizedPorts\" is incompatible with protocol \"PoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"vin\" is not present\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"out\" is not present\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"gnd\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py:5:30 - error: Argument of type \"PropertyOnlyPorts\" cannot be assigned to parameter \"value\" of type \"MutablePoweredSignalSource\" in function \"requires_mutable_powered\"\n  \u00a0\u00a0\"PropertyOnlyPorts\" is incompatible with protocol \"MutablePoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\"vin\" is invariant because it is mutable\n  \u00a0\u00a0\u00a0\u00a0\"vin\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"property\" is not assignable to \"Port\"\n  \u00a0\u00a0\u00a0\u00a0\"out\" is invariant because it is mutable\n  \u00a0\u00a0\u00a0\u00a0\"out\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"property\" is not assignable to \"Port\"\n  \u00a0\u00a0\u00a0\u00a0\"gnd\" is invariant because it is mutable\n    ... (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py:5:23 - error: Argument of type \"Inductor\" cannot be assigned to parameter \"value\" of type \"Resistor\" in function \"requires_resistor\"\n  \u00a0\u00a0\"Reified[InductorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[ResistorSpec, NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"InductorSpec\" is not a subtype of \"ResistorSpec\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"InductorSpec\" is not assignable to \"ResistorSpec\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py:5:27 - error: Argument of type \"Connectable[DiodePorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[NonPolarizedPorts]\" in function \"requires_nonpolarized\"\n  \u00a0\u00a0\"Connectable[DiodePorts]\" is not assignable to \"Connectable[NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"DiodePorts\" is not a subtype of \"NonPolarizedPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DiodePorts\" is not assignable to \"NonPolarizedPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py:5:30 - error: Argument of type \"Connectable[DiodePorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[PolarizedPorts]\" in function \"requires_polarized_ports\"\n  \u00a0\u00a0\"Connectable[DiodePorts]\" is not assignable to \"Connectable[PolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"DiodePorts\" is not a subtype of \"PolarizedPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DiodePorts\" is not assignable to \"PolarizedPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py:7:24 - error: Argument of type \"Connectable[DividerPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[VoltageRegulatorPorts]\" in function \"requires_regulator\"\n  \u00a0\u00a0\"Connectable[DividerPorts]\" is not assignable to \"Connectable[VoltageRegulatorPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"DividerPorts\" is not a subtype of \"VoltageRegulatorPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DividerPorts\" is not assignable to \"VoltageRegulatorPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py:7:24 - error: Argument of type \"Connectable[SignalSourcePorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[VoltageRegulatorPorts]\" in function \"requires_regulator\"\n  \u00a0\u00a0\"Connectable[SignalSourcePorts]\" is not assignable to \"Connectable[VoltageRegulatorPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"SignalSourcePorts\" is not a subtype of \"VoltageRegulatorPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"SignalSourcePorts\" is not assignable to \"VoltageRegulatorPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py:7:24 - error: Argument of type \"Connectable[ThirdPartyPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[VoltageRegulatorPorts]\" in function \"requires_regulator\"\n  \u00a0\u00a0\"Connectable[ThirdPartyPorts]\" is not assignable to \"Connectable[VoltageRegulatorPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"ThirdPartyPorts\" is not a subtype of \"VoltageRegulatorPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"ThirdPartyPorts\" is not assignable to \"VoltageRegulatorPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py:7:27 - error: Argument of type \"Connectable[PolarizedPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[NonPolarizedPorts]\" in function \"requires_nonpolarized\"\n  \u00a0\u00a0\"Connectable[PolarizedPorts]\" is not assignable to \"Connectable[NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"PolarizedPorts\" is not a subtype of \"NonPolarizedPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"PolarizedPorts\" is not assignable to \"NonPolarizedPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py:12:22 - error: Argument of type \"Reified[ThirdPartySpec, TwoOfThreePorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[P@requires_powered]\" in function \"requires_powered\"\n  \u00a0\u00a0\"Reified[ThirdPartySpec, TwoOfThreePorts]\" is incompatible with protocol \"Connectable[P@requires_powered]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"TwoOfThreePorts\" is not a subtype of \"P@requires_powered\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"TwoOfThreePorts\" is not assignable to type \"PoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"TwoOfThreePorts\" is incompatible with protocol \"PoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"gnd\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py:7:23 - error: Argument of type \"Resistor | Inductor\" cannot be assigned to parameter \"value\" of type \"Resistor\" in function \"requires_resistor\"\n  \u00a0\u00a0Type \"Resistor | Inductor\" is not assignable to type \"Resistor\"\n  \u00a0\u00a0\u00a0\u00a0\"Reified[InductorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[ResistorSpec, NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"InductorSpec\" is not a subtype of \"ResistorSpec\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"InductorSpec\" is not assignable to \"ResistorSpec\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py:5:15 - error: Argument of type \"Dog | Cat\" cannot be assigned to parameter \"value\" of type \"Dog\" in function \"needs_dog\"\n  \u00a0\u00a0Type \"Dog | Cat\" is not assignable to type \"Dog\"\n  \u00a0\u00a0\u00a0\u00a0\"Cat\" is not assignable to \"Dog\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py:11:28 - error: Argument of type \"Connectable[VoltageRegulatorPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[TwoTerminalPorts]\" in function \"requires_two_terminals\"\n  \u00a0\u00a0\"Connectable[VoltageRegulatorPorts]\" is not assignable to \"Connectable[TwoTerminalPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"VoltageRegulatorPorts\" is not a subtype of \"TwoTerminalPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"VoltageRegulatorPorts\" is incompatible with protocol \"TwoTerminalPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"terminals\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py:12:37 - error: Argument of type \"Reified[DiodeSpec, NonPolarizedPorts]\" cannot be assigned to parameter \"value\" of type \"Reified[D@requires_two_terminal_resistive, TwoTerminalPorts]\" in function \"requires_two_terminal_resistive\"\n  \u00a0\u00a0\"Reified[DiodeSpec, NonPolarizedPorts]\" is not assignable to \"Reified[D@requires_two_terminal_resistive, TwoTerminalPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"DiodeSpec\" is not a subtype of \"D@requires_two_terminal_resistive\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DiodeSpec\" is not assignable to type \"HasResistance\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DiodeSpec\" is incompatible with protocol \"HasResistance\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"resistance\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py:7:22 - error: Argument of type \"Reified[ThirdPartySpec, WrongPoweredPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[P@requires_powered]\" in function \"requires_powered\"\n  \u00a0\u00a0\"Reified[ThirdPartySpec, WrongPoweredPorts]\" is incompatible with protocol \"Connectable[P@requires_powered]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"WrongPoweredPorts\" is not a subtype of \"P@requires_powered\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"WrongPoweredPorts\" is not assignable to type \"PoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"WrongPoweredPorts\" is incompatible with protocol \"PoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"gnd\" is an incompatible type (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py:5:35 - error: Argument of type \"WrongTerminalsPorts\" cannot be assigned to parameter \"value\" of type \"TwoTerminalPorts\" in function \"accept_two_terminal_interface\"\n  \u00a0\u00a0\"WrongTerminalsPorts\" is incompatible with protocol \"TwoTerminalPorts\"\n  \u00a0\u00a0\u00a0\u00a0\"terminals\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"() -> tuple[Port, Port, Port]\" is not assignable to type \"() -> tuple[Port, Port]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"TwoTerminalPorts\" is not assignable to \"WrongTerminalsPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Function return type \"tuple[Port, Port, Port]\" is incompatible with type \"tuple[Port, Port]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"tuple[Port, Port, Port]\" is not assignable to \"tuple[Port, Port]\" (reportArgumentType)\n26 errors, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py": [
+        23
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py": [
+        9,
+        13
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py": [
+        6
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py": [
+        23
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py": [
+        9,
+        13
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py": [
+        6
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py"
+    ],
+    "output": "error[invalid-argument-type]: Argument to function `make_instance_any` is incorrect\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py:10:28\n   |\n10 |     make_instance_any(\"x\", PlainDefinition())  # expect-error\n   |                            ^^^^^^^^^^^^^^^^^ Argument type `int` does not satisfy upper bound `AnyConnectable` of type variable `I`\ninfo: Type variable defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:379:23\n    |\n379 | def make_instance_any[I: AnyConnectable](\n    |                       ^^^^^^^^^^^^^^^^^\n\nerror[invalid-argument-type]: Argument to function `take_base` is incorrect\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py:23:15\n   |\n23 |     take_base(mutable)  # expect-error\n   |               ^^^^^^^ Expected `AutoMutable[Base]`, found `AutoMutable[Derived]`\ninfo: Function defined here\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py:17:5\n   |\n17 | def take_base(value: AutoMutable[Base]) -> None:\n   |     ^^^^^^^^^ ------------------------ Parameter declared here\ninfo: `AutoMutable` is invariant in its type parameter\ninfo: For more information, see https://docs.astral.sh/ty/reference/typing-faq/#invariant-generics\n\nerror[invalid-argument-type]: Argument to function `make_two_terminal_instance` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py:5:38\n  |\n5 |     make_two_terminal_instance(\"X1\", ThirdPartySpec())  # expect-error\n  |                                      ^^^^^^^^^^^^^^^^ Argument type `ThirdPartyOccurrence` does not satisfy upper bound `Connectable[TwoTerminalPorts]` of type variable `I`\ninfo: Type variable defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:403:32\n    |\n403 | def make_two_terminal_instance[I: Connectable[TwoTerminalPorts]](\n    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[invalid-argument-type]: Argument to function `requires_polarized_coupled` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:9:32\n  |\n9 |     requires_polarized_coupled(ResistorSpec(10_000.0))  # expect-error\n  |                                ^^^^^^^^^^^^^^^^^^^^^^ Expected `CoupledDefinition[Unknown, PolarizedPorts]`, found `ResistorSpec`\ninfo: type `ResistorSpec` is not assignable to protocol `CoupledDefinition[Unknown, PolarizedPorts]`\ninfo: \u2514\u2500\u2500 protocol member `instantiate` is incompatible\ninfo:     \u2514\u2500\u2500 incompatible return types: `Resistor` is not assignable to `Reified[Unknown, PolarizedPorts]`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:495:5\n    |\n495 | def requires_polarized_coupled[D](\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^\n496 |     definition: CoupledDefinition[D, PolarizedPorts],\n    |     ------------------------------------------------ Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_third_party_coupled` is incorrect\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:13:34\n   |\n13 |     requires_third_party_coupled(ResistorSpec(10_000.0))  # expect-error\n   |                                  ^^^^^^^^^^^^^^^^^^^^^^ Expected `CoupledDefinition[Unknown, ThirdPartyPorts]`, found `ResistorSpec`\ninfo: type `ResistorSpec` is not assignable to protocol `CoupledDefinition[Unknown, ThirdPartyPorts]`\ninfo: \u2514\u2500\u2500 protocol member `instantiate` is incompatible\ninfo:     \u2514\u2500\u2500 incompatible return types: `Resistor` is not assignable to `Reified[Unknown, ThirdPartyPorts]`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:501:5\n    |\n501 | def requires_third_party_coupled[D](\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n502 |     definition: CoupledDefinition[D, ThirdPartyPorts],\n    |     ------------------------------------------------- Parameter declared here\n\nerror[invalid-protocol]: Type variable `T_co` in protocol `MutableBoxProtocol` should be invariant, but is covariant\n --> docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py:6:7\n  |\n6 | class MutableBoxProtocol(Protocol[T_co]):  # expect-error\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[invalid-argument-type]: Argument to function `requires_resistance` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py:5:25\n  |\n5 |     requires_resistance(value)  # expect-error\n  |                         ^^^^^ Argument type `DiodeSpec` does not satisfy upper bound `HasResistance` of type variable `D`\ninfo: Type variable defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:451:25\n    |\n451 | def requires_resistance[D: HasResistance, P](value: Reified[D, P]) -> float:\n    |                         ^^^^^^^^^^^^^^^^\n\nerror[invalid-argument-type]: Argument to function `requires_two_terminals` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py:5:28\n  |\n5 |     requires_two_terminals(ResistorSpec(10_000.0))  # expect-error\n  |                            ^^^^^^^^^^^^^^^^^^^^^^ Expected `Connectable[TwoTerminalPorts]`, found `ResistorSpec`\ninfo: type `ResistorSpec` is not assignable to protocol `Connectable[TwoTerminalPorts]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is not defined on type `ResistorSpec`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:417:5\n    |\n417 | def requires_two_terminals(value: Connectable[TwoTerminalPorts]) -> None:\n    |     ^^^^^^^^^^^^^^^^^^^^^^ ------------------------------------ Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_mutable_powered` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py:5:30\n  |\n5 |     requires_mutable_powered(value)  # expect-error\n  |                              ^^^^^ Expected `MutablePoweredSignalSource`, found `SignalSourcePorts`\ninfo: type `SignalSourcePorts` is not assignable to protocol `MutablePoweredSignalSource`\ninfo: \u2514\u2500\u2500 protocol member `gnd` is incompatible\ninfo:     \u2514\u2500\u2500 the member does not accept writes of type `Port`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:447:5\n    |\n447 | def requires_mutable_powered(value: MutablePoweredSignalSource) -> None:\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^ --------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `terminal_ports` is incorrect\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py:12:20\n   |\n12 |     terminal_ports(value)  # expect-error\n   |                    ^^^^^ Argument type `VoltageRegulatorPorts` does not satisfy upper bound `TwoTerminalPorts` of type variable `P`\ninfo: Type variable defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:461:38\n    |\n461 | def terminal_ports[D: HasResistance, P: TwoTerminalPorts](value: Reified[D, P]) -> P:\n    |                                      ^^^^^^^^^^^^^^^^^^^\n\nerror[invalid-argument-type]: Argument to function `requires_powered` is incorrect\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py:12:22\n   |\n12 |     requires_powered(value)  # expect-error\n   |                      ^^^^^ Argument type `NonPolarizedPorts` does not satisfy upper bound `PoweredSignalSource` of type variable `P`\ninfo: Type variable defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:433:22\n    |\n433 | def requires_powered[P: PoweredSignalSource](value: Connectable[P]) -> None:\n    |                      ^^^^^^^^^^^^^^^^^^^^^^\n\nerror[invalid-argument-type]: Argument to function `requires_mutable_powered` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py:5:30\n  |\n5 |     requires_mutable_powered(value)  # expect-error\n  |                              ^^^^^ Expected `MutablePoweredSignalSource`, found `PropertyOnlyPorts`\ninfo: type `PropertyOnlyPorts` is not assignable to protocol `MutablePoweredSignalSource`\ninfo: \u2514\u2500\u2500 protocol member `gnd` is incompatible\ninfo:     \u2514\u2500\u2500 the member does not accept writes of type `Port`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:447:5\n    |\n447 | def requires_mutable_powered(value: MutablePoweredSignalSource) -> None:\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^ --------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_resistor` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py:5:23\n  |\n5 |     requires_resistor(value)  # expect-error\n  |                       ^^^^^ Expected `Resistor`, found `Inductor`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:465:5\n    |\n465 | def requires_resistor(value: Resistor) -> None:\n    |     ^^^^^^^^^^^^^^^^^ --------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_nonpolarized` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py:5:27\n  |\n5 |     requires_nonpolarized(value)  # expect-error\n  |                           ^^^^^ Expected `Connectable[NonPolarizedPorts]`, found `Connectable[DiodePorts]`\ninfo: protocol `Connectable[DiodePorts]` is not assignable to protocol `Connectable[NonPolarizedPorts]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is incompatible\ninfo:     \u2514\u2500\u2500 read type `DiodePorts` is not assignable to `NonPolarizedPorts`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:425:5\n    |\n425 | def requires_nonpolarized(value: Connectable[NonPolarizedPorts]) -> None:\n    |     ^^^^^^^^^^^^^^^^^^^^^ ------------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_polarized_ports` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py:5:30\n  |\n5 |     requires_polarized_ports(value)  # expect-error\n  |                              ^^^^^ Expected `Connectable[PolarizedPorts]`, found `Connectable[DiodePorts]`\ninfo: protocol `Connectable[DiodePorts]` is not assignable to protocol `Connectable[PolarizedPorts]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is incompatible\ninfo:     \u2514\u2500\u2500 read type `DiodePorts` is not assignable to `PolarizedPorts`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:429:5\n    |\n429 | def requires_polarized_ports(value: Connectable[PolarizedPorts]) -> None:\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^ ---------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_regulator` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py:7:24\n  |\n7 |     requires_regulator(value)  # expect-error\n  |                        ^^^^^ Expected `Connectable[VoltageRegulatorPorts]`, found `Connectable[DividerPorts]`\ninfo: protocol `Connectable[DividerPorts]` is not assignable to protocol `Connectable[VoltageRegulatorPorts]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is incompatible\ninfo:     \u2514\u2500\u2500 read type `DividerPorts` is not assignable to `VoltageRegulatorPorts`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:421:5\n    |\n421 | def requires_regulator(value: Connectable[VoltageRegulatorPorts]) -> None:\n    |     ^^^^^^^^^^^^^^^^^^ ----------------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_regulator` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py:7:24\n  |\n7 |     requires_regulator(value)  # expect-error\n  |                        ^^^^^ Expected `Connectable[VoltageRegulatorPorts]`, found `Connectable[SignalSourcePorts]`\ninfo: protocol `Connectable[SignalSourcePorts]` is not assignable to protocol `Connectable[VoltageRegulatorPorts]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is incompatible\ninfo:     \u2514\u2500\u2500 read type `SignalSourcePorts` is not assignable to `VoltageRegulatorPorts`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:421:5\n    |\n421 | def requires_regulator(value: Connectable[VoltageRegulatorPorts]) -> None:\n    |     ^^^^^^^^^^^^^^^^^^ ----------------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_regulator` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py:7:24\n  |\n7 |     requires_regulator(value)  # expect-error\n  |                        ^^^^^ Expected `Connectable[VoltageRegulatorPorts]`, found `Connectable[ThirdPartyPorts]`\ninfo: protocol `Connectable[ThirdPartyPorts]` is not assignable to protocol `Connectable[VoltageRegulatorPorts]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is incompatible\ninfo:     \u2514\u2500\u2500 read type `ThirdPartyPorts` is not assignable to `VoltageRegulatorPorts`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:421:5\n    |\n421 | def requires_regulator(value: Connectable[VoltageRegulatorPorts]) -> None:\n    |     ^^^^^^^^^^^^^^^^^^ ----------------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_nonpolarized` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py:7:27\n  |\n7 |     requires_nonpolarized(value)  # expect-error\n  |                           ^^^^^ Expected `Connectable[NonPolarizedPorts]`, found `Connectable[PolarizedPorts]`\ninfo: protocol `Connectable[PolarizedPorts]` is not assignable to protocol `Connectable[NonPolarizedPorts]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is incompatible\ninfo:     \u2514\u2500\u2500 read type `PolarizedPorts` is not assignable to `NonPolarizedPorts`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:425:5\n    |\n425 | def requires_nonpolarized(value: Connectable[NonPolarizedPorts]) -> None:\n    |     ^^^^^^^^^^^^^^^^^^^^^ ------------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_powered` is incorrect\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py:12:22\n   |\n12 |     requires_powered(value)  # expect-error\n   |                      ^^^^^ Argument type `TwoOfThreePorts` does not satisfy upper bound `PoweredSignalSource` of type variable `P`\ninfo: Type variable defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:433:22\n    |\n433 | def requires_powered[P: PoweredSignalSource](value: Connectable[P]) -> None:\n    |                      ^^^^^^^^^^^^^^^^^^^^^^\n\nerror[invalid-argument-type]: Argument to function `requires_resistor` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py:7:23\n  |\n7 |     requires_resistor(same_type(resistor, inductor))  # expect-error\n  |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `Resistor`, found `Reified[ResistorSpec, NonPolarizedPorts] | Reified[InductorSpec, NonPolarizedPorts]`\ninfo: element `Reified[InductorSpec, NonPolarizedPorts]` of union `Reified[ResistorSpec, NonPolarizedPorts] | Reified[InductorSpec, NonPolarizedPorts]` is not assignable to `Reified[ResistorSpec, NonPolarizedPorts]`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:465:5\n    |\n465 | def requires_resistor(value: Resistor) -> None:\n    |     ^^^^^^^^^^^^^^^^^ --------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `needs_dog` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py:5:15\n  |\n5 |     needs_dog(same_type(dog, cat))  # expect-error\n  |               ^^^^^^^^^^^^^^^^^^^ Expected `Dog`, found `Dog | Cat`\ninfo: element `Cat` of union `Dog | Cat` is not assignable to `Dog`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:511:5\n    |\n511 | def needs_dog(value: Dog) -> None:\n    |     ^^^^^^^^^ ---------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_two_terminals` is incorrect\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py:11:28\n   |\n11 |     requires_two_terminals(value)  # expect-error\n   |                            ^^^^^ Expected `Connectable[TwoTerminalPorts]`, found `Connectable[VoltageRegulatorPorts]`\ninfo: protocol `Connectable[VoltageRegulatorPorts]` is not assignable to protocol `Connectable[TwoTerminalPorts]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is incompatible\ninfo:     \u2514\u2500\u2500 read type `VoltageRegulatorPorts` is not assignable to `TwoTerminalPorts`\ninfo:         \u2514\u2500\u2500 type `VoltageRegulatorPorts` is not assignable to protocol `TwoTerminalPorts`\ninfo:             \u2514\u2500\u2500 protocol member `terminals` is not defined on type `VoltageRegulatorPorts`\ninfo:                 \u2514\u2500\u2500 type `VoltageRegulatorPorts` is not assignable to protocol `TwoTerminalPorts`\ninfo:                     \u2514\u2500\u2500 protocol member `terminals` is not defined on type `VoltageRegulatorPorts`\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:417:5\n    |\n417 | def requires_two_terminals(value: Connectable[TwoTerminalPorts]) -> None:\n    |     ^^^^^^^^^^^^^^^^^^^^^^ ------------------------------------ Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_two_terminal_resistive` is incorrect\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py:12:37\n   |\n12 |     requires_two_terminal_resistive(value)  # expect-error\n   |                                     ^^^^^ Argument type `DiodeSpec` does not satisfy upper bound `HasResistance` of type variable `D`\ninfo: Type variable defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:455:37\n    |\n455 | def requires_two_terminal_resistive[D: HasResistance](\n    |                                     ^^^^^^^^^^^^^^^^\n\nerror[invalid-argument-type]: Argument to function `requires_powered` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py:7:22\n  |\n7 |     requires_powered(value)  # expect-error\n  |                      ^^^^^ Argument type `WrongPoweredPorts` does not satisfy upper bound `PoweredSignalSource` of type variable `P`\ninfo: Type variable defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:433:22\n    |\n433 | def requires_powered[P: PoweredSignalSource](value: Connectable[P]) -> None:\n    |                      ^^^^^^^^^^^^^^^^^^^^^^\n\nerror[invalid-argument-type]: Argument to function `accept_two_terminal_interface` is incorrect\n --> docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py:5:35\n  |\n5 |     accept_two_terminal_interface(value)  # expect-error\n  |                                   ^^^^^ Expected `TwoTerminalPorts`, found `WrongTerminalsPorts`\ninfo: type `WrongTerminalsPorts` is not assignable to protocol `TwoTerminalPorts`\ninfo: \u2514\u2500\u2500 protocol member `terminals` is incompatible\ninfo:     \u2514\u2500\u2500 read type `tuple[Port, Port, Port]` is not assignable to `tuple[Port, Port]`\ninfo:         \u2514\u2500\u2500 a tuple of length 3 is not assignable to a tuple of length 2\ninfo: Function defined here\n   --> docs/experiments/T02-interfaces-protocols/prototype/__init__.py:413:5\n    |\n413 | def accept_two_terminal_interface(value: TwoTerminalPorts) -> tuple[Port, Port]:\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ----------------------- Parameter declared here\n\nFound 26 diagnostics\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py": [
+        23
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py": [
+        9,
+        13
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py": [
+        6
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py": [
+        23
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py": [
+        9,
+        13
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py": [
+        6
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py:10:28 - error: Argument of type \"PlainDefinition\" cannot be assigned to parameter \"definition\" of type \"Definition[I@make_instance_any]\" in function \"make_instance_any\"\n  \u00a0\u00a0\"PlainDefinition\" is incompatible with protocol \"Definition[I@make_instance_any]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"I_co@Definition\" is covariant, but \"int\" is not a subtype of \"I@make_instance_any\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"int\" is not assignable to type \"AnyConnectable\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"int\" is incompatible with protocol \"AnyConnectable\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"ports\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py:23:15 - error: Argument of type \"AutoMutable[Derived]\" cannot be assigned to parameter \"value\" of type \"AutoMutable[Base]\" in function \"take_base\"\n  \u00a0\u00a0\"AutoMutable[Derived]\" is not assignable to \"AutoMutable[Base]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"T@AutoMutable\" is invariant, but \"Derived\" is not the same as \"Base\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py:5:38 - error: Argument of type \"ThirdPartySpec\" cannot be assigned to parameter \"definition\" of type \"Definition[I@make_two_terminal_instance]\" in function \"make_two_terminal_instance\"\n  \u00a0\u00a0\"ThirdPartySpec\" is incompatible with protocol \"Definition[I@make_two_terminal_instance]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"I_co@Definition\" is covariant, but \"ThirdPartyOccurrence\" is not a subtype of \"I@make_two_terminal_instance\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"ThirdPartyOccurrence\" is not assignable to type \"Connectable[TwoTerminalPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Reified[ThirdPartySpec, ThirdPartyPorts]\" is incompatible with protocol \"Connectable[TwoTerminalPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:9:32 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"definition\" of type \"CoupledDefinition[D@requires_polarized_coupled, PolarizedPorts]\" in function \"requires_polarized_coupled\"\n  \u00a0\u00a0\"ResistorSpec\" is incompatible with protocol \"CoupledDefinition[D@requires_polarized_coupled, PolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"instantiate\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"(name: str) -> Resistor\" is not assignable to type \"(name: str) -> Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Function return type \"Resistor\" is incompatible with type \"Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Reified[ResistorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[D@CoupledDefinition, P@CoupledDefinition]\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:13:34 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"definition\" of type \"CoupledDefinition[D@requires_third_party_coupled, ThirdPartyPorts]\" in function \"requires_third_party_coupled\"\n  \u00a0\u00a0\"ResistorSpec\" is incompatible with protocol \"CoupledDefinition[D@requires_third_party_coupled, ThirdPartyPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"instantiate\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"(name: str) -> Resistor\" is not assignable to type \"(name: str) -> Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Function return type \"Resistor\" is incompatible with type \"Reified[D@CoupledDefinition, P@CoupledDefinition]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Reified[ResistorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[D@CoupledDefinition, P@CoupledDefinition]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py:6:7 - error: Type variable \"T_co\" used in generic Protocol \"MutableBoxProtocol\" should be invariant (reportInvalidTypeVarUse)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py:5:25 - error: Argument of type \"Reified[DiodeSpec, DiodePorts]\" cannot be assigned to parameter \"value\" of type \"Reified[D@requires_resistance, P@requires_resistance]\" in function \"requires_resistance\"\n  \u00a0\u00a0\"Reified[DiodeSpec, DiodePorts]\" is not assignable to \"Reified[D@requires_resistance, DiodePorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"DiodeSpec\" is not a subtype of \"D@requires_resistance\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DiodeSpec\" is not assignable to type \"HasResistance\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DiodeSpec\" is incompatible with protocol \"HasResistance\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"resistance\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py:5:28 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"value\" of type \"Connectable[TwoTerminalPorts]\" in function \"requires_two_terminals\"\n  \u00a0\u00a0\"ResistorSpec\" is incompatible with protocol \"Connectable[TwoTerminalPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py:5:30 - error: Argument of type \"SignalSourcePorts\" cannot be assigned to parameter \"value\" of type \"MutablePoweredSignalSource\" in function \"requires_mutable_powered\"\n  \u00a0\u00a0\"SignalSourcePorts\" is incompatible with protocol \"MutablePoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\"vin\" is not read-only in protocol\n  \u00a0\u00a0\u00a0\u00a0\"vin\" is writable in protocol\n  \u00a0\u00a0\u00a0\u00a0\"out\" is not read-only in protocol\n  \u00a0\u00a0\u00a0\u00a0\"out\" is writable in protocol\n  \u00a0\u00a0\u00a0\u00a0\"gnd\" is not read-only in protocol\n  \u00a0\u00a0\u00a0\u00a0\"gnd\" is writable in protocol (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py:12:20 - error: Argument of type \"Reified[ResistorSpec, VoltageRegulatorPorts]\" cannot be assigned to parameter \"value\" of type \"Reified[D@terminal_ports, P@terminal_ports]\" in function \"terminal_ports\"\n  \u00a0\u00a0\"Reified[ResistorSpec, VoltageRegulatorPorts]\" is not assignable to \"Reified[ResistorSpec, P@terminal_ports]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Reified\" is covariant, but \"VoltageRegulatorPorts\" is not a subtype of \"P@terminal_ports\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"VoltageRegulatorPorts\" is not assignable to type \"TwoTerminalPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"VoltageRegulatorPorts\" is incompatible with protocol \"TwoTerminalPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"terminals\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py:12:22 - error: Argument of type \"Reified[ResistorSpec, NonPolarizedPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[P@requires_powered]\" in function \"requires_powered\"\n  \u00a0\u00a0\"Reified[ResistorSpec, NonPolarizedPorts]\" is incompatible with protocol \"Connectable[P@requires_powered]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"NonPolarizedPorts\" is not a subtype of \"P@requires_powered\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"NonPolarizedPorts\" is not assignable to type \"PoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"NonPolarizedPorts\" is incompatible with protocol \"PoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"vin\" is not present\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"out\" is not present\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"gnd\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py:5:30 - error: Argument of type \"PropertyOnlyPorts\" cannot be assigned to parameter \"value\" of type \"MutablePoweredSignalSource\" in function \"requires_mutable_powered\"\n  \u00a0\u00a0\"PropertyOnlyPorts\" is incompatible with protocol \"MutablePoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\"vin\" is invariant because it is mutable\n  \u00a0\u00a0\u00a0\u00a0\"vin\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"property\" is not assignable to \"Port\"\n  \u00a0\u00a0\u00a0\u00a0\"out\" is invariant because it is mutable\n  \u00a0\u00a0\u00a0\u00a0\"out\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"property\" is not assignable to \"Port\"\n  \u00a0\u00a0\u00a0\u00a0\"gnd\" is invariant because it is mutable\n    ... (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py:5:23 - error: Argument of type \"Inductor\" cannot be assigned to parameter \"value\" of type \"Resistor\" in function \"requires_resistor\"\n  \u00a0\u00a0\"Reified[InductorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[ResistorSpec, NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"InductorSpec\" is not a subtype of \"ResistorSpec\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"InductorSpec\" is not assignable to \"ResistorSpec\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py:5:27 - error: Argument of type \"Connectable[DiodePorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[NonPolarizedPorts]\" in function \"requires_nonpolarized\"\n  \u00a0\u00a0\"Connectable[DiodePorts]\" is not assignable to \"Connectable[NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"DiodePorts\" is not a subtype of \"NonPolarizedPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DiodePorts\" is not assignable to \"NonPolarizedPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py:5:30 - error: Argument of type \"Connectable[DiodePorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[PolarizedPorts]\" in function \"requires_polarized_ports\"\n  \u00a0\u00a0\"Connectable[DiodePorts]\" is not assignable to \"Connectable[PolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"DiodePorts\" is not a subtype of \"PolarizedPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DiodePorts\" is not assignable to \"PolarizedPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py:7:24 - error: Argument of type \"Connectable[DividerPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[VoltageRegulatorPorts]\" in function \"requires_regulator\"\n  \u00a0\u00a0\"Connectable[DividerPorts]\" is not assignable to \"Connectable[VoltageRegulatorPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"DividerPorts\" is not a subtype of \"VoltageRegulatorPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DividerPorts\" is not assignable to \"VoltageRegulatorPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py:7:24 - error: Argument of type \"Connectable[SignalSourcePorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[VoltageRegulatorPorts]\" in function \"requires_regulator\"\n  \u00a0\u00a0\"Connectable[SignalSourcePorts]\" is not assignable to \"Connectable[VoltageRegulatorPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"SignalSourcePorts\" is not a subtype of \"VoltageRegulatorPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"SignalSourcePorts\" is not assignable to \"VoltageRegulatorPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py:7:24 - error: Argument of type \"Connectable[ThirdPartyPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[VoltageRegulatorPorts]\" in function \"requires_regulator\"\n  \u00a0\u00a0\"Connectable[ThirdPartyPorts]\" is not assignable to \"Connectable[VoltageRegulatorPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"ThirdPartyPorts\" is not a subtype of \"VoltageRegulatorPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"ThirdPartyPorts\" is not assignable to \"VoltageRegulatorPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py:7:27 - error: Argument of type \"Connectable[PolarizedPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[NonPolarizedPorts]\" in function \"requires_nonpolarized\"\n  \u00a0\u00a0\"Connectable[PolarizedPorts]\" is not assignable to \"Connectable[NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"PolarizedPorts\" is not a subtype of \"NonPolarizedPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"PolarizedPorts\" is not assignable to \"NonPolarizedPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py:12:22 - error: Argument of type \"Reified[ThirdPartySpec, TwoOfThreePorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[P@requires_powered]\" in function \"requires_powered\"\n  \u00a0\u00a0\"Reified[ThirdPartySpec, TwoOfThreePorts]\" is incompatible with protocol \"Connectable[P@requires_powered]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"TwoOfThreePorts\" is not a subtype of \"P@requires_powered\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"TwoOfThreePorts\" is not assignable to type \"PoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"TwoOfThreePorts\" is incompatible with protocol \"PoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"gnd\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py:7:23 - error: Argument of type \"Resistor | Inductor\" cannot be assigned to parameter \"value\" of type \"Resistor\" in function \"requires_resistor\"\n  \u00a0\u00a0Type \"Resistor | Inductor\" is not assignable to type \"Resistor\"\n  \u00a0\u00a0\u00a0\u00a0\"Reified[InductorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[ResistorSpec, NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"InductorSpec\" is not a subtype of \"ResistorSpec\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"InductorSpec\" is not assignable to \"ResistorSpec\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py:5:15 - error: Argument of type \"Dog | Cat\" cannot be assigned to parameter \"value\" of type \"Dog\" in function \"needs_dog\"\n  \u00a0\u00a0Type \"Dog | Cat\" is not assignable to type \"Dog\"\n  \u00a0\u00a0\u00a0\u00a0\"Cat\" is not assignable to \"Dog\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py:11:28 - error: Argument of type \"Connectable[VoltageRegulatorPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[TwoTerminalPorts]\" in function \"requires_two_terminals\"\n  \u00a0\u00a0\"Connectable[VoltageRegulatorPorts]\" is not assignable to \"Connectable[TwoTerminalPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"VoltageRegulatorPorts\" is not a subtype of \"TwoTerminalPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"VoltageRegulatorPorts\" is incompatible with protocol \"TwoTerminalPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"terminals\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py:12:37 - error: Argument of type \"Reified[DiodeSpec, NonPolarizedPorts]\" cannot be assigned to parameter \"value\" of type \"Reified[D@requires_two_terminal_resistive, TwoTerminalPorts]\" in function \"requires_two_terminal_resistive\"\n  \u00a0\u00a0\"Reified[DiodeSpec, NonPolarizedPorts]\" is not assignable to \"Reified[D@requires_two_terminal_resistive, TwoTerminalPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"DiodeSpec\" is not a subtype of \"D@requires_two_terminal_resistive\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DiodeSpec\" is not assignable to type \"HasResistance\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DiodeSpec\" is incompatible with protocol \"HasResistance\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"resistance\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py:7:22 - error: Argument of type \"Reified[ThirdPartySpec, WrongPoweredPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[P@requires_powered]\" in function \"requires_powered\"\n  \u00a0\u00a0\"Reified[ThirdPartySpec, WrongPoweredPorts]\" is incompatible with protocol \"Connectable[P@requires_powered]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"WrongPoweredPorts\" is not a subtype of \"P@requires_powered\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"WrongPoweredPorts\" is not assignable to type \"PoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"WrongPoweredPorts\" is incompatible with protocol \"PoweredSignalSource\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"gnd\" is an incompatible type (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py:5:35 - error: Argument of type \"WrongTerminalsPorts\" cannot be assigned to parameter \"value\" of type \"TwoTerminalPorts\" in function \"accept_two_terminal_interface\"\n  \u00a0\u00a0\"WrongTerminalsPorts\" is incompatible with protocol \"TwoTerminalPorts\"\n  \u00a0\u00a0\u00a0\u00a0\"terminals\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"() -> tuple[Port, Port, Port]\" is not assignable to type \"() -> tuple[Port, Port]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"TwoTerminalPorts\" is not assignable to \"WrongTerminalsPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Function return type \"tuple[Port, Port, Port]\" is incompatible with type \"tuple[Port, Port]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"tuple[Port, Port, Port]\" is not assignable to \"tuple[Port, Port]\" (reportArgumentType)\n26 errors, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py": [
+        23
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py": [
+        9,
+        13
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py": [
+        6
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py": [
+        23
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py": [
+        9,
+        13
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\nERROR `int` is not assignable to upper bound `AnyConnectable` of type variable `I` [bad-specialization]\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py:10:22\n   |\n10 |     make_instance_any(\"x\", PlainDefinition())  # expect-error\n   |                      ^^^^^^^^^^^^^^^^^^^^^^^^\nERROR Argument `AutoMutable[Derived]` is not assignable to parameter `value` with type `AutoMutable[Base]` in function `take_base` [bad-argument-type]\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py:23:15\n   |\n23 |     take_base(mutable)  # expect-error\n   |               ^^^^^^^\nERROR `Reified[ThirdPartySpec, ThirdPartyPorts]` is not assignable to upper bound `Connectable[TwoTerminalPorts]` of type variable `I` [bad-specialization]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py:5:31\n  |\n5 |     make_two_terminal_instance(\"X1\", ThirdPartySpec())  # expect-error\n  |                               ^^^^^^^^^^^^^^^^^^^^^^^^\nERROR Argument `ResistorSpec` is not assignable to parameter `definition` with type `CoupledDefinition[ResistorSpec, PolarizedPorts]` in function `prototype.requires_polarized_coupled` [bad-argument-type]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:9:32\n  |\n9 |     requires_polarized_coupled(ResistorSpec(10_000.0))  # expect-error\n  |                                ^^^^^^^^^^^^^^^^^^^^^^\n  `ResistorSpec.instantiate` has type `(name: str) -> Reified[ResistorSpec, NonPolarizedPorts]`, which is not assignable to `(name: str) -> Reified[@_, PolarizedPorts]`, the type of `CoupledDefinition.instantiate`\nERROR Argument `ResistorSpec` is not assignable to parameter `definition` with type `CoupledDefinition[ResistorSpec, ThirdPartyPorts]` in function `prototype.requires_third_party_coupled` [bad-argument-type]\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:13:34\n   |\n13 |     requires_third_party_coupled(ResistorSpec(10_000.0))  # expect-error\n   |                                  ^^^^^^^^^^^^^^^^^^^^^^\n  `ResistorSpec.instantiate` has type `(name: str) -> Reified[ResistorSpec, NonPolarizedPorts]`, which is not assignable to `(name: str) -> Reified[@_, ThirdPartyPorts]`, the type of `CoupledDefinition.instantiate`\nERROR `DiodeSpec` is not assignable to upper bound `HasResistance` of type variable `D` [bad-specialization]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py:5:24\n  |\n5 |     requires_resistance(value)  # expect-error\n  |                        ^^^^^^^\nERROR Argument `ResistorSpec` is not assignable to parameter `value` with type `Connectable[TwoTerminalPorts]` in function `prototype.requires_two_terminals` [bad-argument-type]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py:5:28\n  |\n5 |     requires_two_terminals(ResistorSpec(10_000.0))  # expect-error\n  |                            ^^^^^^^^^^^^^^^^^^^^^^\n  Protocol `Connectable` requires attribute `ports`\nERROR Argument `SignalSourcePorts` is not assignable to parameter `value` with type `MutablePoweredSignalSource` in function `prototype.requires_mutable_powered` [bad-argument-type]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py:5:30\n  |\n5 |     requires_mutable_powered(value)  # expect-error\n  |                              ^^^^^\n  `SignalSourcePorts.vin` is read-only, but `MutablePoweredSignalSource.vin` is read-write\nERROR `VoltageRegulatorPorts` is not assignable to upper bound `TwoTerminalPorts` of type variable `P` [bad-specialization]\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py:12:19\n   |\n12 |     terminal_ports(value)  # expect-error\n   |                   ^^^^^^^\nERROR `NonPolarizedPorts` is not assignable to upper bound `PoweredSignalSource` of type variable `P` [bad-specialization]\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py:12:21\n   |\n12 |     requires_powered(value)  # expect-error\n   |                     ^^^^^^^\nERROR Argument `PropertyOnlyPorts` is not assignable to parameter `value` with type `MutablePoweredSignalSource` in function `prototype.requires_mutable_powered` [bad-argument-type]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py:5:30\n  |\n5 |     requires_mutable_powered(value)  # expect-error\n  |                              ^^^^^\n  `PropertyOnlyPorts.vin` is a property, but `MutablePoweredSignalSource.vin` is not\nERROR Argument `Reified[InductorSpec, NonPolarizedPorts]` is not assignable to parameter `value` with type `Reified[ResistorSpec, NonPolarizedPorts]` in function `prototype.requires_resistor` [bad-argument-type]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py:5:23\n  |\n5 |     requires_resistor(value)  # expect-error\n  |                       ^^^^^\nERROR Argument `Connectable[DiodePorts]` is not assignable to parameter `value` with type `Connectable[NonPolarizedPorts]` in function `prototype.requires_nonpolarized` [bad-argument-type]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py:5:27\n  |\n5 |     requires_nonpolarized(value)  # expect-error\n  |                           ^^^^^\nERROR Argument `Connectable[DiodePorts]` is not assignable to parameter `value` with type `Connectable[PolarizedPorts]` in function `prototype.requires_polarized_ports` [bad-argument-type]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py:5:30\n  |\n5 |     requires_polarized_ports(value)  # expect-error\n  |                              ^^^^^\nERROR Argument `Connectable[DividerPorts]` is not assignable to parameter `value` with type `Connectable[VoltageRegulatorPorts]` in function `prototype.requires_regulator` [bad-argument-type]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py:7:24\n  |\n7 |     requires_regulator(value)  # expect-error\n  |                        ^^^^^\nERROR Argument `Connectable[SignalSourcePorts]` is not assignable to parameter `value` with type `Connectable[VoltageRegulatorPorts]` in function `prototype.requires_regulator` [bad-argument-type]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py:7:24\n  |\n7 |     requires_regulator(value)  # expect-error\n  |                        ^^^^^\nERROR Argument `Connectable[ThirdPartyPorts]` is not assignable to parameter `value` with type `Connectable[VoltageRegulatorPorts]` in function `prototype.requires_regulator` [bad-argument-type]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py:7:24\n  |\n7 |     requires_regulator(value)  # expect-error\n  |                        ^^^^^\nERROR Argument `Connectable[PolarizedPorts]` is not assignable to parameter `value` with type `Connectable[NonPolarizedPorts]` in function `prototype.requires_nonpolarized` [bad-argument-type]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py:7:27\n  |\n7 |     requires_nonpolarized(value)  # expect-error\n  |                           ^^^^^\nERROR `TwoOfThreePorts` is not assignable to upper bound `PoweredSignalSource` of type variable `P` [bad-specialization]\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py:12:21\n   |\n12 |     requires_powered(value)  # expect-error\n   |                     ^^^^^^^\nERROR Argument `Reified[InductorSpec, NonPolarizedPorts] | Reified[ResistorSpec, NonPolarizedPorts]` is not assignable to parameter `value` with type `Reified[ResistorSpec, NonPolarizedPorts]` in function `prototype.requires_resistor` [bad-argument-type]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py:7:23\n  |\n7 |     requires_resistor(same_type(resistor, inductor))  # expect-error\n  |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR Argument `Cat | Dog` is not assignable to parameter `value` with type `Dog` in function `prototype.needs_dog` [bad-argument-type]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py:5:15\n  |\n5 |     needs_dog(same_type(dog, cat))  # expect-error\n  |               ^^^^^^^^^^^^^^^^^^^\nERROR Argument `Connectable[VoltageRegulatorPorts]` is not assignable to parameter `value` with type `Connectable[TwoTerminalPorts]` in function `prototype.requires_two_terminals` [bad-argument-type]\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py:11:28\n   |\n11 |     requires_two_terminals(value)  # expect-error\n   |                            ^^^^^\n  Protocol `TwoTerminalPorts` requires attribute `terminals`\nERROR `DiodeSpec` is not assignable to upper bound `HasResistance` of type variable `D` [bad-specialization]\n  --> docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py:12:36\n   |\n12 |     requires_two_terminal_resistive(value)  # expect-error\n   |                                    ^^^^^^^\nERROR `WrongPoweredPorts` is not assignable to upper bound `PoweredSignalSource` of type variable `P` [bad-specialization]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py:7:21\n  |\n7 |     requires_powered(value)  # expect-error\n  |                     ^^^^^^^\nERROR Argument `WrongTerminalsPorts` is not assignable to parameter `value` with type `TwoTerminalPorts` in function `prototype.accept_two_terminal_interface` [bad-argument-type]\n --> docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py:5:35\n  |\n5 |     accept_two_terminal_interface(value)  # expect-error\n  |                                   ^^^^^\n  Property getter for `WrongTerminalsPorts.terminals` has type `() -> tuple[Port, Port, Port]`, which is not assignable to `() -> tuple[Port, Port]`, the property getter for `TwoTerminalPorts.terminals`\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py": [
+        23
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py": [
+        9,
+        13
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py": [
+        6
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py": [
+        10
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py": [
+        23
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py": [
+        9,
+        13
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py": [
+        6
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py": [
+        11
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py": [
+        12
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_fields.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/automatic_reified_readonly.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/coupled_definition_positive.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/covariance_safe_alternatives.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/explicit_reified.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/independent_constraints.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/interfaces_structural.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/same_type_positive.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/structural_powered.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/cases/unsafe_mutable_dataclass.py"
+    ],
+    "output": "docs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py:10: error: Argument 2 to \"make_instance_any\" has incompatible type \"PlainDefinition\"; expected \"Definition[AnyConnectable]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py:10: note: Following member(s) of \"PlainDefinition\" have conflicts:\ndocs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py:10: note:     Expected:\ndocs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py:10: note:         def instantiate(self, name: str) -> I\ndocs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py:10: note:     Got:\ndocs/experiments/T02-interfaces-protocols/cases/negative_any_bound_non_connectable.py:10: note:         def instantiate(self, name: str) -> int\ndocs/experiments/T02-interfaces-protocols/cases/negative_auto_mutable_invariance.py:23: error: Argument 1 to \"take_base\" has incompatible type \"AutoMutable[Derived]\"; expected \"AutoMutable[Base]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py:5: error: Argument 2 to \"make_two_terminal_instance\" has incompatible type \"ThirdPartySpec\"; expected \"Definition[Connectable[TwoTerminalPorts]]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py:5: note: Following member(s) of \"ThirdPartySpec\" have conflicts:\ndocs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py:5: note:     Expected:\ndocs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py:5: note:         def instantiate(name: str) -> I\ndocs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py:5: note:     Got:\ndocs/experiments/T02-interfaces-protocols/cases/negative_builder_narrow_bound.py:5: note:         def instantiate(name: str) -> Reified[ThirdPartySpec, ThirdPartyPorts]\ndocs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:9: error: Argument 1 to \"requires_polarized_coupled\" has incompatible type \"ResistorSpec\"; expected \"CoupledDefinition[ResistorSpec, PolarizedPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:9: note: Following member(s) of \"ResistorSpec\" have conflicts:\ndocs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:9: note:     Expected:\ndocs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:9: note:         def instantiate(name: str) -> Reified[D, PolarizedPorts]\ndocs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:9: note:     Got:\ndocs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:9: note:         def instantiate(name: str) -> Reified[ResistorSpec, NonPolarizedPorts]\ndocs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:13: error: Argument 1 to \"requires_third_party_coupled\" has incompatible type \"ResistorSpec\"; expected \"CoupledDefinition[ResistorSpec, ThirdPartyPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:13: note: Following member(s) of \"ResistorSpec\" have conflicts:\ndocs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:13: note:     Expected:\ndocs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:13: note:         def instantiate(name: str) -> Reified[D, ThirdPartyPorts]\ndocs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:13: note:     Got:\ndocs/experiments/T02-interfaces-protocols/cases/negative_coupled_definition.py:13: note:         def instantiate(name: str) -> Reified[ResistorSpec, NonPolarizedPorts]\ndocs/experiments/T02-interfaces-protocols/cases/negative_covariant_mutable_protocol.py:6: error: Covariant type variable \"T_co\" used in protocol where Invariant one is expected  [misc]\ndocs/experiments/T02-interfaces-protocols/cases/negative_definition_bound.py:5: error: Value of type variable \"D\" of \"requires_resistance\" cannot be \"DiodeSpec\"  [type-var]\ndocs/experiments/T02-interfaces-protocols/cases/negative_definition_not_occurrence.py:5: error: Argument 1 to \"requires_two_terminals\" has incompatible type \"ResistorSpec\"; expected \"Connectable[TwoTerminalPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py:5: error: Argument 1 to \"requires_mutable_powered\" has incompatible type \"SignalSourcePorts\"; expected \"MutablePoweredSignalSource\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py:5: note: Protocol member MutablePoweredSignalSource.vin expected settable variable, got read-only attribute\ndocs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py:5: note: Protocol member MutablePoweredSignalSource.out expected settable variable, got read-only attribute\ndocs/experiments/T02-interfaces-protocols/cases/negative_frozen_not_mutable.py:5: note:     <1 more conflict(s) not shown>\ndocs/experiments/T02-interfaces-protocols/cases/negative_interface_upper_bound.py:12: error: Value of type variable \"P\" of \"terminal_ports\" cannot be \"VoltageRegulatorPorts\"  [type-var]\ndocs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py:12: error: Argument 1 to \"requires_powered\" has incompatible type \"Reified[ResistorSpec, NonPolarizedPorts]\"; expected \"Connectable[PoweredSignalSource]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py:12: note: Following member(s) of \"Reified[ResistorSpec, NonPolarizedPorts]\" have conflicts:\ndocs/experiments/T02-interfaces-protocols/cases/negative_missing_member.py:12: note:     ports: expected \"P\", got \"NonPolarizedPorts\"\ndocs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py:5: error: Argument 1 to \"requires_mutable_powered\" has incompatible type \"PropertyOnlyPorts\"; expected \"MutablePoweredSignalSource\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py:5: note: Protocol member MutablePoweredSignalSource.vin expected settable variable, got read-only attribute\ndocs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py:5: note: Protocol member MutablePoweredSignalSource.out expected settable variable, got read-only attribute\ndocs/experiments/T02-interfaces-protocols/cases/negative_mutable_member.py:5: note:     <1 more conflict(s) not shown>\ndocs/experiments/T02-interfaces-protocols/cases/negative_nominal_component.py:5: error: Argument 1 to \"requires_resistor\" has incompatible type \"Reified[InductorSpec, NonPolarizedPorts]\"; expected \"Reified[ResistorSpec, NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_nonpolarized.py:5: error: Argument 1 to \"requires_nonpolarized\" has incompatible type \"Connectable[DiodePorts]\"; expected \"Connectable[NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_nominal_diode_polarized.py:5: error: Argument 1 to \"requires_polarized_ports\" has incompatible type \"Connectable[DiodePorts]\"; expected \"Connectable[PolarizedPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_nominal_divider.py:7: error: Argument 1 to \"requires_regulator\" has incompatible type \"Connectable[DividerPorts]\"; expected \"Connectable[VoltageRegulatorPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_nominal_signal_source.py:7: error: Argument 1 to \"requires_regulator\" has incompatible type \"Connectable[SignalSourcePorts]\"; expected \"Connectable[VoltageRegulatorPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_nominal_third_party.py:7: error: Argument 1 to \"requires_regulator\" has incompatible type \"Connectable[ThirdPartyPorts]\"; expected \"Connectable[VoltageRegulatorPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_nominal_two_terminal.py:7: error: Argument 1 to \"requires_nonpolarized\" has incompatible type \"Connectable[PolarizedPorts]\"; expected \"Connectable[NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py:12: error: Argument 1 to \"requires_powered\" has incompatible type \"Reified[ThirdPartySpec, TwoOfThreePorts]\"; expected \"Connectable[PoweredSignalSource]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py:12: note: Following member(s) of \"Reified[ThirdPartySpec, TwoOfThreePorts]\" have conflicts:\ndocs/experiments/T02-interfaces-protocols/cases/negative_partial_member.py:12: note:     ports: expected \"P\", got \"TwoOfThreePorts\"\ndocs/experiments/T02-interfaces-protocols/cases/negative_same_type_component.py:7: error: Argument 2 to \"same_type\" has incompatible type \"Reified[InductorSpec, NonPolarizedPorts]\"; expected \"Reified[ResistorSpec, NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_same_type_needs_dog.py:5: error: Argument 2 to \"same_type\" has incompatible type \"Cat\"; expected \"Dog\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_three_terminal_not_two_terminal.py:11: error: Argument 1 to \"requires_two_terminals\" has incompatible type \"Connectable[VoltageRegulatorPorts]\"; expected \"Connectable[TwoTerminalPorts]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_two_terminal_definition_bound.py:12: error: Value of type variable \"D\" of \"requires_two_terminal_resistive\" cannot be \"DiodeSpec\"  [type-var]\ndocs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py:7: error: Argument 1 to \"requires_powered\" has incompatible type \"Reified[ThirdPartySpec, WrongPoweredPorts]\"; expected \"Connectable[PoweredSignalSource]\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py:7: note: Following member(s) of \"Reified[ThirdPartySpec, WrongPoweredPorts]\" have conflicts:\ndocs/experiments/T02-interfaces-protocols/cases/negative_wrong_member_type.py:7: note:     ports: expected \"P\", got \"WrongPoweredPorts\"\ndocs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py:5: error: Argument 1 to \"accept_two_terminal_interface\" has incompatible type \"WrongTerminalsPorts\"; expected \"TwoTerminalPorts\"  [arg-type]\ndocs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py:5: note: Following member(s) of \"WrongTerminalsPorts\" have conflicts:\ndocs/experiments/T02-interfaces-protocols/cases/negative_wrong_terminals_type.py:5: note:     terminals: expected \"tuple[Port, Port]\", got \"tuple[Port, Port, Port]\"\n",
+    "exit_code": 1
+  }
+]
