@@ -127,12 +127,16 @@ name = "electronics"
 version = "0.1.0"
 source = { editable = "electronics" }
 dependencies = [
+    { name = "circuit" },
+    { name = "dimensional" },
     { name = "hypothesis" },
     { name = "spicelab" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "circuit", editable = "circuit" },
+    { name = "dimensional", editable = "dimensional" },
     { name = "hypothesis", specifier = ">=6.0" },
     { name = "spicelab", editable = "spicelab" },
 ]

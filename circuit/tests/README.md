@@ -19,20 +19,21 @@ uv run --locked pytest circuit/tests/unit/test_dsl_typecheck.py
 ```
 
 The capability markers identify the complete requirements of each test.
-The current implemented-contract gate includes primitive and scoped
-registration contracts:
+The implemented-contract gate includes primitive, scoped registration and
+local wiring contracts:
 
 ```sh
 uv run --locked pytest circuit/tests --strict-markers \
   -m "not requires_local_block and not requires_hierarchy and not requires_full_dsl_typing"
 ```
 
-To run only the primitive gate, also exclude `requires_scope`. To verify the
-independent primitive and scoped checker contracts directly:
+To run only the primitive gate, also exclude `requires_scope` and
+`requires_wiring`. For the 2A gate, exclude `requires_wiring`. To verify
+all independently implemented checker contracts directly:
 
 ```sh
 uv run --locked pytest circuit/tests/unit/test_dsl_typecheck.py \
-  -k "primitive_typing_contracts or scope_typing_contracts or checker_harness"
+  -k "primitive_typing_contracts or scope_typing_contracts or wiring_typing_contracts or checker_harness"
 ```
 
 The full suite remains available and includes the outstanding contracts.
@@ -44,6 +45,7 @@ configurations. Use `--strict-markers` to validate the selection.
 | Test | Contract |
 |---|---|
 | `unit/test_dsl_builder_scope.py` | One-shot lifetime, invocation provenance, exact endpoint registration, atomic rejection, structural delegation, nested and concurrent scope isolation (§§3–4, 8, 12, 15) |
+| `unit/test_dsl_local_wiring.py` | Exact local net membership, explicit opens, atomic disjoint assignments, export role and provenance, immutable handles, lifecycle, concurrent scope isolation (§§3–6, 12) |
 | `unit/test_dsl_graph.py` | Scoped occurrence and net identity, ownership, names, explicit local membership and opens, isolation, alias connectivity, hierarchy, containment, lifecycle, trusted construction and immutable finalization (§§3–8, 10, 12, 15.3) |
 | `unit/test_dsl_interfaces.py` | Immutable nominal interfaces, supported containers, cardinality, traversal, reification, constructor contracts, provenance and alias preservation (§§5, 8, 12, 15.3) |
 | `unit/test_dsl_components.py` | Concrete primitive interfaces, nominal component identity, capacitor families, physical quantities and ratings, tolerance and trusted pairing (§§4–5, 8–9, 12) |

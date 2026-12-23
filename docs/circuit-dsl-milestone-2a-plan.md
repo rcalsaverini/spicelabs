@@ -362,7 +362,7 @@ the accepted categories to cover unrelated failures.
 
 ## 6. Verification and milestone exit
 
-After implementing the markers, run the phase-one regression selection.
+After implementing the markers, run the phase-one regression selection. On a checkout that includes milestone 2B, also exclude the later `requires_wiring` marker in both commands below.
 
 ```sh
 uv run --locked pytest circuit/tests --strict-markers \

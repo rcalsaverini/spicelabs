@@ -48,6 +48,34 @@ class Port:
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class Net:
+    """A named local junction with immutable membership and independent identity."""
+
+    name: str
+    endpoints: tuple[Port, ...]
+    _authority: InitVar[object] = field(kw_only=True)
+    identity: object = field(default_factory=object, init=False, repr=False)
+
+    def __post_init__(self, _authority: object) -> None:
+        if _authority is not _CONSTRUCTION:
+            raise ValueError("Net handles require trusted construction")
+
+    def __copy__(self) -> Self:
+        return self
+
+    def __deepcopy__(self, memo: dict[int, object]) -> Self:
+        return self
+
+
+def allocate_net(name: str, endpoints: tuple[Port, ...]) -> Net:
+    return Net(name, endpoints, _authority=_CONSTRUCTION)
+
+
+def allocate_export(net: Net, index: int) -> Port:
+    return Port(("$export", net.name, index), _authority=_CONSTRUCTION)
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class Reified(Generic[_D_co, _P_co]):
     """A named occurrence of a definition with its concrete electrical interface."""
 
@@ -72,9 +100,9 @@ class Reified(Generic[_D_co, _P_co]):
         return self
 
 
-def validate_occurrence_name(name: object) -> None:
+def validate_local_name(name: object, kind: str) -> None:
     if not isinstance(name, str) or not name or "." in name:
-        raise ValueError(f"Invalid occurrence name {name!r}")
+        raise ValueError(f"Invalid {kind} name {name!r}")
 
 
 @dataclass(frozen=True, slots=True)
@@ -125,7 +153,7 @@ def instantiate_primitive[D, P](
     make_ports: Callable[[Callable[[str], Port]], P],
 ) -> Reified[D, P]:
     """Allocate fresh, detached endpoints using a definition's typed port factory."""
-    validate_occurrence_name(name)
+    validate_local_name(name, "occurrence")
     local_ports: list[tuple[Address, Port]] = []
 
     def terminal(terminal_name: str) -> Port:

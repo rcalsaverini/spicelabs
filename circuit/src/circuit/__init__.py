@@ -1,7 +1,7 @@
 """Typed, backend-independent circuit declaration DSL."""
 
 from ._builder import BlockBuilder
-from ._core import Address, Connectable, Definition, Port, Reified
+from ._core import Address, Connectable, Definition, Net, Port, Reified
 from .components import (
     BJT,
     NE555,
@@ -111,6 +111,7 @@ __all__ = [
     "InductorSpec",
     "NE555",
     "NE555Spec",
+    "Net",
     "NPNTransistor",
     "NPNTransistorSpec",
     "NonPolarizedCapacitor",
