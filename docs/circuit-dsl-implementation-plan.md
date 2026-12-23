@@ -221,6 +221,10 @@ the repeated-handle policy before tightening its acceptance fixture.
 
 ## 4. Phase 2A — Scoped occurrence registration
 
+The detailed [milestone 2A plan](circuit-dsl-milestone-2a-plan.md) specifies the
+invocation-scoped registration mechanism, test-first sequence, capability
+gates and exit criteria for this increment.
+
 Implement a minimal, real `BlockBuilder` with its construction scope and
 explicit context lifetime. Reuse the primitive allocation mechanism from
 `circuit._core`, extending it for invocation provenance and contextual
