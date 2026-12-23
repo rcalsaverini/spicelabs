@@ -89,6 +89,29 @@ def test_detached_primitive_occurrences_preserve_exact_type_and_fresh_identity(
         )
 
 
+@pytest.mark.requires_scope
+@pytest.mark.parametrize(
+    "spec_name,args,interface_name,terminal_names", COMPONENTS,
+    ids=[row[0] for row in COMPONENTS],
+)
+def test_every_primitive_registers_its_exact_interface(
+    spec_name, args, interface_name, terminal_names,
+) -> None:
+    specification = getattr(c, spec_name)(*args)
+    with c.BlockBuilder() as builder:
+        occurrence = builder.instantiate("PART", specification)
+        assert occurrence.definition is specification
+        assert type(occurrence.ports) is getattr(c, interface_name)
+        assert occurrence.path == ("PART",)
+        assert tuple(path for path, _ in occurrence.local_ports) == tuple(
+            (name,) for name in terminal_names
+        )
+        for path, port in occurrence.local_ports:
+            assert port is getattr(occurrence.ports, path[0])
+            assert port.address == ("PART", *path)
+        assert len({port.identity for _, port in occurrence.local_ports}) == len(terminal_names)
+
+
 @pytest.mark.parametrize("operation", [copy, deepcopy])
 def test_copying_an_immutable_occurrence_does_not_allocate_another_identity(operation) -> None:
     occurrence = c.ResistorSpec(10 * kOhm).instantiate("R")

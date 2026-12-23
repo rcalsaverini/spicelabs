@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Generator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import InitVar, dataclass, field
 from typing import Generic, Protocol, Self, TypeVar
 
@@ -70,9 +72,51 @@ class Reified(Generic[_D_co, _P_co]):
         return self
 
 
-def _validate_name(name: object) -> None:
+def validate_occurrence_name(name: object) -> None:
     if not isinstance(name, str) or not name or "." in name:
         raise ValueError(f"Invalid occurrence name {name!r}")
+
+
+@dataclass(frozen=True, slots=True)
+class EndpointAllocation:
+    path: Address
+    port: Port
+    identity: object
+    address: Address
+
+
+@dataclass(frozen=True, slots=True)
+class Allocation:
+    occurrence: Reified[object, object]
+    name: str
+    path: tuple[str, ...]
+    identity: object
+    definition: object
+    interface: object
+    interface_type: type
+    endpoints: tuple[EndpointAllocation, ...]
+
+
+@dataclass(slots=True)
+class ConstructionFrame:
+    allocations: list[Allocation] = field(default_factory=list[Allocation])
+    active: bool = True
+
+
+_current_frame: ContextVar[ConstructionFrame | None] = ContextVar(
+    "circuit_construction_frame", default=None
+)
+
+
+@contextmanager
+def capture_allocations() -> Generator[ConstructionFrame]:
+    frame = ConstructionFrame()
+    token = _current_frame.set(frame)
+    try:
+        yield frame
+    finally:
+        frame.active = False
+        _current_frame.reset(token)
 
 
 def instantiate_primitive[D, P](
@@ -81,7 +125,7 @@ def instantiate_primitive[D, P](
     make_ports: Callable[[Callable[[str], Port]], P],
 ) -> Reified[D, P]:
     """Allocate fresh, detached endpoints using a definition's typed port factory."""
-    _validate_name(name)
+    validate_occurrence_name(name)
     local_ports: list[tuple[Address, Port]] = []
 
     def terminal(terminal_name: str) -> Port:
@@ -91,7 +135,7 @@ def instantiate_primitive[D, P](
         return port
 
     ports = make_ports(terminal)
-    return Reified(
+    occurrence = Reified(
         name=name,
         definition=definition,
         ports=ports,
@@ -99,3 +143,21 @@ def instantiate_primitive[D, P](
         local_ports=tuple(local_ports),
         _authority=_CONSTRUCTION,
     )
+    frame = _current_frame.get()
+    if frame is not None and frame.active:
+        frame.allocations.append(
+            Allocation(
+                occurrence=occurrence,
+                name=name,
+                path=occurrence.path,
+                identity=occurrence.identity,
+                definition=definition,
+                interface=ports,
+                interface_type=type(ports),
+                endpoints=tuple(
+                    EndpointAllocation(path, port, port.identity, port.address)
+                    for path, port in local_ports
+                ),
+            )
+        )
+    return occurrence

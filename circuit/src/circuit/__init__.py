@@ -1,5 +1,6 @@
 """Typed, backend-independent circuit declaration DSL."""
 
+from ._builder import BlockBuilder
 from ._core import Address, Connectable, Definition, Port, Reified
 from .components import (
     BJT,
@@ -77,6 +78,7 @@ __all__ = [
     "BJTSpec",
     "BipolarElectrolyticCapacitor",
     "BipolarElectrolyticCapacitorSpec",
+    "BlockBuilder",
     "BufferDef",
     "BufferPorts",
     "Capacitor",
