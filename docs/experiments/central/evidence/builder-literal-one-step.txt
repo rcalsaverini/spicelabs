@@ -1,0 +1,52 @@
+mypy 2.4.1: PASS
+pyright 1.1.414: MISMATCH
+/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py
+  /home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py:23:55 - error: Type "BlockInstance[DACPorts[int]]" is not assignable to declared type "BlockInstance[DACPorts[Literal[8]]]"
+    "Reified[Block[DACPorts[int]], DACPorts[int]]" is not assignable to "Reified[Block[DACPorts[Literal[8]]], DACPorts[Literal[8]]]"
+      Type parameter "D_co@Reified" is covariant, but "Block[DACPorts[int]]" is not a subtype of "Block[DACPorts[Literal[8]]]"
+        "Block[DACPorts[int]]" is not assignable to "Block[DACPorts[Literal[8]]]"
+          Type parameter "P_co@Block" is covariant, but "DACPorts[int]" is not a subtype of "DACPorts[Literal[8]]"
+            "DACPorts[int]" is not assignable to "DACPorts[Literal[8]]"
+      Type parameter "P_co@Reified" is covariant, but "DACPorts[int]" is not a subtype of "DACPorts[Literal[8]]"
+        "DACPorts[int]" is not assignable to "DACPorts[Literal[8]]"
+          Type parameter "N_co@DACPorts" is covariant, but "int" is not a subtype of "Literal[8]"
+    ... (reportAssignmentType)
+1 error, 0 warnings, 0 informations
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": [
+      23
+    ]
+  }
+}
+ty 1.5.0: PASS
+basedpyright 1.40.2: MISMATCH
+/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py
+  /home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py:23:55 - error: Type "BlockInstance[DACPorts[int]]" is not assignable to declared type "BlockInstance[DACPorts[Literal[8]]]"
+    "Reified[Block[DACPorts[int]], DACPorts[int]]" is not assignable to "Reified[Block[DACPorts[Literal[8]]], DACPorts[Literal[8]]]"
+      Type parameter "D_co@Reified" is covariant, but "Block[DACPorts[int]]" is not a subtype of "Block[DACPorts[Literal[8]]]"
+        "Block[DACPorts[int]]" is not assignable to "Block[DACPorts[Literal[8]]]"
+          Type parameter "P_co@Block" is covariant, but "DACPorts[int]" is not a subtype of "DACPorts[Literal[8]]"
+            "DACPorts[int]" is not assignable to "DACPorts[Literal[8]]"
+      Type parameter "P_co@Reified" is covariant, but "DACPorts[int]" is not a subtype of "DACPorts[Literal[8]]"
+        "DACPorts[int]" is not assignable to "DACPorts[Literal[8]]"
+          Type parameter "N_co@DACPorts" is covariant, but "int" is not a subtype of "Literal[8]"
+    ... (reportAssignmentType)
+1 error, 0 warnings, 0 notes
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": [
+      23
+    ]
+  }
+}
+pyrefly 1.5.3: PASS
+zuban 0.11.2: PASS

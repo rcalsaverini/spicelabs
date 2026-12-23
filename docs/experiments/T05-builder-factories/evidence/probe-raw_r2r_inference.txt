@@ -1,0 +1,64 @@
+mypy 2.4.1: PASS
+pyright 1.1.414: MISMATCH
+/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:28:17 - error: "assert_type" mismatch: expected "Block[DACPorts[Literal[4]]]" but received "Block[DACPorts[int]]" (reportAssertTypeFailure)
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:29:17 - error: "assert_type" mismatch: expected "Block[DACPorts[Literal[8]]]" but received "Block[DACPorts[int]]" (reportAssertTypeFailure)
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:35:17 - error: "assert_type" mismatch: expected "Reified[Block[DACPorts[Literal[8]]], DACPorts[Literal[8]]]" but received "Reified[Block[DACPorts[int]], DACPorts[int]]" (reportAssertTypeFailure)
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:36:17 - error: "assert_type" mismatch: expected "Literal[8]" but received "int" (reportAssertTypeFailure)
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:37:20 - error: Argument of type "BlockInstance[DACPorts[int]]" cannot be assigned to parameter "dac" of type "Connectable[DACPorts[Literal[8]]]" in function "requires_8bits"
+    "Reified[Block[DACPorts[int]], DACPorts[int]]" is incompatible with protocol "Connectable[DACPorts[Literal[8]]]"
+      "ports" is an incompatible type
+        Type "DACPorts[int]" is not assignable to type "DACPorts[Literal[8]]"
+          "DACPorts[int]" is not assignable to "DACPorts[Literal[8]]"
+            Type parameter "N_co@DACPorts" is covariant, but "int" is not a subtype of "Literal[8]" (reportArgumentType)
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:38:17 - error: "assert_type" mismatch: expected "Literal[8]" but received "int" (reportAssertTypeFailure)
+6 errors, 0 warnings, 0 informations
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": [
+      28,
+      29,
+      35,
+      36,
+      37,
+      38
+    ]
+  }
+}
+ty 1.5.0: PASS
+basedpyright 1.40.2: MISMATCH
+/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:28:17 - error: "assert_type" mismatch: expected "Block[DACPorts[Literal[4]]]" but received "Block[DACPorts[int]]" (reportAssertTypeFailure)
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:29:17 - error: "assert_type" mismatch: expected "Block[DACPorts[Literal[8]]]" but received "Block[DACPorts[int]]" (reportAssertTypeFailure)
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:35:17 - error: "assert_type" mismatch: expected "Reified[Block[DACPorts[Literal[8]]], DACPorts[Literal[8]]]" but received "Reified[Block[DACPorts[int]], DACPorts[int]]" (reportAssertTypeFailure)
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:36:17 - error: "assert_type" mismatch: expected "Literal[8]" but received "int" (reportAssertTypeFailure)
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:37:20 - error: Argument of type "BlockInstance[DACPorts[int]]" cannot be assigned to parameter "dac" of type "Connectable[DACPorts[Literal[8]]]" in function "requires_8bits"
+    "Reified[Block[DACPorts[int]], DACPorts[int]]" is incompatible with protocol "Connectable[DACPorts[Literal[8]]]"
+      "ports" is an incompatible type
+        Type "DACPorts[int]" is not assignable to type "DACPorts[Literal[8]]"
+          "DACPorts[int]" is not assignable to "DACPorts[Literal[8]]"
+            Type parameter "N_co@DACPorts" is covariant, but "int" is not a subtype of "Literal[8]" (reportArgumentType)
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:38:17 - error: "assert_type" mismatch: expected "Literal[8]" but received "int" (reportAssertTypeFailure)
+6 errors, 0 warnings, 0 notes
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": [
+      28,
+      29,
+      35,
+      36,
+      37,
+      38
+    ]
+  }
+}
+pyrefly 1.5.3: PASS
+zuban 0.11.2: PASS

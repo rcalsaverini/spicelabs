@@ -1,0 +1,170 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": [
+        28,
+        29,
+        35,
+        36,
+        37,
+        38
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:28:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[4]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:29:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[8]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:35:17 - error: \"assert_type\" mismatch: expected \"Reified[Block[DACPorts[Literal[8]]], DACPorts[Literal[8]]]\" but received \"Reified[Block[DACPorts[int]], DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:36:17 - error: \"assert_type\" mismatch: expected \"Literal[8]\" but received \"int\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:37:20 - error: Argument of type \"BlockInstance[DACPorts[int]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[8]]]\" in function \"requires_8bits\"\n  \u00a0\u00a0\"Reified[Block[DACPorts[int]], DACPorts[int]]\" is incompatible with protocol \"Connectable[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DACPorts[int]\" is not assignable to type \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[int]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"int\" is not a subtype of \"Literal[8]\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:38:17 - error: \"assert_type\" mismatch: expected \"Literal[8]\" but received \"int\" (reportAssertTypeFailure)\n6 errors, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py"
+    ],
+    "output": "All checks passed!\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": [
+        28,
+        29,
+        35,
+        36,
+        37,
+        38
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:28:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[4]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:29:17 - error: \"assert_type\" mismatch: expected \"Block[DACPorts[Literal[8]]]\" but received \"Block[DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:35:17 - error: \"assert_type\" mismatch: expected \"Reified[Block[DACPorts[Literal[8]]], DACPorts[Literal[8]]]\" but received \"Reified[Block[DACPorts[int]], DACPorts[int]]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:36:17 - error: \"assert_type\" mismatch: expected \"Literal[8]\" but received \"int\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:37:20 - error: Argument of type \"BlockInstance[DACPorts[int]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[8]]]\" in function \"requires_8bits\"\n  \u00a0\u00a0\"Reified[Block[DACPorts[int]], DACPorts[int]]\" is incompatible with protocol \"Connectable[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DACPorts[int]\" is not assignable to type \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[int]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"int\" is not a subtype of \"Literal[8]\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py:38:17 - error: \"assert_type\" mismatch: expected \"Literal[8]\" but received \"int\" (reportAssertTypeFailure)\n6 errors, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_inference.py"
+    ],
+    "output": "",
+    "exit_code": 0
+  }
+]

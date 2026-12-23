@@ -1,0 +1,7 @@
+T08 runtime PASS: 502 assertions
+Composite unique paths: (('$.inner.left',), ('$.inner.right',), ('$.ordered[0]',), ('$.ordered[1]',), ('$.first', '$.repeated'), ('$.bits[0]',), ('$.bits[1]',), ('$.bits[2]',), ('$.bits[3]',))
+Widths checked in declaration order: 1, 4, 8
+Empty tuple and empty frozen interface accepted; empty vector rejected
+Nested buses rejected as deferred; arbitrary iterables never consumed
+Fresh occurrence scopes preserve aliases but share no endpoint/net identity
+Copy-with-object.__setattr__ documented as unsafe alternative to rebuild

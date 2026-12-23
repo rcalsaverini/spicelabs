@@ -10,6 +10,11 @@ The v0.1 design specification is in
 The [conformance suite](tests/README.md) defines the acceptance criteria for
 each phase. Build the domain from the primitive definitions up through the
 hierarchical declaration model, keeping the full suite as the integration gate.
+The detailed [implementation plan](../docs/circuit-dsl-implementation-plan.md)
+describes the required intermediate contracts, construction ownership,
+finalization strategy and test gates. The
+[experiment archive](../docs/experiments/README.md) retains the underlying
+evidence.
 
 | Phase | Domain work | Acceptance criteria |
 |---|---|---|

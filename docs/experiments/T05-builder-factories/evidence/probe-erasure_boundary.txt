@@ -1,0 +1,55 @@
+mypy 2.4.1: PASS
+pyright 1.1.414: MISMATCH
+/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/erasure_boundary.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/erasure_boundary.py:32:17 - error: "assert_type" mismatch: expected "Connectable[Timer555Ports]" but received "Reified[NE555Spec, Timer555Ports]" (reportAssertTypeFailure)
+1 error, 0 warnings, 0 informations
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/erasure_boundary.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/erasure_boundary.py": [
+      32
+    ]
+  }
+}
+ty 1.5.0: MISMATCH
+error[type-assertion-failure]: Argument does not have asserted type `Connectable[Timer555Ports]`
+  --> docs/experiments/T05-builder-factories/probes/erasure_boundary.py:32:5
+   |
+32 |     assert_type(occurrence, Connectable[Timer555Ports])
+   |     ^^^^^^^^^^^^----------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |                 |
+   |                 Inferred type is `NE555`
+info: `NE555` is a subtype of `Connectable[Timer555Ports]`, but they are not equivalent
+
+Found 1 diagnostic
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/erasure_boundary.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/erasure_boundary.py": [
+      32
+    ]
+  }
+}
+basedpyright 1.40.2: MISMATCH
+/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/erasure_boundary.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/erasure_boundary.py:32:17 - error: "assert_type" mismatch: expected "Connectable[Timer555Ports]" but received "Reified[NE555Spec, Timer555Ports]" (reportAssertTypeFailure)
+1 error, 0 warnings, 0 notes
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/erasure_boundary.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/erasure_boundary.py": [
+      32
+    ]
+  }
+}
+pyrefly 1.5.3: PASS
+zuban 0.11.2: PASS

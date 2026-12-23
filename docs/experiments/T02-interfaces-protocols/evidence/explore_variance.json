@@ -1,0 +1,171 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py": [
+        96
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\ndocs/experiments/T02-interfaces-protocols/results/explore_variance.py:96: error: Argument 1 to \"take_auto_mutable\" has incompatible type \"AutoMutable[Derived]\"; expected \"AutoMutable[Base]\"  [arg-type]\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py": [
+        95,
+        96
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py:95:34 - error: Argument of type \"AutoFrozen[Derived]\" cannot be assigned to parameter \"x\" of type \"AutoFrozen[Base]\" in function \"take_auto_frozen\"\n  \u00a0\u00a0\"AutoFrozen[Derived]\" is not assignable to \"AutoFrozen[Base]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"T@AutoFrozen\" is invariant, but \"Derived\" is not the same as \"Base\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py:96:35 - error: Argument of type \"AutoMutable[Derived]\" cannot be assigned to parameter \"x\" of type \"AutoMutable[Base]\" in function \"take_auto_mutable\"\n  \u00a0\u00a0\"AutoMutable[Derived]\" is not assignable to \"AutoMutable[Base]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"T@AutoMutable\" is invariant, but \"Derived\" is not the same as \"Base\" (reportArgumentType)\n2 errors, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py": [
+        95,
+        96
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py"
+    ],
+    "output": "error[invalid-argument-type]: Argument to function `take_auto_frozen` is incorrect\n  --> docs/experiments/T02-interfaces-protocols/results/explore_variance.py:95:34\n   |\n95 |     assert_type(take_auto_frozen(frozen), Base)\n   |                                  ^^^^^^ Expected `AutoFrozen[Base]`, found `AutoFrozen[Derived]`\ninfo: Function defined here\n  --> docs/experiments/T02-interfaces-protocols/results/explore_variance.py:64:5\n   |\n64 | def take_auto_frozen(x: AutoFrozen[Base]) -> Base:\n   |     ^^^^^^^^^^^^^^^^ ------------------- Parameter declared here\ninfo: `AutoFrozen` is invariant in its type parameter\ninfo: For more information, see https://docs.astral.sh/ty/reference/typing-faq/#invariant-generics\n\nerror[invalid-argument-type]: Argument to function `take_auto_mutable` is incorrect\n  --> docs/experiments/T02-interfaces-protocols/results/explore_variance.py:96:35\n   |\n96 |     assert_type(take_auto_mutable(mutable), Base)\n   |                                   ^^^^^^^ Expected `AutoMutable[Base]`, found `AutoMutable[Derived]`\ninfo: Function defined here\n  --> docs/experiments/T02-interfaces-protocols/results/explore_variance.py:68:5\n   |\n68 | def take_auto_mutable(x: AutoMutable[Base]) -> Base:\n   |     ^^^^^^^^^^^^^^^^^ -------------------- Parameter declared here\ninfo: `AutoMutable` is invariant in its type parameter\ninfo: For more information, see https://docs.astral.sh/ty/reference/typing-faq/#invariant-generics\n\nFound 2 diagnostics\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py": [
+        95,
+        96
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py:95:34 - error: Argument of type \"AutoFrozen[Derived]\" cannot be assigned to parameter \"x\" of type \"AutoFrozen[Base]\" in function \"take_auto_frozen\"\n  \u00a0\u00a0\"AutoFrozen[Derived]\" is not assignable to \"AutoFrozen[Base]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"T@AutoFrozen\" is invariant, but \"Derived\" is not the same as \"Base\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py:96:35 - error: Argument of type \"AutoMutable[Derived]\" cannot be assigned to parameter \"x\" of type \"AutoMutable[Base]\" in function \"take_auto_mutable\"\n  \u00a0\u00a0\"AutoMutable[Derived]\" is not assignable to \"AutoMutable[Base]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"T@AutoMutable\" is invariant, but \"Derived\" is not the same as \"Base\" (reportArgumentType)\n2 errors, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py": [
+        96
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\nERROR Argument `AutoMutable[Derived]` is not assignable to parameter `x` with type `AutoMutable[Base]` in function `take_auto_mutable` [bad-argument-type]\n  --> docs/experiments/T02-interfaces-protocols/results/explore_variance.py:96:35\n   |\n96 |     assert_type(take_auto_mutable(mutable), Base)\n   |                                   ^^^^^^^\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py": [
+        96
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_variance.py"
+    ],
+    "output": "docs/experiments/T02-interfaces-protocols/results/explore_variance.py:96: error: Argument 1 to \"take_auto_mutable\" has incompatible type \"AutoMutable[Derived]\"; expected \"AutoMutable[Base]\"  [arg-type]\n",
+    "exit_code": 1
+  }
+]

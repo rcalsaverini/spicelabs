@@ -1,0 +1,160 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": [
+        23
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py\n  /home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py:23:55 - error: Type \"BlockInstance[DACPorts[int]]\" is not assignable to declared type \"BlockInstance[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\"Reified[Block[DACPorts[int]], DACPorts[int]]\" is not assignable to \"Reified[Block[DACPorts[Literal[8]]], DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"Block[DACPorts[int]]\" is not a subtype of \"Block[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Block[DACPorts[int]]\" is not assignable to \"Block[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Block\" is covariant, but \"DACPorts[int]\" is not a subtype of \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[int]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Reified\" is covariant, but \"DACPorts[int]\" is not a subtype of \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[int]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"int\" is not a subtype of \"Literal[8]\"\n    ... (reportAssignmentType)\n1 error, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py"
+    ],
+    "output": "All checks passed!\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": [
+        23
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py\n  /home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py:23:55 - error: Type \"BlockInstance[DACPorts[int]]\" is not assignable to declared type \"BlockInstance[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\"Reified[Block[DACPorts[int]], DACPorts[int]]\" is not assignable to \"Reified[Block[DACPorts[Literal[8]]], DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"Block[DACPorts[int]]\" is not a subtype of \"Block[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Block[DACPorts[int]]\" is not assignable to \"Block[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Block\" is covariant, but \"DACPorts[int]\" is not a subtype of \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[int]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Reified\" is covariant, but \"DACPorts[int]\" is not a subtype of \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[int]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"int\" is not a subtype of \"Literal[8]\"\n    ... (reportAssignmentType)\n1 error, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/central`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/central/builder_literal_one_step_probe.py"
+    ],
+    "output": "",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,471 @@
+mypy 2.4.1: PASS
+pyright 1.1.414: PASS
+ty 1.5.0: MISMATCH
+error[invalid-type-variable-bound]: TypeVar upper bound cannot be generic
+  --> docs/experiments/T06-pep695-boundaries/cases/bounds_dependent.py:26:18
+   |
+26 | def expose[P, I: Connectable[P]](instance: I, ports: P) -> tuple[I, P]:  # expect-error
+   |                  ^^^^^^^^^^^^^^
+
+error[invalid-type-variable-bound]: TypeVar upper bound cannot be generic
+  --> docs/experiments/T06-pep695-boundaries/cases/bounds_dependent.py:30:25
+   |
+30 | def expose_quoted[P, I: "Connectable[P]"](instance: I, ports: P) -> tuple[I, P]:  # expect-error
+   |                         ^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument to function `requires_two_terminal_resistive` is incorrect
+  --> docs/experiments/T06-pep695-boundaries/cases/bounds_independent_negative.py:63:37
+   |
+63 |     requires_two_terminal_resistive(Reified(ResistorSpec(), PlainPorts()))  # expect-error
+   |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `Reified[ResistorSpec, TwoTerminalPorts]`, found `Reified[ResistorSpec, PlainPorts]`
+info: Function defined here
+  --> docs/experiments/T06-pep695-boundaries/cases/bounds_independent_negative.py:56:5
+   |
+56 | def requires_two_terminal_resistive[D: HasResistance](
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+57 |     c: Reified[D, TwoTerminalPorts],
+   |     ------------------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `requires_two_terminal_resistive` is incorrect
+  --> docs/experiments/T06-pep695-boundaries/cases/bounds_independent_negative.py:67:37
+   |
+67 |     requires_two_terminal_resistive(Reified(PlainSpec(), TwoTerminalPorts()))  # expect-error
+   |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Argument type `PlainSpec` does not satisfy upper bound `HasResistance` of type variable `D`
+info: Type variable defined here
+  --> docs/experiments/T06-pep695-boundaries/cases/bounds_independent_negative.py:56:37
+   |
+56 | def requires_two_terminal_resistive[D: HasResistance](
+   |                                     ^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument to function `instantiate` is incorrect
+  --> docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:94:24
+   |
+94 |     instantiate("bad", object())  # expect-error
+   |                        ^^^^^^^^ Expected `Definition[Unknown]`, found `object`
+info: type `object` is not assignable to protocol `Definition[Unknown]`
+info: └── protocol member `instantiate` is not defined on type `object`
+info: Function defined here
+  --> docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:79:5
+   |
+79 | def instantiate[I: Connectable[object]](
+   |     ^^^^^^^^^^^
+80 |     name: str, definition: Definition[I]
+   |                ------------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `instantiate` is incorrect
+  --> docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:98:24
+   |
+98 |     instantiate("bad", Divider())  # expect-error
+   |                        ^^^^^^^^^ Expected `Definition[Unknown]`, found `Divider`
+info: type `Divider` is not assignable to protocol `Definition[Unknown]`
+info: └── protocol member `instantiate` is not defined on type `Divider`
+info: Function defined here
+  --> docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:79:5
+   |
+79 | def instantiate[I: Connectable[object]](
+   |     ^^^^^^^^^^^
+80 |     name: str, definition: Definition[I]
+   |                ------------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `requires_powered_source` is incorrect
+   --> docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:102:29
+    |
+102 |     requires_powered_source(TwoTerminal())  # expect-error
+    |                             ^^^^^^^^^^^^^ Argument type `TwoTerminalPorts` does not satisfy upper bound `PoweredSignalSource` of type variable `P`
+info: Type variable defined here
+  --> docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:85:29
+   |
+85 | def requires_powered_source[P: PoweredSignalSource](source: Connectable[P]) -> P:
+   |                             ^^^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument to function `requires_powered_source` is incorrect
+   --> docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:106:29
+    |
+106 |     requires_powered_source(BadSource())  # expect-error
+    |                             ^^^^^^^^^^^ Argument type `BadPorts` does not satisfy upper bound `PoweredSignalSource` of type variable `P`
+info: Type variable defined here
+  --> docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:85:29
+   |
+85 | def requires_powered_source[P: PoweredSignalSource](source: Connectable[P]) -> P:
+   |                             ^^^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument to function `requires_powered_nominal` is incorrect
+   --> docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:110:30
+    |
+110 |     requires_powered_nominal(TwoTerminal())  # expect-error
+    |                              ^^^^^^^^^^^^^ Expected `Connectable[PoweredSignalSource]`, found `TwoTerminal`
+info: type `TwoTerminal` is not assignable to protocol `Connectable[PoweredSignalSource]`
+info: └── protocol member `ports` is incompatible
+info:     └── read type `TwoTerminalPorts` is not assignable to `PoweredSignalSource`
+info:         └── type `TwoTerminalPorts` is not assignable to protocol `PoweredSignalSource`
+info:             └── protocol member `gnd` is not defined on type `TwoTerminalPorts`
+info: Function defined here
+  --> docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:89:5
+   |
+89 | def requires_powered_nominal(source: Connectable[PoweredSignalSource]) -> None:
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^ ---------------------------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `requires_powered_nominal` is incorrect
+   --> docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:114:30
+    |
+114 |     requires_powered_nominal(BadSource())  # expect-error
+    |                              ^^^^^^^^^^^ Expected `Connectable[PoweredSignalSource]`, found `BadSource`
+info: type `BadSource` is not assignable to protocol `Connectable[PoweredSignalSource]`
+info: └── protocol member `ports` is incompatible
+info:     └── read type `BadPorts` is not assignable to `PoweredSignalSource`
+info:         └── type `BadPorts` is not assignable to protocol `PoweredSignalSource`
+info:             └── protocol member `vin` is incompatible
+info:                 └── read type `int` is not assignable to `Port`
+info: Function defined here
+  --> docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:89:5
+   |
+89 | def requires_powered_nominal(source: Connectable[PoweredSignalSource]) -> None:
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^ ---------------------------------------- Parameter declared here
+
+error[invalid-type-variable-default]: TypeVar default is not assignable to the TypeVar's upper bound
+ --> docs/experiments/T06-pep695-boundaries/cases/defaults_invalid_default.py:4:32
+  |
+4 | class InvalidDACPorts[N: int = Literal["8"]]:  # expect-error
+  |                          ---   ^^^^^^^^^^^^ Default of `N`
+  |                          |
+  |                          Upper bound of `N`
+
+error[invalid-type-arguments]: Type `str` is not assignable to upper bound `int` of type variable `N@DACPorts`
+ --> docs/experiments/T06-pep695-boundaries/cases/defaults_wrong_specialization.py:9:14
+  |
+9 |     DACPorts[str]()  # expect-error
+  |              ^^^
+  |
+ ::: docs/experiments/T06-pep695-boundaries/cases/defaults_wrong_specialization.py:4:16
+  |
+4 | class DACPorts[N: int = Literal[8]]:
+  |                - Type variable defined here
+
+error[invalid-type-arguments]: Type `Literal["8"]` is not assignable to upper bound `int` of type variable `N@DACPorts`
+  --> docs/experiments/T06-pep695-boundaries/cases/defaults_wrong_specialization.py:13:14
+   |
+13 |     DACPorts[Literal["8"]]()  # expect-error
+   |              ^^^^^^^^^^^^
+   |
+  ::: docs/experiments/T06-pep695-boundaries/cases/defaults_wrong_specialization.py:4:16
+   |
+ 4 | class DACPorts[N: int = Literal[8]]:
+   |                - Type variable defined here
+
+error[type-assertion-failure]: Argument does not have asserted type `str`
+  --> docs/experiments/T06-pep695-boundaries/cases/inference_bare_literals.py:16:1
+   |
+16 | assert_type(identity("port"), str)
+   | ^^^^^^^^^^^^----------------^^^^^^
+   |             |
+   |             Inferred type is `Literal["port"]`
+info: `Literal["port"]` is a subtype of `str`, but they are not equivalent
+
+error[type-assertion-failure]: Argument does not have asserted type `int`
+  --> docs/experiments/T06-pep695-boundaries/cases/inference_bare_literals.py:17:1
+   |
+17 | assert_type(identity(8), int)
+   | ^^^^^^^^^^^^-----------^^^^^^
+   |             |
+   |             Inferred type is `Literal[8]`
+info: `Literal[8]` is a subtype of `int`, but they are not equivalent
+
+error[invalid-explicit-return]: Return type does not match returned value
+  --> docs/experiments/T06-pep695-boundaries/cases/recursive_aliases_negative.py:53:12
+   |
+52 | def reject_mismatched_component_ports() -> Component[ResistorSpec, ResistorPorts]:
+   |                                            -------------------------------------- Expected `Component[ResistorSpec, ResistorPorts]` because of return type
+53 |     return Reified("bad", ResistorSpec(), OtherPorts())  # expect-error
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Component[ResistorSpec, ResistorPorts]`, found `Reified[ResistorSpec, OtherPorts]`
+
+error[invalid-explicit-return]: Return type does not match returned value
+  --> docs/experiments/T06-pep695-boundaries/cases/recursive_aliases_negative.py:57:12
+   |
+56 | def reject_mismatched_block_instance() -> BlockInstance[Ports]:
+   |                                           -------------------- Expected `BlockInstance[Ports]` because of return type
+57 |     return Reified("bad", Block(Ports()), OtherPorts())  # expect-error
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `BlockInstance[Ports]`, found `Reified[Block[Ports], OtherPorts]`
+
+error[invalid-argument-type]: Argument to `Block.__init__` is incorrect
+  --> docs/experiments/T06-pep695-boundaries/cases/recursive_aliases_negative.py:61:25
+   |
+61 |     return Block[Ports](OtherPorts())  # expect-error
+   |                         ^^^^^^^^^^^^ Expected `Ports`, found `OtherPorts`
+info: Method defined here
+  --> docs/experiments/T06-pep695-boundaries/cases/recursive_aliases_negative.py:29:9
+   |
+29 |     def __init__(self, ports: P) -> None:
+   |         ^^^^^^^^       -------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `accept_mutable` is incorrect
+  --> docs/experiments/T06-pep695-boundaries/cases/variance_invariant_negative.py:63:20
+   |
+63 |     accept_mutable(dog_box)  # expect-error
+   |                    ^^^^^^^ Expected `MutableBox[Animal]`, found `MutableBox[Dog]`
+info: Function defined here
+  --> docs/experiments/T06-pep695-boundaries/cases/variance_invariant_negative.py:46:5
+   |
+46 | def accept_mutable(value: MutableBox[Animal]) -> None:
+   |     ^^^^^^^^^^^^^^ ------------------------- Parameter declared here
+info: `MutableBox` is invariant in its type parameter
+info: For more information, see https://docs.astral.sh/ty/reference/typing-faq/#invariant-generics
+
+error[invalid-argument-type]: Argument to function `accept_setter` is incorrect
+  --> docs/experiments/T06-pep695-boundaries/cases/variance_invariant_negative.py:70:19
+   |
+70 |     accept_setter(setter_box)  # expect-error
+   |                   ^^^^^^^^^^ Expected `SetterBox[Animal]`, found `SetterBox[Dog]`
+info: Function defined here
+  --> docs/experiments/T06-pep695-boundaries/cases/variance_invariant_negative.py:50:5
+   |
+50 | def accept_setter(value: SetterBox[Animal]) -> None:
+   |     ^^^^^^^^^^^^^ ------------------------ Parameter declared here
+info: `SetterBox` is invariant in its type parameter
+info: For more information, see https://docs.astral.sh/ty/reference/typing-faq/#invariant-generics
+
+error[invalid-argument-type]: Argument to function `accept_public` is incorrect
+  --> docs/experiments/T06-pep695-boundaries/cases/variance_invariant_negative.py:77:19
+   |
+77 |     accept_public(public_box)  # expect-error
+   |                   ^^^^^^^^^^ Expected `PublicAttr[Animal]`, found `PublicAttr[Dog]`
+info: Function defined here
+  --> docs/experiments/T06-pep695-boundaries/cases/variance_invariant_negative.py:54:5
+   |
+54 | def accept_public(value: PublicAttr[Animal]) -> None:
+   |     ^^^^^^^^^^^^^ ------------------------- Parameter declared here
+info: `PublicAttr` is invariant in its type parameter
+info: For more information, see https://docs.astral.sh/ty/reference/typing-faq/#invariant-generics
+
+Found 21 diagnostics
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_connectable.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_dependent.py": [
+      26,
+      30
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_independent_negative.py": [
+      63,
+      67
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_independent.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py": [
+      94,
+      98,
+      102,
+      106,
+      110,
+      114
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_same_type.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/defaults_invalid_default.py": [
+      4
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/defaults_positive.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/defaults_wrong_specialization.py": [
+      9,
+      13
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/inference_bare_literals.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/literal_width_context.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/recursive_aliases_negative.py": [
+      53,
+      57,
+      61
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/recursive_aliases.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/syntax_pep695.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_invariant_negative.py": [
+      63,
+      70,
+      77
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_legacy.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_pep695.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_recursive.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_reified.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_connectable.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_dependent.py": [
+      26,
+      30
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_independent_negative.py": [
+      63,
+      67
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_independent.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py": [
+      94,
+      98,
+      102,
+      106,
+      110,
+      114
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_same_type.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/defaults_invalid_default.py": [
+      4
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/defaults_positive.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/defaults_wrong_specialization.py": [
+      9,
+      13
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/inference_bare_literals.py": [
+      16,
+      17
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/literal_width_context.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/recursive_aliases_negative.py": [
+      53,
+      57,
+      61
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/recursive_aliases.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/syntax_pep695.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_invariant_negative.py": [
+      63,
+      70,
+      77
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_legacy.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_pep695.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_recursive.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_reified.py": []
+  }
+}
+basedpyright 1.40.2: PASS
+pyrefly 1.5.3: PASS
+zuban 0.11.2: MISMATCH
+docs/experiments/T06-pep695-boundaries/cases/bounds_dependent.py:26: error: Name "P" is not defined  [name-defined]
+docs/experiments/T06-pep695-boundaries/cases/bounds_dependent.py:30: error: Name "P" is not defined  [name-defined]
+docs/experiments/T06-pep695-boundaries/cases/bounds_independent_negative.py:63: error: Argument 2 to "Reified" has incompatible type "PlainPorts"; expected "TwoTerminalPorts"  [arg-type]
+docs/experiments/T06-pep695-boundaries/cases/bounds_independent_negative.py:67: error: Value of type variable "D" of "requires_two_terminal_resistive" cannot be "PlainSpec"  [type-var]
+docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:94: error: Argument 2 to "instantiate" has incompatible type "object"; expected "Definition[Connectable[object]]"  [arg-type]
+docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:98: error: Argument 2 to "instantiate" has incompatible type "Divider"; expected "Definition[Connectable[object]]"  [arg-type]
+docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:102: error: Argument 1 to "requires_powered_source" has incompatible type "TwoTerminal"; expected "Connectable[PoweredSignalSource]"  [arg-type]
+docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:102: note: Following member(s) of "TwoTerminal" have conflicts:
+docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:102: note:     ports: expected "P", got "TwoTerminalPorts"
+docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:106: error: Argument 1 to "requires_powered_source" has incompatible type "BadSource"; expected "Connectable[PoweredSignalSource]"  [arg-type]
+docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:106: note: Following member(s) of "BadSource" have conflicts:
+docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:106: note:     ports: expected "P", got "BadPorts"
+docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:110: error: Argument 1 to "requires_powered_nominal" has incompatible type "TwoTerminal"; expected "Connectable[PoweredSignalSource]"  [arg-type]
+docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:110: note: Following member(s) of "TwoTerminal" have conflicts:
+docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:110: note:     ports: expected "PoweredSignalSource", got "TwoTerminalPorts"
+docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:114: error: Argument 1 to "requires_powered_nominal" has incompatible type "BadSource"; expected "Connectable[PoweredSignalSource]"  [arg-type]
+docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:114: note: Following member(s) of "BadSource" have conflicts:
+docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py:114: note:     ports: expected "PoweredSignalSource", got "BadPorts"
+docs/experiments/T06-pep695-boundaries/cases/defaults_invalid_default.py:4: error: TypeVar default must be a subtype of the bound type  [misc]
+docs/experiments/T06-pep695-boundaries/cases/defaults_wrong_specialization.py:9: error: Type argument "str" of "DACPorts" must be a subtype of "int"  [type-var]
+docs/experiments/T06-pep695-boundaries/cases/defaults_wrong_specialization.py:13: error: Type argument "Literal['8']" of "DACPorts" must be a subtype of "int"  [type-var]
+docs/experiments/T06-pep695-boundaries/cases/inference_bare_literals.py:16: error: Expression is of type "Literal['port']", not "str"  [assert-type]
+docs/experiments/T06-pep695-boundaries/cases/inference_bare_literals.py:17: error: Expression is of type "Literal[8]", not "int"  [assert-type]
+docs/experiments/T06-pep695-boundaries/cases/recursive_aliases_negative.py:53: error: Argument 3 to "Reified" has incompatible type "OtherPorts"; expected "ResistorPorts"  [arg-type]
+docs/experiments/T06-pep695-boundaries/cases/recursive_aliases_negative.py:57: error: Argument 3 to "Reified" has incompatible type "OtherPorts"; expected "Ports"  [arg-type]
+docs/experiments/T06-pep695-boundaries/cases/recursive_aliases_negative.py:61: error: Argument 1 to "Block" has incompatible type "OtherPorts"; expected "Ports"  [arg-type]
+docs/experiments/T06-pep695-boundaries/cases/variance_invariant_negative.py:63: error: Argument 1 to "accept_mutable" has incompatible type "MutableBox[Dog]"; expected "MutableBox[Animal]"  [arg-type]
+docs/experiments/T06-pep695-boundaries/cases/variance_invariant_negative.py:70: error: Argument 1 to "accept_setter" has incompatible type "SetterBox[Dog]"; expected "SetterBox[Animal]"  [arg-type]
+docs/experiments/T06-pep695-boundaries/cases/variance_invariant_negative.py:77: error: Argument 1 to "accept_public" has incompatible type "PublicAttr[Dog]"; expected "PublicAttr[Animal]"  [arg-type]
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_connectable.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_dependent.py": [
+      26,
+      30
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_independent_negative.py": [
+      63,
+      67
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_independent.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py": [
+      94,
+      98,
+      102,
+      106,
+      110,
+      114
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_same_type.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/defaults_invalid_default.py": [
+      4
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/defaults_positive.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/defaults_wrong_specialization.py": [
+      9,
+      13
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/inference_bare_literals.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/literal_width_context.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/recursive_aliases_negative.py": [
+      53,
+      57,
+      61
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/recursive_aliases.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/syntax_pep695.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_invariant_negative.py": [
+      63,
+      70,
+      77
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_legacy.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_pep695.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_recursive.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_reified.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_connectable.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_dependent.py": [
+      26,
+      30
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_independent_negative.py": [
+      63,
+      67
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_independent.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_negative.py": [
+      94,
+      98,
+      102,
+      106,
+      110,
+      114
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/bounds_same_type.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/defaults_invalid_default.py": [
+      4
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/defaults_positive.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/defaults_wrong_specialization.py": [
+      9,
+      13
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/inference_bare_literals.py": [
+      16,
+      17
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/literal_width_context.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/recursive_aliases_negative.py": [
+      53,
+      57,
+      61
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/recursive_aliases.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/syntax_pep695.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_invariant_negative.py": [
+      63,
+      70,
+      77
+    ],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_legacy.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_pep695.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_recursive.py": [],
+    "/home/calsaverini/src/spicelabs/docs/experiments/T06-pep695-boundaries/cases/variance_reified.py": []
+  }
+}

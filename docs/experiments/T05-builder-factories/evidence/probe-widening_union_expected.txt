@@ -1,0 +1,19 @@
+mypy 2.4.1: MISMATCH
+/dev/null: No [mypy] section in config file
+docs/experiments/T05-builder-factories/probes/widening_union_expected.py:30: error: Expression is of type "object", not "Timer555Ports | DividerPorts"  [assert-type]
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_union_expected.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_union_expected.py": [
+      30
+    ]
+  }
+}
+pyright 1.1.414: PASS
+ty 1.5.0: PASS
+basedpyright 1.40.2: PASS
+pyrefly 1.5.3: PASS
+zuban 0.11.2: PASS

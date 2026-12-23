@@ -1,0 +1,7 @@
+python: Python 3.14.10
+mypy: mypy 2.4.1 (compiled: yes)
+pyright: pyright 1.1.414
+ty: ty 1.5.0
+basedpyright: basedpyright 1.40.2
+pyrefly: pyrefly 1.5.3
+zuban: zuban 0.11.2

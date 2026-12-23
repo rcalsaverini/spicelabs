@@ -1,0 +1,85 @@
+mypy 2.4.1: PASS
+pyright 1.1.414: MISMATCH
+/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_object_expected.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_object_expected.py:28:17 - error: "assert_type" mismatch: expected "object" but received "Timer555Ports | DividerPorts" (reportAssertTypeFailure)
+1 error, 0 warnings, 0 informations
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_object_expected.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_object_expected.py": [
+      28
+    ]
+  }
+}
+ty 1.5.0: MISMATCH
+error[type-assertion-failure]: Argument does not have asserted type `object`
+  --> docs/experiments/T05-builder-factories/probes/widening_object_expected.py:28:5
+   |
+28 |     assert_type(mixed, object)
+   |     ^^^^^^^^^^^^-----^^^^^^^^^
+   |                 |
+   |                 Inferred type is `Timer555Ports | DividerPorts`
+info: `Timer555Ports | DividerPorts` is a subtype of `object`, but they are not equivalent
+
+Found 1 diagnostic
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_object_expected.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_object_expected.py": [
+      28
+    ]
+  }
+}
+basedpyright 1.40.2: MISMATCH
+/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_object_expected.py
+  /home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_object_expected.py:28:17 - error: "assert_type" mismatch: expected "object" but received "Timer555Ports | DividerPorts" (reportAssertTypeFailure)
+1 error, 0 warnings, 0 notes
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_object_expected.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_object_expected.py": [
+      28
+    ]
+  }
+}
+pyrefly 1.5.3: MISMATCH
+ WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes`. Checks in other environments may not include these paths.
+ WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist
+ERROR assert_type(DividerPorts | Timer555Ports, object) failed [assert-type]
+  --> docs/experiments/T05-builder-factories/probes/widening_object_expected.py:28:16
+   |
+28 |     assert_type(mixed, object)
+   |                ^^^^^^^^^^^^^^^
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_object_expected.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_object_expected.py": [
+      28
+    ]
+  }
+}
+zuban 0.11.2: MISMATCH
+docs/experiments/T05-builder-factories/probes/widening_object_expected.py:28: error: Expression is of type "Timer555Ports | DividerPorts", not "object"  [assert-type]
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_object_expected.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/widening_object_expected.py": [
+      28
+    ]
+  }
+}

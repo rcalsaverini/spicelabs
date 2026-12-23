@@ -1,0 +1,372 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py": [
+        47
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py": [
+        18,
+        25,
+        30,
+        34,
+        38,
+        42,
+        46,
+        50,
+        56
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py": [
+        47
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py": [
+        18,
+        25,
+        30,
+        34,
+        38,
+        42,
+        46,
+        50,
+        56
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:18: error: Incompatible return value type (got \"DacPorts[Literal[4]]\", expected \"OtherPorts\")  [return-value]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:25: error: Argument 1 to \"accept_dac8\" has incompatible type \"DacPorts[Literal[4]]\"; expected \"DacPorts[Literal[8]]\"  [arg-type]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:30: error: Argument 1 to \"accept_dac4\" has incompatible type \"DacPorts[int]\"; expected \"DacPorts[Literal[4]]\"  [arg-type]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:34: error: Argument 1 to \"accept_dac4\" has incompatible type \"OtherPorts\"; expected \"DacPorts[Literal[4]]\"  [arg-type]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:38: error: Argument 1 to \"accept_bits4\" has incompatible type \"DacPorts[int]\"; expected \"HasBits4\"  [arg-type]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:38: note: Following member(s) of \"DacPorts[int]\" have conflicts:\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:38: note:     bits: expected \"PortVector[Port, Literal[4]]\", got \"PortVector[Port, int]\"\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:42: error: Argument 2 to \"PortVector\" has incompatible type \"tuple[str]\"; expected \"tuple[Port, ...]\"  [arg-type]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:46: error: Property \"width\" defined in \"PortVector\" is read-only  [misc]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:46: error: Incompatible types in assignment (expression has type \"Literal[8]\", variable has type \"Literal[4]\")  [assignment]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:50: error: Property \"out\" defined in \"DacPorts\" is read-only  [misc]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:56: error: Incompatible return value type (got \"tuple[Port, Port, Port]\", expected \"tuple[Port, Port]\")  [return-value]\ndocs/experiments/T08-interface-reification/cases/inference_edges.py:47: error: Argument 1 to \"DacPorts\" has incompatible type \"PortVector[Port, int]\"; expected \"PortVector[Port, Literal[4]]\"  [arg-type]\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py": [
+        47
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py": [
+        18,
+        25,
+        30,
+        34,
+        38,
+        42,
+        46,
+        50,
+        56
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py": [
+        47
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py": [
+        18,
+        25,
+        30,
+        34,
+        38,
+        42,
+        46,
+        50,
+        56
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py:47:17 - error: Argument of type \"DacPorts[int]\" cannot be assigned to parameter \"value\" of type \"DacPorts[Literal[4]]\" in function \"accept_dac4\"\n  \u00a0\u00a0\"DacPorts[int]\" is not assignable to \"DacPorts[Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N@DacPorts\" is invariant, but \"int\" is not the same as \"Literal[4]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:18:12 - error: Type \"DacPorts[Literal[4]]\" is not assignable to return type \"OtherPorts\"\n  \u00a0\u00a0\"DacPorts[Literal[4]]\" is not assignable to \"OtherPorts\" (reportReturnType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:25:17 - error: Argument of type \"DacPorts[Literal[4]]\" cannot be assigned to parameter \"value\" of type \"DacPorts[Literal[8]]\" in function \"accept_dac8\"\n  \u00a0\u00a0\"DacPorts[Literal[4]]\" is not assignable to \"DacPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N@DacPorts\" is invariant, but \"Literal[4]\" is not the same as \"Literal[8]\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:30:17 - error: Argument of type \"DacPorts[int]\" cannot be assigned to parameter \"value\" of type \"DacPorts[Literal[4]]\" in function \"accept_dac4\"\n  \u00a0\u00a0\"DacPorts[int]\" is not assignable to \"DacPorts[Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N@DacPorts\" is invariant, but \"int\" is not the same as \"Literal[4]\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:34:17 - error: Argument of type \"OtherPorts\" cannot be assigned to parameter \"value\" of type \"DacPorts[Literal[4]]\" in function \"accept_dac4\"\n  \u00a0\u00a0\"OtherPorts\" is not assignable to \"DacPorts[Literal[4]]\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:38:18 - error: Argument of type \"DacPorts[int]\" cannot be assigned to parameter \"value\" of type \"HasBits4\" in function \"accept_bits4\"\n  \u00a0\u00a0\"DacPorts[int]\" is incompatible with protocol \"HasBits4\"\n  \u00a0\u00a0\u00a0\u00a0\"bits\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"PortVector[Port, int]\" is not assignable to \"PortVector[Port, Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N@PortVector\" is invariant, but \"int\" is not the same as \"Literal[4]\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:42:38 - error: Argument of type \"tuple[Literal['not-a-port']]\" cannot be assigned to parameter \"ports\" of type \"tuple[Port, ...]\" in function \"__init__\"\n  \u00a0\u00a0\"Literal['not-a-port']\" is not assignable to \"Port\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:46:24 - error: Cannot assign to attribute \"width\" for class \"PortVector[Port, Literal[4]]\"\n  \u00a0\u00a0\"Literal[8]\" is not assignable to type \"Literal[4]\" (reportAttributeAccessIssue)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:50:11 - error: Cannot assign to attribute \"out\" for class \"DacPorts[Literal[4]]\"\n  \u00a0\u00a0Attribute \"out\" is read-only (reportAttributeAccessIssue)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:56:12 - error: Type \"tuple[Port, Port, Port]\" is not assignable to return type \"tuple[Port, Port]\"\n  \u00a0\u00a0\"tuple[Port, Port, Port]\" is not assignable to \"tuple[Port, Port]\"\n  \u00a0\u00a0\u00a0\u00a0Tuple size mismatch; expected 2 but received 3 (reportReturnType)\n10 errors, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py": [
+        47
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py": [
+        18,
+        25,
+        30,
+        34,
+        38,
+        42,
+        46,
+        50,
+        56
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py": [
+        47
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py": [
+        18,
+        25,
+        30,
+        34,
+        38,
+        42,
+        46,
+        50,
+        56
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py"
+    ],
+    "output": "error[invalid-argument-type]: Argument to function `accept_dac4` is incorrect\n  --> docs/experiments/T08-interface-reification/cases/inference_edges.py:47:17\n   |\n47 |     accept_dac4(DacPorts(vector, port, port))  # expect-error\n   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `DacPorts[Literal[4]]`, found `DacPorts[int]`\ninfo: Function defined here\n  --> docs/experiments/T08-interface-reification/cases/interface_fixtures.py:49:5\n   |\n49 | def accept_dac4(value: DacPorts[Literal[4]]) -> None:\n   |     ^^^^^^^^^^^ --------------------------- Parameter declared here\n\nerror[invalid-explicit-return]: Return type does not match returned value\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:18:12\n   |\n17 | ) -> OtherPorts:\n   |      ---------- Expected `OtherPorts` because of return type\n18 |     return reify_interface(value, scope=scope)  # expect-error\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `OtherPorts`, found `DacPorts[Literal[4]]`\n\nerror[invalid-argument-type]: Argument to function `accept_dac8` is incorrect\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:25:17\n   |\n25 |     accept_dac8(result)  # expect-error\n   |                 ^^^^^^ Expected `DacPorts[Literal[8]]`, found `DacPorts[Literal[4]]`\ninfo: Function defined here\n  --> docs/experiments/T08-interface-reification/cases/interface_fixtures.py:53:5\n   |\n53 | def accept_dac8(value: DacPorts[Literal[8]]) -> None:\n   |     ^^^^^^^^^^^ --------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `accept_dac4` is incorrect\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:30:17\n   |\n30 |     accept_dac4(result)  # expect-error\n   |                 ^^^^^^ Expected `DacPorts[Literal[4]]`, found `DacPorts[int]`\ninfo: Function defined here\n  --> docs/experiments/T08-interface-reification/cases/interface_fixtures.py:49:5\n   |\n49 | def accept_dac4(value: DacPorts[Literal[4]]) -> None:\n   |     ^^^^^^^^^^^ --------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `accept_dac4` is incorrect\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:34:17\n   |\n34 |     accept_dac4(value)  # expect-error\n   |                 ^^^^^ Expected `DacPorts[Literal[4]]`, found `OtherPorts`\ninfo: Function defined here\n  --> docs/experiments/T08-interface-reification/cases/interface_fixtures.py:49:5\n   |\n49 | def accept_dac4(value: DacPorts[Literal[4]]) -> None:\n   |     ^^^^^^^^^^^ --------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `accept_bits4` is incorrect\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:38:18\n   |\n38 |     accept_bits4(value)  # expect-error\n   |                  ^^^^^ Expected `HasBits4`, found `DacPorts[int]`\ninfo: type `DacPorts[int]` is not assignable to protocol `HasBits4`\ninfo: \u2514\u2500\u2500 protocol member `bits` is incompatible\ninfo:     \u2514\u2500\u2500 read type `PortVector[Port, int]` is not assignable to `PortVector[Port, Literal[4]]`\ninfo: Function defined here\n  --> docs/experiments/T08-interface-reification/cases/interface_fixtures.py:57:5\n   |\n57 | def accept_bits4(value: HasBits4) -> None:\n   |     ^^^^^^^^^^^^ --------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument is incorrect\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:42:37\n   |\n42 |     PortVector[Port, Literal[1]](1, (\"not-a-port\",))  # expect-error\n   |                                     ^^^^^^^^^^^^^^^ Expected `tuple[Port, ...]`, found `tuple[Literal[\"not-a-port\"]]`\n\nerror[invalid-assignment]: Property `width` defined in `PortVector[Port, Literal[4]]` is read-only\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:46:5\n   |\n46 |     value.bits.width = 8  # expect-error\n   |     ^^^^^^^^^^^^^^^^\n\nerror[invalid-assignment]: Property `out` defined in `DacPorts[Literal[4]]` is read-only\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:50:5\n   |\n50 |     value.out = port  # expect-error\n   |     ^^^^^^^^^\n\nerror[invalid-explicit-return]: Return type does not match returned value\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:56:12\n   |\n55 | ) -> tuple[Port, Port]:\n   |      ----------------- Expected `tuple[Port, Port]` because of return type\n56 |     return reify_interface(value, scope=scope)  # expect-error\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `tuple[Port, Port]`, found `tuple[Port, Port, Port]`\ninfo: a tuple of length 3 is not assignable to a tuple of length 2\n\nFound 10 diagnostics\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py": [
+        47
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py": [
+        18,
+        25,
+        30,
+        34,
+        38,
+        42,
+        46,
+        50,
+        56
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py": [
+        47
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py": [
+        18,
+        25,
+        30,
+        34,
+        38,
+        42,
+        46,
+        50,
+        56
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py:47:17 - error: Argument of type \"DacPorts[int]\" cannot be assigned to parameter \"value\" of type \"DacPorts[Literal[4]]\" in function \"accept_dac4\"\n  \u00a0\u00a0\"DacPorts[int]\" is not assignable to \"DacPorts[Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N@DacPorts\" is invariant, but \"int\" is not the same as \"Literal[4]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:18:12 - error: Type \"DacPorts[Literal[4]]\" is not assignable to return type \"OtherPorts\"\n  \u00a0\u00a0\"DacPorts[Literal[4]]\" is not assignable to \"OtherPorts\" (reportReturnType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:25:17 - error: Argument of type \"DacPorts[Literal[4]]\" cannot be assigned to parameter \"value\" of type \"DacPorts[Literal[8]]\" in function \"accept_dac8\"\n  \u00a0\u00a0\"DacPorts[Literal[4]]\" is not assignable to \"DacPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N@DacPorts\" is invariant, but \"Literal[4]\" is not the same as \"Literal[8]\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:30:17 - error: Argument of type \"DacPorts[int]\" cannot be assigned to parameter \"value\" of type \"DacPorts[Literal[4]]\" in function \"accept_dac4\"\n  \u00a0\u00a0\"DacPorts[int]\" is not assignable to \"DacPorts[Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N@DacPorts\" is invariant, but \"int\" is not the same as \"Literal[4]\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:34:17 - error: Argument of type \"OtherPorts\" cannot be assigned to parameter \"value\" of type \"DacPorts[Literal[4]]\" in function \"accept_dac4\"\n  \u00a0\u00a0\"OtherPorts\" is not assignable to \"DacPorts[Literal[4]]\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:38:18 - error: Argument of type \"DacPorts[int]\" cannot be assigned to parameter \"value\" of type \"HasBits4\" in function \"accept_bits4\"\n  \u00a0\u00a0\"DacPorts[int]\" is incompatible with protocol \"HasBits4\"\n  \u00a0\u00a0\u00a0\u00a0\"bits\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"PortVector[Port, int]\" is not assignable to \"PortVector[Port, Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N@PortVector\" is invariant, but \"int\" is not the same as \"Literal[4]\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:42:38 - error: Argument of type \"tuple[Literal['not-a-port']]\" cannot be assigned to parameter \"ports\" of type \"tuple[Port, ...]\" in function \"__init__\"\n  \u00a0\u00a0\"Literal['not-a-port']\" is not assignable to \"Port\" (reportArgumentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:46:24 - error: Cannot assign to attribute \"width\" for class \"PortVector[Port, Literal[4]]\"\n  \u00a0\u00a0\"Literal[8]\" is not assignable to type \"Literal[4]\" (reportAttributeAccessIssue)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:50:11 - error: Cannot assign to attribute \"out\" for class \"DacPorts[Literal[4]]\"\n  \u00a0\u00a0Attribute \"out\" is read-only (reportAttributeAccessIssue)\n  /home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py:56:12 - error: Type \"tuple[Port, Port, Port]\" is not assignable to return type \"tuple[Port, Port]\"\n  \u00a0\u00a0\"tuple[Port, Port, Port]\" is not assignable to \"tuple[Port, Port]\"\n  \u00a0\u00a0\u00a0\u00a0Tuple size mismatch; expected 2 but received 3 (reportReturnType)\n10 errors, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py": [
+        47
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py": [
+        18,
+        25,
+        30,
+        34,
+        38,
+        42,
+        46,
+        50,
+        56
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py": [
+        47
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py": [
+        18,
+        25,
+        30,
+        34,
+        38,
+        42,
+        46,
+        50,
+        56
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\nERROR Argument `DacPorts[int]` is not assignable to parameter `value` with type `DacPorts[Literal[4]]` in function `interface_fixtures.accept_dac4` [bad-argument-type]\n  --> docs/experiments/T08-interface-reification/cases/inference_edges.py:47:17\n   |\n47 |     accept_dac4(DacPorts(vector, port, port))  # expect-error\n   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR Returned type `DacPorts[Literal[4]]` is not assignable to declared return type `OtherPorts` [bad-return]\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:18:12\n   |\n17 | ) -> OtherPorts:\n   |      ---------- declared return type\n18 |     return reify_interface(value, scope=scope)  # expect-error\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR Argument `DacPorts[Literal[4]]` is not assignable to parameter `value` with type `DacPorts[Literal[8]]` in function `interface_fixtures.accept_dac8` [bad-argument-type]\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:25:17\n   |\n25 |     accept_dac8(result)  # expect-error\n   |                 ^^^^^^\nERROR Argument `DacPorts[int]` is not assignable to parameter `value` with type `DacPorts[Literal[4]]` in function `interface_fixtures.accept_dac4` [bad-argument-type]\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:30:17\n   |\n30 |     accept_dac4(result)  # expect-error\n   |                 ^^^^^^\nERROR Argument `OtherPorts` is not assignable to parameter `value` with type `DacPorts[Literal[4]]` in function `interface_fixtures.accept_dac4` [bad-argument-type]\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:34:17\n   |\n34 |     accept_dac4(value)  # expect-error\n   |                 ^^^^^\nERROR Argument `DacPorts[int]` is not assignable to parameter `value` with type `HasBits4` in function `interface_fixtures.accept_bits4` [bad-argument-type]\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:38:18\n   |\n38 |     accept_bits4(value)  # expect-error\n   |                  ^^^^^\n  `DacPorts[int].bits` has type `PortVector[Port, int]`, which is not assignable to `() -> PortVector[Port, Literal[4]]`, the property getter for `HasBits4.bits`\nERROR Argument `tuple[Literal['not-a-port']]` is not assignable to parameter `ports` with type `tuple[Port, ...]` in function `interface_model.PortVector.__init__` [bad-argument-type]\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:42:37\n   |\n42 |     PortVector[Port, Literal[1]](1, (\"not-a-port\",))  # expect-error\n   |                                     ^^^^^^^^^^^^^^^\nERROR Cannot set field `width` [read-only]\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:46:5\n   |\n46 |     value.bits.width = 8  # expect-error\n   |     ^^^^^^^^^^^^^^^^\n  This field is a frozen dataclass member\nERROR Cannot set field `out` [read-only]\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:50:5\n   |\n50 |     value.out = port  # expect-error\n   |     ^^^^^^^^^\n  This field is a frozen dataclass member\nERROR Returned type `tuple[Port, Port, Port]` is not assignable to declared return type `tuple[Port, Port]` [bad-return]\n  --> docs/experiments/T08-interface-reification/cases/negative_signatures.py:56:12\n   |\n55 | ) -> tuple[Port, Port]:\n   |      ----------------- declared return type\n56 |     return reify_interface(value, scope=scope)  # expect-error\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py": [
+        47
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py": [
+        18,
+        25,
+        30,
+        34,
+        38,
+        42,
+        46,
+        50,
+        56
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py": [
+        47
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py": [
+        18,
+        25,
+        30,
+        34,
+        38,
+        42,
+        46,
+        50,
+        56
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/inference_edges.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/interface_fixtures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/negative_signatures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/positive_signatures.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T08-interface-reification/cases/runtime_only_boundary.py"
+    ],
+    "output": "docs/experiments/T08-interface-reification/cases/inference_edges.py:47: error: Argument 1 to \"accept_dac4\" has incompatible type \"DacPorts[int]\"; expected \"DacPorts[Literal[4]]\"  [arg-type]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:18: error: Argument 1 to \"reify_interface\" has incompatible type \"DacPorts[Literal[4]]\"; expected \"OtherPorts\"  [arg-type]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:25: error: Argument 1 to \"accept_dac8\" has incompatible type \"DacPorts[Literal[4]]\"; expected \"DacPorts[Literal[8]]\"  [arg-type]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:30: error: Argument 1 to \"accept_dac4\" has incompatible type \"DacPorts[int]\"; expected \"DacPorts[Literal[4]]\"  [arg-type]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:34: error: Argument 1 to \"accept_dac4\" has incompatible type \"OtherPorts\"; expected \"DacPorts[Literal[4]]\"  [arg-type]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:38: error: Argument 1 to \"accept_bits4\" has incompatible type \"DacPorts[int]\"; expected \"HasBits4\"  [arg-type]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:38: note: Following member(s) of \"DacPorts[int]\" have conflicts:\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:38: note:     bits: expected \"PortVector[Port, Literal[4]]\", got \"PortVector[Port, int]\"\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:42: error: Argument 2 to \"PortVector\" has incompatible type \"tuple[str]\"; expected \"tuple[Port, ...]\"  [arg-type]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:46: error: Incompatible types in assignment (expression has type \"Literal[8]\", variable has type \"Literal[4]\")  [assignment]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:46: error: Property \"width\" defined in \"PortVector\" is read-only  [misc]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:50: error: Property \"out\" defined in \"DacPorts\" is read-only  [misc]\ndocs/experiments/T08-interface-reification/cases/negative_signatures.py:56: error: Argument 1 to \"reify_interface\" has incompatible type \"tuple[Port, Port, Port]\"; expected \"tuple[Port, Port]\"  [arg-type]\n",
+    "exit_code": 1
+  }
+]

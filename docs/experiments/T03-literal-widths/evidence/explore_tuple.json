@@ -1,0 +1,166 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py": [
+        64,
+        65,
+        78
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py:64:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py:65:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py:78:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n3 errors, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py"
+    ],
+    "output": "All checks passed!\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py": [
+        64,
+        65,
+        78
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py:64:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py:65:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py:78:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n3 errors, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py": []
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\n",
+    "exit_code": 0
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py": [
+        59
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_tuple.py"
+    ],
+    "output": "docs/experiments/T03-literal-widths/results/explore_tuple.py:59: error: Incompatible types in assignment (expression has type \"PortVector[Port, int]\", variable has type \"PortVector[Port, Literal[8]]\")  [assignment]\n",
+    "exit_code": 1
+  }
+]

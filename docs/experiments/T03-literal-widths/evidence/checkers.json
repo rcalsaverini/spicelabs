@@ -1,0 +1,822 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py": [
+        6,
+        10
+      ]
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py": [
+        6,
+        10
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\ndocs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py:6: error: Type argument \"str\" of \"PortVector\" must be a subtype of \"int\"  [type-var]\ndocs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py:10: error: Type argument \"str\" of \"DACPorts\" must be a subtype of \"int\"  [type-var]\ndocs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py:9: error: Property \"width\" defined in \"PortVector\" is read-only  [misc]\ndocs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py:9: error: Incompatible types in assignment (expression has type \"Literal[4]\", variable has type \"Literal[8]\")  [assignment]\ndocs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py:9: error: Argument \"ports\" to \"PortVector\" has incompatible type \"tuple[str, str, str, str, str, str, str, str]\"; expected \"tuple[Port, ...]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py:9: error: Argument \"ports\" to \"PortVector\" has incompatible type \"list[Port]\"; expected \"tuple[Port, ...]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py:9: error: Incompatible types in assignment (expression has type \"PortVector[Port, int]\", variable has type \"PortVector[Port, Literal[8]]\")  [assignment]\ndocs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py:9: error: Incompatible types in assignment (expression has type \"PortVector[Port, Literal[8]]\", variable has type \"PortVector[Port, Literal[4]]\")  [assignment]\ndocs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py:9: error: Argument 1 to \"requires_8bits\" has incompatible type \"Block[DACPorts[Literal[0]]]\"; expected \"Connectable[DACPorts[Literal[8]]]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py:9: error: Argument 1 to \"requires_8bits\" has incompatible type \"Block[DACPorts[Literal[True]]]\"; expected \"Connectable[DACPorts[Literal[8]]]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py:7: error: Argument 1 to \"requires_8bits\" has incompatible type \"Block[DACPorts[bool]]\"; expected \"Connectable[DACPorts[Literal[8]]]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py:7: error: Argument 1 to \"requires_4bits\" has incompatible type \"Connectable[DACPorts[int]]\"; expected \"Connectable[DACPorts[Literal[4]]]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py:7: error: Argument 1 to \"requires_8bits\" has incompatible type \"Connectable[DACPorts[int]]\"; expected \"Connectable[DACPorts[Literal[8]]]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py:9: error: Argument 1 to \"requires_8bits\" has incompatible type \"Block[DACPorts[Literal[4]]]\"; expected \"Connectable[DACPorts[Literal[8]]]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py:9: error: Argument 1 to \"requires_4bits\" has incompatible type \"Block[DACPorts[Literal[8]]]\"; expected \"Connectable[DACPorts[Literal[4]]]\"  [arg-type]\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py": [
+        6,
+        10
+      ]
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py": [
+        6,
+        10
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py:9:20 - error: Argument of type \"Block[DACPorts[Literal[8]]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[4]]]\" in function \"requires_4bits\"\n  \u00a0\u00a0\"Block[DACPorts[Literal[8]]]\" is incompatible with protocol \"Connectable[DACPorts[Literal[4]]]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DACPorts[Literal[8]]\" is not assignable to type \"DACPorts[Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[Literal[8]]\" is not assignable to \"DACPorts[Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"Literal[8]\" is not a subtype of \"Literal[4]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py:9:20 - error: Argument of type \"Block[DACPorts[Literal[4]]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[8]]]\" in function \"requires_8bits\"\n  \u00a0\u00a0\"Block[DACPorts[Literal[4]]]\" is incompatible with protocol \"Connectable[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DACPorts[Literal[4]]\" is not assignable to type \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[Literal[4]]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"Literal[4]\" is not a subtype of \"Literal[8]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py:7:20 - error: Argument of type \"Connectable[DACPorts[int]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[8]]]\" in function \"requires_8bits\"\n  \u00a0\u00a0\"Connectable[DACPorts[int]]\" is not assignable to \"Connectable[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"DACPorts[int]\" is not a subtype of \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[int]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"int\" is not a subtype of \"Literal[8]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"int\" is not assignable to type \"Literal[8]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py:7:20 - error: Argument of type \"Connectable[DACPorts[int]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[4]]]\" in function \"requires_4bits\"\n  \u00a0\u00a0\"Connectable[DACPorts[int]]\" is not assignable to \"Connectable[DACPorts[Literal[4]]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"DACPorts[int]\" is not a subtype of \"DACPorts[Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[int]\" is not assignable to \"DACPorts[Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"int\" is not a subtype of \"Literal[4]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"int\" is not assignable to type \"Literal[4]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py:7:20 - error: Argument of type \"Block[DACPorts[bool]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[8]]]\" in function \"requires_8bits\"\n  \u00a0\u00a0\"Block[DACPorts[bool]]\" is incompatible with protocol \"Connectable[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DACPorts[bool]\" is not assignable to type \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[bool]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"bool\" is not a subtype of \"Literal[8]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py:9:20 - error: Argument of type \"Block[DACPorts[Literal[True]]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[8]]]\" in function \"requires_8bits\"\n  \u00a0\u00a0\"Block[DACPorts[Literal[True]]]\" is incompatible with protocol \"Connectable[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DACPorts[Literal[True]]\" is not assignable to type \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[Literal[True]]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"Literal[True]\" is not a subtype of \"Literal[8]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py:9:20 - error: Argument of type \"Block[DACPorts[Literal[0]]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[8]]]\" in function \"requires_8bits\"\n  \u00a0\u00a0\"Block[DACPorts[Literal[0]]]\" is incompatible with protocol \"Connectable[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DACPorts[Literal[0]]\" is not assignable to type \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[Literal[0]]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"Literal[0]\" is not a subtype of \"Literal[8]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py:9:44 - error: Type \"PortVector[Port, Literal[8]]\" is not assignable to declared type \"PortVector[Port, Literal[4]]\"\n  \u00a0\u00a0\"PortVector[Port, Literal[8]]\" is not assignable to \"PortVector[Port, Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@PortVector\" is covariant, but \"Literal[8]\" is not a subtype of \"Literal[4]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Literal[8]\" is not assignable to type \"Literal[4]\" (reportAssignmentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py:9:44 - error: Type \"PortVector[Port, int]\" is not assignable to declared type \"PortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"PortVector[Port, int]\" is not assignable to \"PortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@PortVector\" is covariant, but \"int\" is not a subtype of \"Literal[8]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"int\" is not assignable to type \"Literal[8]\" (reportAssignmentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py:9:12 - error: Type \"PortVector[Unknown, int]\" is not assignable to return type \"PortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"PortVector[Unknown, int]\" is not assignable to \"PortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@PortVector\" is covariant, but \"int\" is not a subtype of \"Literal[8]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"int\" is not assignable to type \"Literal[8]\" (reportReturnType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py:9:12 - error: Return type, \"PortVector[Unknown, int]\", is partially unknown (reportUnknownVariableType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py:9:43 - error: Argument of type \"list[Port]\" cannot be assigned to parameter \"ports\" of type \"tuple[P_co@PortVector, ...]\" in function \"__init__\"\n  \u00a0\u00a0\"list[Port]\" is not assignable to \"tuple[P_co@PortVector, ...]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py:9:12 - error: Type \"PortVector[str, int]\" is not assignable to return type \"PortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"PortVector[str, int]\" is not assignable to \"PortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@PortVector\" is covariant, but \"str\" is not a subtype of \"Port\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"str\" is not assignable to \"Port\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@PortVector\" is covariant, but \"int\" is not a subtype of \"Literal[8]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"int\" is not assignable to type \"Literal[8]\" (reportReturnType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py:9:19 - error: Cannot assign to attribute \"width\" for class \"PortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"Literal[4]\" is not assignable to type \"Literal[8]\" (reportAttributeAccessIssue)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py:6:45 - error: Type \"str\" cannot be assigned to type variable \"N_co@PortVector\"\n  \u00a0\u00a0Type \"str\" is not assignable to upper bound \"int\" for type variable \"N_co@PortVector\"\n  \u00a0\u00a0\u00a0\u00a0\"str\" is not assignable to \"int\" (reportInvalidTypeArguments)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py:10:34 - error: Type \"str\" cannot be assigned to type variable \"N_co@DACPorts\"\n  \u00a0\u00a0Type \"str\" is not assignable to upper bound \"int\" for type variable \"N_co@DACPorts\"\n  \u00a0\u00a0\u00a0\u00a0\"str\" is not assignable to \"int\" (reportInvalidTypeArguments)\n16 errors, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py": [
+        6,
+        10
+      ]
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py": [
+        6,
+        10
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py"
+    ],
+    "output": "error[invalid-argument-type]: Argument to function `requires_4bits` is incorrect\n --> docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py:9:20\n  |\n9 |     requires_4bits(block)  # expect-error\n  |                    ^^^^^ Expected `Connectable[DACPorts[Literal[4]]]`, found `Block[DACPorts[Literal[8]]]`\ninfo: type `Block[DACPorts[Literal[8]]]` is not assignable to protocol `Connectable[DACPorts[Literal[4]]]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is incompatible\ninfo:     \u2514\u2500\u2500 read type `DACPorts[Literal[8]]` is not assignable to `DACPorts[Literal[4]]`\ninfo: Function defined here\n  --> docs/experiments/T03-literal-widths/t03_widths.py:84:5\n   |\n84 | def requires_4bits(dac: Connectable[DACPorts[Literal[4]]]) -> None:\n   |     ^^^^^^^^^^^^^^ -------------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_8bits` is incorrect\n --> docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py:9:20\n  |\n9 |     requires_8bits(block)  # expect-error\n  |                    ^^^^^ Expected `Connectable[DACPorts[Literal[8]]]`, found `Block[DACPorts[Literal[4]]]`\ninfo: type `Block[DACPorts[Literal[4]]]` is not assignable to protocol `Connectable[DACPorts[Literal[8]]]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is incompatible\ninfo:     \u2514\u2500\u2500 read type `DACPorts[Literal[4]]` is not assignable to `DACPorts[Literal[8]]`\ninfo: Function defined here\n  --> docs/experiments/T03-literal-widths/t03_widths.py:80:5\n   |\n80 | def requires_8bits(dac: Connectable[DACPorts[Literal[8]]]) -> None:\n   |     ^^^^^^^^^^^^^^ -------------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_8bits` is incorrect\n --> docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py:7:20\n  |\n7 |     requires_8bits(dac)  # expect-error\n  |                    ^^^ Expected `Connectable[DACPorts[Literal[8]]]`, found `Connectable[DACPorts[int]]`\ninfo: protocol `Connectable[DACPorts[int]]` is not assignable to protocol `Connectable[DACPorts[Literal[8]]]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is incompatible\ninfo:     \u2514\u2500\u2500 read type `DACPorts[int]` is not assignable to `DACPorts[Literal[8]]`\ninfo: Function defined here\n  --> docs/experiments/T03-literal-widths/t03_widths.py:80:5\n   |\n80 | def requires_8bits(dac: Connectable[DACPorts[Literal[8]]]) -> None:\n   |     ^^^^^^^^^^^^^^ -------------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_4bits` is incorrect\n --> docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py:7:20\n  |\n7 |     requires_4bits(dac)  # expect-error\n  |                    ^^^ Expected `Connectable[DACPorts[Literal[4]]]`, found `Connectable[DACPorts[int]]`\ninfo: protocol `Connectable[DACPorts[int]]` is not assignable to protocol `Connectable[DACPorts[Literal[4]]]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is incompatible\ninfo:     \u2514\u2500\u2500 read type `DACPorts[int]` is not assignable to `DACPorts[Literal[4]]`\ninfo: Function defined here\n  --> docs/experiments/T03-literal-widths/t03_widths.py:84:5\n   |\n84 | def requires_4bits(dac: Connectable[DACPorts[Literal[4]]]) -> None:\n   |     ^^^^^^^^^^^^^^ -------------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_8bits` is incorrect\n --> docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py:7:20\n  |\n7 |     requires_8bits(block)  # expect-error\n  |                    ^^^^^ Expected `Connectable[DACPorts[Literal[8]]]`, found `Block[DACPorts[bool]]`\ninfo: type `Block[DACPorts[bool]]` is not assignable to protocol `Connectable[DACPorts[Literal[8]]]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is incompatible\ninfo:     \u2514\u2500\u2500 read type `DACPorts[bool]` is not assignable to `DACPorts[Literal[8]]`\ninfo: Function defined here\n  --> docs/experiments/T03-literal-widths/t03_widths.py:80:5\n   |\n80 | def requires_8bits(dac: Connectable[DACPorts[Literal[8]]]) -> None:\n   |     ^^^^^^^^^^^^^^ -------------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_8bits` is incorrect\n --> docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py:9:20\n  |\n9 |     requires_8bits(block)  # expect-error\n  |                    ^^^^^ Expected `Connectable[DACPorts[Literal[8]]]`, found `Block[DACPorts[Literal[True]]]`\ninfo: type `Block[DACPorts[Literal[True]]]` is not assignable to protocol `Connectable[DACPorts[Literal[8]]]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is incompatible\ninfo:     \u2514\u2500\u2500 read type `DACPorts[Literal[True]]` is not assignable to `DACPorts[Literal[8]]`\ninfo: Function defined here\n  --> docs/experiments/T03-literal-widths/t03_widths.py:80:5\n   |\n80 | def requires_8bits(dac: Connectable[DACPorts[Literal[8]]]) -> None:\n   |     ^^^^^^^^^^^^^^ -------------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_8bits` is incorrect\n --> docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py:9:20\n  |\n9 |     requires_8bits(block)  # expect-error\n  |                    ^^^^^ Expected `Connectable[DACPorts[Literal[8]]]`, found `Block[DACPorts[Literal[0]]]`\ninfo: type `Block[DACPorts[Literal[0]]]` is not assignable to protocol `Connectable[DACPorts[Literal[8]]]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is incompatible\ninfo:     \u2514\u2500\u2500 read type `DACPorts[Literal[0]]` is not assignable to `DACPorts[Literal[8]]`\ninfo: Function defined here\n  --> docs/experiments/T03-literal-widths/t03_widths.py:80:5\n   |\n80 | def requires_8bits(dac: Connectable[DACPorts[Literal[8]]]) -> None:\n   |     ^^^^^^^^^^^^^^ -------------------------------------- Parameter declared here\n\nerror[invalid-assignment]: Object of type `PortVector[Port, Literal[8]]` is not assignable to `PortVector[Port, Literal[4]]`\n --> docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py:9:44\n  |\n9 |     target: PortVector[Port, Literal[4]] = value  # expect-error\n  |             ----------------------------   ^^^^^ Incompatible value of type `PortVector[Port, Literal[8]]`\n  |             |\n  |             Declared type\n\nerror[invalid-assignment]: Object of type `PortVector[Port, int]` is not assignable to `PortVector[Port, Literal[8]]`\n --> docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py:9:44\n  |\n9 |     target: PortVector[Port, Literal[8]] = value  # expect-error\n  |             ----------------------------   ^^^^^ Incompatible value of type `PortVector[Port, int]`\n  |             |\n  |             Declared type\n\nerror[invalid-argument-type]: Argument is incorrect\n --> docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py:9:37\n  |\n9 |     return PortVector(width=width8, ports=[p] * 8)  # expect-error\n  |                                     ^^^^^^^^^^^^^ Expected `tuple[Port, ...]`, found `list[Port]`\n\nerror[invalid-explicit-return]: Return type does not match returned value\n --> docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py:9:12\n  |\n8 | def rejected(width8: Literal[8]) -> PortVector[Port, Literal[8]]:\n  |                                     ---------------------------- Expected `PortVector[Port, Literal[8]]` because of return type\n9 |     return PortVector(width=width8, ports=(\"not-a-port\",) * 8)  # expect-error\n  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `PortVector[Port, Literal[8]]`, found `PortVector[Literal[\"not-a-port\"], Literal[8]]`\n\nerror[invalid-assignment]: Property `width` defined in `PortVector[Port, Literal[8]]` is read-only\n --> docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py:9:5\n  |\n9 |     value.width = 4  # expect-error\n  |     ^^^^^^^^^^^\n\nerror[invalid-type-arguments]: Type `str` is not assignable to upper bound `int` of type variable `N_co@PortVector`\n  --> docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py:6:45\n   |\n 6 | def rejected_vector(value: PortVector[Port, str]) -> None:  # expect-error\n   |                                             ^^^\n   |\n  ::: docs/experiments/T03-literal-widths/t03_widths.py:19:1\n   |\n19 | N_co = TypeVar(\"N_co\", bound=int, covariant=True)\n   | ---- Type variable defined here\n\nerror[invalid-type-arguments]: Type `str` is not assignable to upper bound `int` of type variable `N_co@DACPorts`\n  --> docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py:10:34\n   |\n10 | def rejected_dac(value: DACPorts[str]) -> None:  # expect-error\n   |                                  ^^^\n   |\n  ::: docs/experiments/T03-literal-widths/t03_widths.py:19:1\n   |\n19 | N_co = TypeVar(\"N_co\", bound=int, covariant=True)\n   | ---- Type variable defined here\n\nFound 14 diagnostics\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py": [
+        6,
+        10
+      ]
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py": [
+        6,
+        10
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py:9:20 - error: Argument of type \"Block[DACPorts[Literal[8]]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[4]]]\" in function \"requires_4bits\"\n  \u00a0\u00a0\"Block[DACPorts[Literal[8]]]\" is incompatible with protocol \"Connectable[DACPorts[Literal[4]]]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DACPorts[Literal[8]]\" is not assignable to type \"DACPorts[Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[Literal[8]]\" is not assignable to \"DACPorts[Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"Literal[8]\" is not a subtype of \"Literal[4]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py:9:20 - error: Argument of type \"Block[DACPorts[Literal[4]]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[8]]]\" in function \"requires_8bits\"\n  \u00a0\u00a0\"Block[DACPorts[Literal[4]]]\" is incompatible with protocol \"Connectable[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DACPorts[Literal[4]]\" is not assignable to type \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[Literal[4]]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"Literal[4]\" is not a subtype of \"Literal[8]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py:7:20 - error: Argument of type \"Connectable[DACPorts[int]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[8]]]\" in function \"requires_8bits\"\n  \u00a0\u00a0\"Connectable[DACPorts[int]]\" is not assignable to \"Connectable[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"DACPorts[int]\" is not a subtype of \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[int]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"int\" is not a subtype of \"Literal[8]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"int\" is not assignable to type \"Literal[8]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py:7:20 - error: Argument of type \"Connectable[DACPorts[int]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[4]]]\" in function \"requires_4bits\"\n  \u00a0\u00a0\"Connectable[DACPorts[int]]\" is not assignable to \"Connectable[DACPorts[Literal[4]]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Connectable\" is covariant, but \"DACPorts[int]\" is not a subtype of \"DACPorts[Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[int]\" is not assignable to \"DACPorts[Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"int\" is not a subtype of \"Literal[4]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"int\" is not assignable to type \"Literal[4]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py:7:20 - error: Argument of type \"Block[DACPorts[bool]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[8]]]\" in function \"requires_8bits\"\n  \u00a0\u00a0\"Block[DACPorts[bool]]\" is incompatible with protocol \"Connectable[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DACPorts[bool]\" is not assignable to type \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[bool]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"bool\" is not a subtype of \"Literal[8]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py:9:20 - error: Argument of type \"Block[DACPorts[Literal[True]]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[8]]]\" in function \"requires_8bits\"\n  \u00a0\u00a0\"Block[DACPorts[Literal[True]]]\" is incompatible with protocol \"Connectable[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DACPorts[Literal[True]]\" is not assignable to type \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[Literal[True]]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"Literal[True]\" is not a subtype of \"Literal[8]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py:9:20 - error: Argument of type \"Block[DACPorts[Literal[0]]]\" cannot be assigned to parameter \"dac\" of type \"Connectable[DACPorts[Literal[8]]]\" in function \"requires_8bits\"\n  \u00a0\u00a0\"Block[DACPorts[Literal[0]]]\" is incompatible with protocol \"Connectable[DACPorts[Literal[8]]]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is an incompatible type\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type \"DACPorts[Literal[0]]\" is not assignable to type \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"DACPorts[Literal[0]]\" is not assignable to \"DACPorts[Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@DACPorts\" is covariant, but \"Literal[0]\" is not a subtype of \"Literal[8]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py:9:44 - error: Type \"PortVector[Port, Literal[8]]\" is not assignable to declared type \"PortVector[Port, Literal[4]]\"\n  \u00a0\u00a0\"PortVector[Port, Literal[8]]\" is not assignable to \"PortVector[Port, Literal[4]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@PortVector\" is covariant, but \"Literal[8]\" is not a subtype of \"Literal[4]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Literal[8]\" is not assignable to type \"Literal[4]\" (reportAssignmentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py:9:44 - error: Type \"PortVector[Port, int]\" is not assignable to declared type \"PortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"PortVector[Port, int]\" is not assignable to \"PortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@PortVector\" is covariant, but \"int\" is not a subtype of \"Literal[8]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"int\" is not assignable to type \"Literal[8]\" (reportAssignmentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py:9:12 - error: Type \"PortVector[Unknown, int]\" is not assignable to return type \"PortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"PortVector[Unknown, int]\" is not assignable to \"PortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@PortVector\" is covariant, but \"int\" is not a subtype of \"Literal[8]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"int\" is not assignable to type \"Literal[8]\" (reportReturnType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py:9:12 - error: Return type, \"PortVector[Unknown, int]\", is partially unknown (reportUnknownVariableType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py:9:43 - error: Argument of type \"list[Port]\" cannot be assigned to parameter \"ports\" of type \"tuple[P_co@PortVector, ...]\" in function \"__init__\"\n  \u00a0\u00a0\"list[Port]\" is not assignable to \"tuple[P_co@PortVector, ...]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py:9:12 - error: Type \"PortVector[str, int]\" is not assignable to return type \"PortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"PortVector[str, int]\" is not assignable to \"PortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@PortVector\" is covariant, but \"str\" is not a subtype of \"Port\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"str\" is not assignable to \"Port\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N_co@PortVector\" is covariant, but \"int\" is not a subtype of \"Literal[8]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"int\" is not assignable to type \"Literal[8]\" (reportReturnType)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py:9:19 - error: Cannot assign to attribute \"width\" for class \"PortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"Literal[4]\" is not assignable to type \"Literal[8]\" (reportAttributeAccessIssue)\n/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py:6:45 - error: Type \"str\" cannot be assigned to type variable \"N_co@PortVector\"\n  \u00a0\u00a0Type \"str\" is not assignable to upper bound \"int\" for type variable \"N_co@PortVector\"\n  \u00a0\u00a0\u00a0\u00a0\"str\" is not assignable to \"int\" (reportInvalidTypeArguments)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py:10:34 - error: Type \"str\" cannot be assigned to type variable \"N_co@DACPorts\"\n  \u00a0\u00a0Type \"str\" is not assignable to upper bound \"int\" for type variable \"N_co@DACPorts\"\n  \u00a0\u00a0\u00a0\u00a0\"str\" is not assignable to \"int\" (reportInvalidTypeArguments)\n16 errors, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py": [
+        6,
+        10
+      ]
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py": [
+        6,
+        10
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\nERROR Argument `Block[DACPorts[Literal[8]]]` is not assignable to parameter `dac` with type `Connectable[DACPorts[Literal[4]]]` in function `t03_widths.requires_4bits` [bad-argument-type]\n --> docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py:9:20\n  |\n9 |     requires_4bits(block)  # expect-error\n  |                    ^^^^^\n  `Block[DACPorts[Literal[8]]].ports` has type `DACPorts[Literal[8]]`, which is not assignable to `() -> DACPorts[Literal[4]]`, the property getter for `Connectable.ports`\nERROR Argument `Block[DACPorts[Literal[4]]]` is not assignable to parameter `dac` with type `Connectable[DACPorts[Literal[8]]]` in function `t03_widths.requires_8bits` [bad-argument-type]\n --> docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py:9:20\n  |\n9 |     requires_8bits(block)  # expect-error\n  |                    ^^^^^\n  `Block[DACPorts[Literal[4]]].ports` has type `DACPorts[Literal[4]]`, which is not assignable to `() -> DACPorts[Literal[8]]`, the property getter for `Connectable.ports`\nERROR Argument `Connectable[DACPorts[int]]` is not assignable to parameter `dac` with type `Connectable[DACPorts[Literal[8]]]` in function `t03_widths.requires_8bits` [bad-argument-type]\n --> docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py:7:20\n  |\n7 |     requires_8bits(dac)  # expect-error\n  |                    ^^^\nERROR Argument `Connectable[DACPorts[int]]` is not assignable to parameter `dac` with type `Connectable[DACPorts[Literal[4]]]` in function `t03_widths.requires_4bits` [bad-argument-type]\n --> docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py:7:20\n  |\n7 |     requires_4bits(dac)  # expect-error\n  |                    ^^^\nERROR Argument `Block[DACPorts[bool]]` is not assignable to parameter `dac` with type `Connectable[DACPorts[Literal[8]]]` in function `t03_widths.requires_8bits` [bad-argument-type]\n --> docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py:7:20\n  |\n7 |     requires_8bits(block)  # expect-error\n  |                    ^^^^^\n  `Block[DACPorts[bool]].ports` has type `DACPorts[bool]`, which is not assignable to `() -> DACPorts[Literal[8]]`, the property getter for `Connectable.ports`\nERROR Argument `Block[DACPorts[Literal[True]]]` is not assignable to parameter `dac` with type `Connectable[DACPorts[Literal[8]]]` in function `t03_widths.requires_8bits` [bad-argument-type]\n --> docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py:9:20\n  |\n9 |     requires_8bits(block)  # expect-error\n  |                    ^^^^^\n  `Block[DACPorts[Literal[True]]].ports` has type `DACPorts[Literal[True]]`, which is not assignable to `() -> DACPorts[Literal[8]]`, the property getter for `Connectable.ports`\nERROR Argument `Block[DACPorts[Literal[0]]]` is not assignable to parameter `dac` with type `Connectable[DACPorts[Literal[8]]]` in function `t03_widths.requires_8bits` [bad-argument-type]\n --> docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py:9:20\n  |\n9 |     requires_8bits(block)  # expect-error\n  |                    ^^^^^\n  `Block[DACPorts[Literal[0]]].ports` has type `DACPorts[Literal[0]]`, which is not assignable to `() -> DACPorts[Literal[8]]`, the property getter for `Connectable.ports`\nERROR `PortVector[Port, Literal[8]]` is not assignable to `PortVector[Port, Literal[4]]` [bad-assignment]\n --> docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py:9:44\n  |\n9 |     target: PortVector[Port, Literal[4]] = value  # expect-error\n  |             ----------------------------   ^^^^^\n  |             |\n  |             declared type\nERROR `PortVector[Port, int]` is not assignable to `PortVector[Port, Literal[8]]` [bad-assignment]\n --> docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py:9:44\n  |\n9 |     target: PortVector[Port, Literal[8]] = value  # expect-error\n  |             ----------------------------   ^^^^^\n  |             |\n  |             declared type\nERROR Argument `list[Port]` is not assignable to parameter `ports` with type `tuple[@_, ...]` in function `t03_widths.PortVector.__init__` [bad-argument-type]\n --> docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py:9:43\n  |\n9 |     return PortVector(width=width8, ports=[p] * 8)  # expect-error\n  |                                           ^^^^^^^\nERROR Returned type `PortVector[str, Literal[8]]` is not assignable to declared return type `PortVector[Port, Literal[8]]` [bad-return]\n --> docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py:9:12\n  |\n8 | def rejected(width8: Literal[8]) -> PortVector[Port, Literal[8]]:\n  |                                     ---------------------------- declared return type\n9 |     return PortVector(width=width8, ports=(\"not-a-port\",) * 8)  # expect-error\n  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR Cannot set field `width` [read-only]\n --> docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py:9:5\n  |\n9 |     value.width = 4  # expect-error\n  |     ^^^^^^^^^^^\n  This field is a frozen dataclass member\nERROR `str` is not assignable to upper bound `int` of type variable `N_co` [bad-specialization]\n --> docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py:6:28\n  |\n6 | def rejected_vector(value: PortVector[Port, str]) -> None:  # expect-error\n  |                            ^^^^^^^^^^^^^^^^^^^^^\nERROR `str` is not assignable to upper bound `int` of type variable `N_co` [bad-specialization]\n  --> docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py:10:25\n   |\n10 | def rejected_dac(value: DACPorts[str]) -> None:  # expect-error\n   |                         ^^^^^^^^^^^^^\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py": [
+        6,
+        10
+      ]
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py": [
+        7
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py": [
+        6,
+        10
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/01_portvector_constructor_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/02_dacports_block_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/03_factory_r2r_ladder.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/04_helper_overloads.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/05_static_tuple_length_not_proven.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/06_static_bound_admits_runtime_invalid.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/07_covariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py"
+    ],
+    "output": "docs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py:9: error: Argument 1 to \"requires_4bits\" has incompatible type \"Block[DACPorts[Literal[8]]]\"; expected \"Connectable[DACPorts[Literal[4]]]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py:9: note: Following member(s) of \"Block[DACPorts[Literal[8]]]\" have conflicts:\ndocs/experiments/T03-literal-widths/cases/n01_literal8_to_literal4_consumer.py:9: note:     ports: expected \"DACPorts[Literal[4]]\", got \"DACPorts[Literal[8]]\"\ndocs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py:9: error: Argument 1 to \"requires_8bits\" has incompatible type \"Block[DACPorts[Literal[4]]]\"; expected \"Connectable[DACPorts[Literal[8]]]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py:9: note: Following member(s) of \"Block[DACPorts[Literal[4]]]\" have conflicts:\ndocs/experiments/T03-literal-widths/cases/n02_literal4_to_literal8_consumer.py:9: note:     ports: expected \"DACPorts[Literal[8]]\", got \"DACPorts[Literal[4]]\"\ndocs/experiments/T03-literal-widths/cases/n03_unknown_int_to_literal8_consumer.py:7: error: Argument 1 to \"requires_8bits\" has incompatible type \"Connectable[DACPorts[int]]\"; expected \"Connectable[DACPorts[Literal[8]]]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n04_unknown_int_to_literal4_consumer.py:7: error: Argument 1 to \"requires_4bits\" has incompatible type \"Connectable[DACPorts[int]]\"; expected \"Connectable[DACPorts[Literal[4]]]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py:7: error: Argument 1 to \"requires_8bits\" has incompatible type \"Block[DACPorts[bool]]\"; expected \"Connectable[DACPorts[Literal[8]]]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py:7: note: Following member(s) of \"Block[DACPorts[bool]]\" have conflicts:\ndocs/experiments/T03-literal-widths/cases/n05_bool_to_literal8_consumer.py:7: note:     ports: expected \"DACPorts[Literal[8]]\", got \"DACPorts[bool]\"\ndocs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py:9: error: Argument 1 to \"requires_8bits\" has incompatible type \"Block[DACPorts[Literal[True]]]\"; expected \"Connectable[DACPorts[Literal[8]]]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py:9: note: Following member(s) of \"Block[DACPorts[Literal[True]]]\" have conflicts:\ndocs/experiments/T03-literal-widths/cases/n06_literal_true_to_literal8_consumer.py:9: note:     ports: expected \"DACPorts[Literal[8]]\", got \"DACPorts[Literal[True]]\"\ndocs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py:9: error: Argument 1 to \"requires_8bits\" has incompatible type \"Block[DACPorts[Literal[0]]]\"; expected \"Connectable[DACPorts[Literal[8]]]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py:9: note: Following member(s) of \"Block[DACPorts[Literal[0]]]\" have conflicts:\ndocs/experiments/T03-literal-widths/cases/n07_literal_zero_to_literal8_consumer.py:9: note:     ports: expected \"DACPorts[Literal[8]]\", got \"DACPorts[Literal[0]]\"\ndocs/experiments/T03-literal-widths/cases/n08_portvector_literal8_to_literal4.py:9: error: Incompatible types in assignment (expression has type \"PortVector[Port, Literal[8]]\", variable has type \"PortVector[Port, Literal[4]]\")  [assignment]\ndocs/experiments/T03-literal-widths/cases/n09_portvector_unknown_to_literal8.py:9: error: Incompatible types in assignment (expression has type \"PortVector[Port, int]\", variable has type \"PortVector[Port, Literal[8]]\")  [assignment]\ndocs/experiments/T03-literal-widths/cases/n10_list_ports_constructor.py:9: error: Argument \"ports\" to \"PortVector\" has incompatible type \"list[Port]\"; expected \"tuple[Never, ...]\"  [arg-type]\ndocs/experiments/T03-literal-widths/cases/n11_tuple_element_type_mismatch.py:9: error: Incompatible return value type (got \"PortVector[str, Literal[8]]\", expected \"PortVector[Port, Literal[8]]\")  [return-value]\ndocs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py:9: error: Incompatible types in assignment (expression has type \"Literal[4]\", variable has type \"Literal[8]\")  [assignment]\ndocs/experiments/T03-literal-widths/cases/n12_frozen_width_mutation.py:9: error: Property \"width\" defined in \"PortVector\" is read-only  [misc]\ndocs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py:6: error: Type argument \"str\" of \"PortVector\" must be a subtype of \"int\"  [type-var]\ndocs/experiments/T03-literal-widths/cases/n13_non_int_width_type_argument.py:10: error: Type argument \"str\" of \"DACPorts\" must be a subtype of \"int\"  [type-var]\n",
+    "exit_code": 1
+  }
+]

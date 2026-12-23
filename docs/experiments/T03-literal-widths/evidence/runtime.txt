@@ -1,0 +1,13 @@
+T03 runtime probe on Python 3.14.10
+  environment: 1 checks passed
+  portvector: 69 checks passed
+  dacports: 12 checks passed
+  ladder: 61 checks passed
+  alias: 16 checks passed
+Total: 159 checks passed
+Alias behavior: frozen PortVector/DACPorts instances lack __orig_class__;
+  unfrozen Generic/PEP 695 instances receive it after construction; runtime validation
+  checks fields (width, ports) only and cannot inspect Literal[N] alias arguments.
+Ladder formulas verified independently: n=1 -> 2, n=4 -> 8, n=8 -> 16 (2n) occurrences,
+  n-1 horizontal R, n vertical 2R, 1 TERM, and BIT_0..BIT_{n-1} in order.
+Rejected widths: bool, zero, negative, non-int, int subclasses; list/tuple subclass ports.

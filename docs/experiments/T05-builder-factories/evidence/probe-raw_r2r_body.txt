@@ -1,0 +1,20 @@
+mypy 2.4.1: PASS
+pyright 1.1.414: PASS
+ty 1.5.0: PASS
+basedpyright 1.40.2: PASS
+pyrefly 1.5.3: PASS
+zuban 0.11.2: MISMATCH
+docs/experiments/T05-builder-factories/probes/raw_r2r_body.py:17: error: Right operand of "or" is never evaluated  [unreachable]
+docs/experiments/T05-builder-factories/probes/raw_r2r_body.py:19: error: Statement is unreachable  [unreachable]
+
+{
+  "expected": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_body.py": []
+  },
+  "actual": {
+    "/home/calsaverini/src/spicelabs/docs/experiments/T05-builder-factories/probes/raw_r2r_body.py": [
+      17,
+      19
+    ]
+  }
+}

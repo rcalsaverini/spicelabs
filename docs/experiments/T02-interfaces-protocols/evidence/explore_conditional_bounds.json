@@ -1,0 +1,175 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py": [
+        17,
+        19
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\ndocs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py:17: error: Name \"I\" is not defined  [name-defined]\ndocs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py:19: error: A function returning TypeVar should receive at least one argument containing the same TypeVar  [type-var]\ndocs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py:19: note: Consider using the upper bound \"Connectable[object]\" instead\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py": [
+        17,
+        18,
+        19
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py:17:49 - error: TypeVar constraint type cannot be generic (reportGeneralTypeIssues)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py:18:17 - error: TypeVar \"D\" appears only once in generic function signature\n  \u00a0\u00a0Use \"Instantiable[I@definition_bound]\" instead (reportInvalidTypeVarUse)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py:19:6 - error: TypeVar \"I\" appears only once in generic function signature\n  \u00a0\u00a0Use \"Connectable[object]\" instead (reportInvalidTypeVarUse)\n3 errors, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py": [
+        17,
+        20
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py"
+    ],
+    "output": "error[invalid-type-variable-bound]: TypeVar upper bound cannot be generic\n  --> docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py:17:49\n   |\n17 | def definition_bound[I: Connectable[object], D: Instantiable[I]](\n   |                                                 ^^^^^^^^^^^^^^^\n\nerror[missing-attribute]: Object of type `D@definition_bound` has no attribute `instantiate`\n  --> docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py:20:12\n   |\n20 |     return definition.instantiate(\"x\")\n   |            ^^^^^^^^^^^^^^^^^^^^^^\n\nFound 2 diagnostics\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py": [
+        17,
+        18,
+        19
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py:17:49 - error: TypeVar constraint type cannot be generic (reportGeneralTypeIssues)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py:18:17 - error: TypeVar \"D\" appears only once in generic function signature\n  \u00a0\u00a0Use \"Instantiable[I@definition_bound]\" instead (reportInvalidTypeVarUse)\n  /home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py:19:6 - error: TypeVar \"I\" appears only once in generic function signature\n  \u00a0\u00a0Use \"Connectable[object]\" instead (reportInvalidTypeVarUse)\n3 errors, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py": [
+        17
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\nERROR Type variable bounds and constraints must be concrete [invalid-annotation]\n  --> docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py:17:49\n   |\n17 | def definition_bound[I: Connectable[object], D: Instantiable[I]](\n   |                                                 ^^^^^^^^^^^^^^^\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py": [
+        17,
+        20
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py"
+    ],
+    "output": "docs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py:17: error: Name \"I\" is not defined  [name-defined]\ndocs/experiments/T02-interfaces-protocols/results/explore_conditional_bounds.py:20: error: Returning Any from function declared to return \"I\"  [no-any-return]\n",
+    "exit_code": 1
+  }
+]

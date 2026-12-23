@@ -1,0 +1,786 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py": [
+        9
+      ]
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py": [
+        9
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\ndocs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py:9: error: Argument 1 to \"requires_divider_block\" has incompatible type \"Reified[Block[BJTPorts], BJTPorts]\"; expected \"Reified[Block[DividerPorts], DividerPorts]\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py:9: error: Argument 1 to \"requires_resistor\" has incompatible type \"Reified[ResistorSpec, BJTPorts]\"; expected \"Reified[ResistorSpec, NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py:9: error: Argument 1 to \"requires_resistor\" has incompatible type \"Connectable[NonPolarizedPorts]\"; expected \"Reified[ResistorSpec, NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py:5: error: \"ResistorSpec\" has no attribute \"inductance\"  [attr-defined]\ndocs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py:5: error: \"NonPolarizedPorts\" has no attribute \"base\"  [attr-defined]\ndocs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py:5: error: Argument 2 to \"net\" of \"BlockBuilder\" has incompatible type \"ResistorSpec\"; expected \"Port\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py:5: error: \"Block[DividerPorts]\" has no attribute \"ports\"; maybe \"_ports\"?  [attr-defined]\ndocs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py:9: error: Argument 1 to \"requires_connectable\" has incompatible type \"Block[DividerPorts]\"; expected \"Connectable[DividerPorts]\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py:9: error: Argument 1 to \"requires_inductor\" has incompatible type \"Reified[ResistorSpec, NonPolarizedPorts]\"; expected \"Reified[InductorSpec, NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py:9: error: Argument 1 to \"requires_resistor\" has incompatible type \"Reified[InductorSpec, NonPolarizedPorts]\"; expected \"Reified[ResistorSpec, NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py:9: error: Argument 1 to \"requires_two_terminals\" has incompatible type \"ResistorSpec\"; expected \"Connectable[NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py:9: error: Argument 1 to \"requires_resistor\" has incompatible type \"ResistorSpec\"; expected \"Reified[ResistorSpec, NonPolarizedPorts]\"  [arg-type]\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py": [
+        9
+      ]
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py": [
+        9
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py:9:23 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"value\" of type \"Resistor\" in function \"requires_resistor\"\n  \u00a0\u00a0\"ResistorSpec\" is not assignable to \"Reified[ResistorSpec, NonPolarizedPorts]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py:9:28 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"value\" of type \"Connectable[NonPolarizedPorts]\" in function \"requires_two_terminals\"\n  \u00a0\u00a0\"ResistorSpec\" is incompatible with protocol \"Connectable[NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py:9:23 - error: Argument of type \"Inductor\" cannot be assigned to parameter \"value\" of type \"Resistor\" in function \"requires_resistor\"\n  \u00a0\u00a0\"Reified[InductorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[ResistorSpec, NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"InductorSpec\" is not a subtype of \"ResistorSpec\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"InductorSpec\" is not assignable to \"ResistorSpec\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py:9:23 - error: Argument of type \"Resistor\" cannot be assigned to parameter \"value\" of type \"Inductor\" in function \"requires_inductor\"\n  \u00a0\u00a0\"Reified[ResistorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[InductorSpec, NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"ResistorSpec\" is not a subtype of \"InductorSpec\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"ResistorSpec\" is not assignable to \"InductorSpec\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py:9:26 - error: Argument of type \"Block[DividerPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[DividerPorts]\" in function \"requires_connectable\"\n  \u00a0\u00a0\"Block[DividerPorts]\" is incompatible with protocol \"Connectable[DividerPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py:5:5 - error: Type of \"ports\" is unknown (reportUnknownMemberType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py:5:11 - error: Cannot access attribute \"ports\" for class \"Block[DividerPorts]\"\n  \u00a0\u00a0Attribute \"ports\" is unknown (reportAttributeAccessIssue)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py:5:18 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"endpoints\" of type \"Port\" in function \"net\"\n  \u00a0\u00a0\"ResistorSpec\" is not assignable to \"Port\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py:5:5 - error: Type of \"base\" is unknown (reportUnknownMemberType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py:5:17 - error: Cannot access attribute \"base\" for class \"NonPolarizedPorts\"\n  \u00a0\u00a0Attribute \"base\" is unknown (reportAttributeAccessIssue)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py:5:5 - error: Type of \"inductance\" is unknown (reportUnknownMemberType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py:5:22 - error: Cannot access attribute \"inductance\" for class \"ResistorSpec\"\n  \u00a0\u00a0Attribute \"inductance\" is unknown (reportAttributeAccessIssue)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py:9:23 - error: Argument of type \"Connectable[NonPolarizedPorts]\" cannot be assigned to parameter \"value\" of type \"Resistor\" in function \"requires_resistor\"\n  \u00a0\u00a0\"Connectable[NonPolarizedPorts]\" is not assignable to \"Reified[ResistorSpec, NonPolarizedPorts]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py:9:23 - error: Argument of type \"Reified[ResistorSpec, BJTPorts]\" cannot be assigned to parameter \"value\" of type \"Resistor\" in function \"requires_resistor\"\n  \u00a0\u00a0\"Reified[ResistorSpec, BJTPorts]\" is not assignable to \"Reified[ResistorSpec, NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Reified\" is covariant, but \"BJTPorts\" is not a subtype of \"NonPolarizedPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"BJTPorts\" is not assignable to \"NonPolarizedPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py:9:28 - error: Argument of type \"BlockInstance[BJTPorts]\" cannot be assigned to parameter \"value\" of type \"BlockInstance[DividerPorts]\" in function \"requires_divider_block\"\n  \u00a0\u00a0\"Reified[Block[BJTPorts], BJTPorts]\" is not assignable to \"Reified[Block[DividerPorts], DividerPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"Block[BJTPorts]\" is not a subtype of \"Block[DividerPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Block[BJTPorts]\" is not assignable to \"Block[DividerPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Block\" is covariant, but \"BJTPorts\" is not a subtype of \"DividerPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"BJTPorts\" is not assignable to \"DividerPorts\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Reified\" is covariant, but \"BJTPorts\" is not a subtype of \"DividerPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"BJTPorts\" is not assignable to \"DividerPorts\" (reportArgumentType)\n15 errors, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py": [
+        9
+      ]
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py": [
+        9
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py"
+    ],
+    "output": "error[invalid-argument-type]: Argument to function `requires_resistor` is incorrect\n --> docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py:9:23\n  |\n9 |     requires_resistor(spec)  # expect-error\n  |                       ^^^^ Expected `Resistor`, found `ResistorSpec`\ninfo: Function defined here\n --> docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py:4:5\n  |\n4 | def requires_resistor(value: Resistor) -> None:\n  |     ^^^^^^^^^^^^^^^^^ --------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_two_terminals` is incorrect\n --> docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py:9:28\n  |\n9 |     requires_two_terminals(spec)  # expect-error\n  |                            ^^^^ Expected `Connectable[NonPolarizedPorts]`, found `ResistorSpec`\ninfo: type `ResistorSpec` is not assignable to protocol `Connectable[NonPolarizedPorts]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is not defined on type `ResistorSpec`\ninfo: Function defined here\n --> docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py:4:5\n  |\n4 | def requires_two_terminals(value: Connectable[NonPolarizedPorts]) -> None:\n  |     ^^^^^^^^^^^^^^^^^^^^^^ ------------------------------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_resistor` is incorrect\n --> docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py:9:23\n  |\n9 |     requires_resistor(value)  # expect-error\n  |                       ^^^^^ Expected `Resistor`, found `Inductor`\ninfo: Function defined here\n --> docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py:4:5\n  |\n4 | def requires_resistor(value: Resistor) -> None:\n  |     ^^^^^^^^^^^^^^^^^ --------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_inductor` is incorrect\n --> docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py:9:23\n  |\n9 |     requires_inductor(value)  # expect-error\n  |                       ^^^^^ Expected `Inductor`, found `Resistor`\ninfo: Function defined here\n --> docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py:4:5\n  |\n4 | def requires_inductor(value: Inductor) -> None:\n  |     ^^^^^^^^^^^^^^^^^ --------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_connectable` is incorrect\n --> docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py:9:26\n  |\n9 |     requires_connectable(value)  # expect-error\n  |                          ^^^^^ Expected `Connectable[DividerPorts]`, found `Block[DividerPorts]`\ninfo: type `Block[DividerPorts]` is not assignable to protocol `Connectable[DividerPorts]`\ninfo: \u2514\u2500\u2500 protocol member `ports` is not defined on type `Block[DividerPorts]`\ninfo: Function defined here\n --> docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py:4:5\n  |\n4 | def requires_connectable(value: Connectable[DividerPorts]) -> None:\n  |     ^^^^^^^^^^^^^^^^^^^^ -------------------------------- Parameter declared here\n\nerror[missing-attribute]: Object of type `Block[DividerPorts]` has no attribute `ports`\n --> docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py:5:5\n  |\n5 |     value.ports  # expect-error\n  |     ^^^^^^^^^^^\n\nerror[invalid-argument-type]: Argument to bound method `BlockBuilder.net` is incorrect\n --> docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py:5:18\n  |\n5 |     b.net(\"bad\", spec)  # expect-error\n  |                  ^^^^ Expected `Port`, found `ResistorSpec`\ninfo: Method defined here\n   --> docs/experiments/T01-core-occurrences/t01_model.py:223:9\n    |\n223 |     def net(self, name: str, *endpoints: Port) -> Net:\n    |         ^^^                  ---------------- Parameter declared here\n\nerror[missing-attribute]: Object of type `NonPolarizedPorts` has no attribute `base`\n --> docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py:5:5\n  |\n5 |     value.ports.base  # expect-error\n  |     ^^^^^^^^^^^^^^^^\n\nerror[missing-attribute]: Object of type `ResistorSpec` has no attribute `inductance`\n --> docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py:5:5\n  |\n5 |     value.definition.inductance  # expect-error\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[invalid-argument-type]: Argument to function `requires_resistor` is incorrect\n --> docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py:9:23\n  |\n9 |     requires_resistor(value)  # expect-error\n  |                       ^^^^^ Expected `Resistor`, found `Connectable[NonPolarizedPorts]`\ninfo: Function defined here\n --> docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py:4:5\n  |\n4 | def requires_resistor(value: Resistor) -> None:\n  |     ^^^^^^^^^^^^^^^^^ --------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_resistor` is incorrect\n --> docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py:9:23\n  |\n9 |     requires_resistor(value)  # expect-error\n  |                       ^^^^^ Expected `Resistor`, found `Reified[ResistorSpec, BJTPorts]`\ninfo: Function defined here\n --> docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py:4:5\n  |\n4 | def requires_resistor(value: Resistor) -> None:\n  |     ^^^^^^^^^^^^^^^^^ --------------- Parameter declared here\n\nerror[invalid-argument-type]: Argument to function `requires_divider_block` is incorrect\n --> docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py:9:28\n  |\n9 |     requires_divider_block(value)  # expect-error\n  |                            ^^^^^ Expected `BlockInstance[DividerPorts]`, found `BlockInstance[BJTPorts]`\ninfo: Function defined here\n --> docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py:4:5\n  |\n4 | def requires_divider_block(value: BlockInstance[DividerPorts]) -> None:\n  |     ^^^^^^^^^^^^^^^^^^^^^^ ---------------------------------- Parameter declared here\n\nFound 12 diagnostics\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py": [
+        9
+      ]
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py": [
+        9
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py:9:23 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"value\" of type \"Resistor\" in function \"requires_resistor\"\n  \u00a0\u00a0\"ResistorSpec\" is not assignable to \"Reified[ResistorSpec, NonPolarizedPorts]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py:9:28 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"value\" of type \"Connectable[NonPolarizedPorts]\" in function \"requires_two_terminals\"\n  \u00a0\u00a0\"ResistorSpec\" is incompatible with protocol \"Connectable[NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py:9:23 - error: Argument of type \"Inductor\" cannot be assigned to parameter \"value\" of type \"Resistor\" in function \"requires_resistor\"\n  \u00a0\u00a0\"Reified[InductorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[ResistorSpec, NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"InductorSpec\" is not a subtype of \"ResistorSpec\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"InductorSpec\" is not assignable to \"ResistorSpec\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py:9:23 - error: Argument of type \"Resistor\" cannot be assigned to parameter \"value\" of type \"Inductor\" in function \"requires_inductor\"\n  \u00a0\u00a0\"Reified[ResistorSpec, NonPolarizedPorts]\" is not assignable to \"Reified[InductorSpec, NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"ResistorSpec\" is not a subtype of \"InductorSpec\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"ResistorSpec\" is not assignable to \"InductorSpec\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py:9:26 - error: Argument of type \"Block[DividerPorts]\" cannot be assigned to parameter \"value\" of type \"Connectable[DividerPorts]\" in function \"requires_connectable\"\n  \u00a0\u00a0\"Block[DividerPorts]\" is incompatible with protocol \"Connectable[DividerPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\"ports\" is not present (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py:5:5 - error: Type of \"ports\" is unknown (reportUnknownMemberType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py:5:11 - error: Cannot access attribute \"ports\" for class \"Block[DividerPorts]\"\n  \u00a0\u00a0Attribute \"ports\" is unknown (reportAttributeAccessIssue)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py:5:18 - error: Argument of type \"ResistorSpec\" cannot be assigned to parameter \"endpoints\" of type \"Port\" in function \"net\"\n  \u00a0\u00a0\"ResistorSpec\" is not assignable to \"Port\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py:5:5 - error: Type of \"base\" is unknown (reportUnknownMemberType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py:5:17 - error: Cannot access attribute \"base\" for class \"NonPolarizedPorts\"\n  \u00a0\u00a0Attribute \"base\" is unknown (reportAttributeAccessIssue)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py:5:5 - error: Type of \"inductance\" is unknown (reportUnknownMemberType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py:5:22 - error: Cannot access attribute \"inductance\" for class \"ResistorSpec\"\n  \u00a0\u00a0Attribute \"inductance\" is unknown (reportAttributeAccessIssue)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py:9:23 - error: Argument of type \"Connectable[NonPolarizedPorts]\" cannot be assigned to parameter \"value\" of type \"Resistor\" in function \"requires_resistor\"\n  \u00a0\u00a0\"Connectable[NonPolarizedPorts]\" is not assignable to \"Reified[ResistorSpec, NonPolarizedPorts]\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py:9:23 - error: Argument of type \"Reified[ResistorSpec, BJTPorts]\" cannot be assigned to parameter \"value\" of type \"Resistor\" in function \"requires_resistor\"\n  \u00a0\u00a0\"Reified[ResistorSpec, BJTPorts]\" is not assignable to \"Reified[ResistorSpec, NonPolarizedPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Reified\" is covariant, but \"BJTPorts\" is not a subtype of \"NonPolarizedPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"BJTPorts\" is not assignable to \"NonPolarizedPorts\" (reportArgumentType)\n/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py:9:28 - error: Argument of type \"BlockInstance[BJTPorts]\" cannot be assigned to parameter \"value\" of type \"BlockInstance[DividerPorts]\" in function \"requires_divider_block\"\n  \u00a0\u00a0\"Reified[Block[BJTPorts], BJTPorts]\" is not assignable to \"Reified[Block[DividerPorts], DividerPorts]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"D_co@Reified\" is covariant, but \"Block[BJTPorts]\" is not a subtype of \"Block[DividerPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"Block[BJTPorts]\" is not assignable to \"Block[DividerPorts]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Block\" is covariant, but \"BJTPorts\" is not a subtype of \"DividerPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"BJTPorts\" is not assignable to \"DividerPorts\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P_co@Reified\" is covariant, but \"BJTPorts\" is not a subtype of \"DividerPorts\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"BJTPorts\" is not assignable to \"DividerPorts\" (reportArgumentType)\n15 errors, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py": [
+        9
+      ]
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py": [
+        9
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\nERROR Argument `ResistorSpec` is not assignable to parameter `value` with type `Reified[ResistorSpec, NonPolarizedPorts]` in function `requires_resistor` [bad-argument-type]\n --> docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py:9:23\n  |\n9 |     requires_resistor(spec)  # expect-error\n  |                       ^^^^\nERROR Argument `ResistorSpec` is not assignable to parameter `value` with type `Connectable[NonPolarizedPorts]` in function `requires_two_terminals` [bad-argument-type]\n --> docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py:9:28\n  |\n9 |     requires_two_terminals(spec)  # expect-error\n  |                            ^^^^\n  Protocol `Connectable` requires attribute `ports`\nERROR Argument `Reified[InductorSpec, NonPolarizedPorts]` is not assignable to parameter `value` with type `Reified[ResistorSpec, NonPolarizedPorts]` in function `requires_resistor` [bad-argument-type]\n --> docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py:9:23\n  |\n9 |     requires_resistor(value)  # expect-error\n  |                       ^^^^^\nERROR Argument `Reified[ResistorSpec, NonPolarizedPorts]` is not assignable to parameter `value` with type `Reified[InductorSpec, NonPolarizedPorts]` in function `requires_inductor` [bad-argument-type]\n --> docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py:9:23\n  |\n9 |     requires_inductor(value)  # expect-error\n  |                       ^^^^^\nERROR Argument `Block[DividerPorts]` is not assignable to parameter `value` with type `Connectable[DividerPorts]` in function `requires_connectable` [bad-argument-type]\n --> docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py:9:26\n  |\n9 |     requires_connectable(value)  # expect-error\n  |                          ^^^^^\n  Protocol `Connectable` requires attribute `ports`\nERROR Object of class `Block` has no attribute `ports` [missing-attribute]\n --> docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py:5:5\n  |\n5 |     value.ports  # expect-error\n  |     ^^^^^^^^^^^\n  Did you mean `_ports`?\nERROR Argument `ResistorSpec` is not assignable to parameter `*endpoints` with type `Port` in function `t01_model.BlockBuilder.net` [bad-argument-type]\n --> docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py:5:18\n  |\n5 |     b.net(\"bad\", spec)  # expect-error\n  |                  ^^^^\nERROR Object of class `NonPolarizedPorts` has no attribute `base` [missing-attribute]\n --> docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py:5:5\n  |\n5 |     value.ports.base  # expect-error\n  |     ^^^^^^^^^^^^^^^^\nERROR Object of class `ResistorSpec` has no attribute `inductance` [missing-attribute]\n --> docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py:5:5\n  |\n5 |     value.definition.inductance  # expect-error\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR Argument `Connectable[NonPolarizedPorts]` is not assignable to parameter `value` with type `Reified[ResistorSpec, NonPolarizedPorts]` in function `requires_resistor` [bad-argument-type]\n --> docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py:9:23\n  |\n9 |     requires_resistor(value)  # expect-error\n  |                       ^^^^^\nERROR Argument `Reified[ResistorSpec, BJTPorts]` is not assignable to parameter `value` with type `Reified[ResistorSpec, NonPolarizedPorts]` in function `requires_resistor` [bad-argument-type]\n --> docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py:9:23\n  |\n9 |     requires_resistor(value)  # expect-error\n  |                       ^^^^^\nERROR Argument `Reified[Block[BJTPorts], BJTPorts]` is not assignable to parameter `value` with type `Reified[Block[DividerPorts], DividerPorts]` in function `requires_divider_block` [bad-argument-type]\n --> docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py:9:28\n  |\n9 |     requires_divider_block(value)  # expect-error\n  |                            ^^^^^\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": true,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py": [
+        9
+      ]
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py": [],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py": [
+        5
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py": [
+        9
+      ],
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py": [
+        9
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/01_resistor_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/02_block_inference.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/03_abstract_definition.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/04_covariance.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/05_factory_comparison.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/06_nominal_block.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/07_invalid_pair_annotation.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/08_variance_mechanisms.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py"
+    ],
+    "output": "docs/experiments/T01-core-occurrences/cases/n01_spec_not_occurrence.py:9: error: Argument 1 to \"requires_resistor\" has incompatible type \"ResistorSpec\"; expected \"Reified[ResistorSpec, NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n02_spec_not_connectable.py:9: error: Argument 1 to \"requires_two_terminals\" has incompatible type \"ResistorSpec\"; expected \"Connectable[NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n03_wrong_component_alias.py:9: error: Argument 1 to \"requires_resistor\" has incompatible type \"Reified[InductorSpec, NonPolarizedPorts]\"; expected \"Reified[ResistorSpec, NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n04_reverse_wrong_component_alias.py:9: error: Argument 1 to \"requires_inductor\" has incompatible type \"Reified[ResistorSpec, NonPolarizedPorts]\"; expected \"Reified[InductorSpec, NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n05_block_not_connectable.py:9: error: Argument 1 to \"requires_connectable\" has incompatible type \"Block[DividerPorts]\"; expected \"Connectable[DividerPorts]\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n06_block_ports_access.py:5: error: \"Block[DividerPorts]\" has no attribute \"ports\"  [attr-defined]\ndocs/experiments/T01-core-occurrences/cases/n07_spec_not_endpoint.py:5: error: Argument 2 to \"net\" of \"BlockBuilder\" has incompatible type \"ResistorSpec\"; expected \"Port\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n08_wrong_interface_member.py:5: error: \"NonPolarizedPorts\" has no attribute \"base\"  [attr-defined]\ndocs/experiments/T01-core-occurrences/cases/n09_wrong_definition_member.py:5: error: \"ResistorSpec\" has no attribute \"inductance\"  [attr-defined]\ndocs/experiments/T01-core-occurrences/cases/n10_erased_not_exact_alias.py:9: error: Argument 1 to \"requires_resistor\" has incompatible type \"Connectable[NonPolarizedPorts]\"; expected \"Reified[ResistorSpec, NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n11_inconsistent_pair_not_exact_alias.py:9: error: Argument 1 to \"requires_resistor\" has incompatible type \"Reified[ResistorSpec, BJTPorts]\"; expected \"Reified[ResistorSpec, NonPolarizedPorts]\"  [arg-type]\ndocs/experiments/T01-core-occurrences/cases/n12_wrong_block_instance.py:9: error: Argument 1 to \"requires_divider_block\" has incompatible type \"Reified[Block[BJTPorts], BJTPorts]\"; expected \"Reified[Block[DividerPorts], DividerPorts]\"  [arg-type]\n",
+    "exit_code": 1
+  }
+]

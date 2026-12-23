@@ -1,0 +1,192 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py": [
+        125,
+        129,
+        133
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\ndocs/experiments/T03-literal-widths/results/explore_variance2.py:125: error: Property \"width\" defined in \"RefPortVector\" is read-only  [misc]\ndocs/experiments/T03-literal-widths/results/explore_variance2.py:125: error: Incompatible types in assignment (expression has type \"Literal[4]\", variable has type \"Literal[8]\")  [assignment]\ndocs/experiments/T03-literal-widths/results/explore_variance2.py:129: error: Property \"width\" defined in \"ExplicitPortVector\" is read-only  [misc]\ndocs/experiments/T03-literal-widths/results/explore_variance2.py:129: error: Incompatible types in assignment (expression has type \"Literal[4]\", variable has type \"Literal[8]\")  [assignment]\ndocs/experiments/T03-literal-widths/results/explore_variance2.py:133: error: Property \"width\" defined in \"PropPortVector\" is read-only  [misc]\ndocs/experiments/T03-literal-widths/results/explore_variance2.py:133: error: Incompatible types in assignment (expression has type \"Literal[4]\", variable has type \"Literal[8]\")  [assignment]\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py": [
+        85,
+        86,
+        87,
+        92,
+        125,
+        129,
+        133
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py:85:47 - error: Type \"RefPortVector[SpecialPort, Literal[8]]\" is not assignable to declared type \"RefPortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"RefPortVector[SpecialPort, Literal[8]]\" is not assignable to \"RefPortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P@RefPortVector\" is invariant, but \"SpecialPort\" is not the same as \"Port\" (reportAssignmentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py:86:47 - error: Type \"RefPortVector[SpecialPort, Literal[8]]\" is not assignable to declared type \"RefPortVector[SpecialPort, int]\"\n  \u00a0\u00a0\"RefPortVector[SpecialPort, Literal[8]]\" is not assignable to \"RefPortVector[SpecialPort, int]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N@RefPortVector\" is invariant, but \"Literal[8]\" is not the same as \"int\" (reportAssignmentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py:87:43 - error: Type \"RefPortVector[SpecialPort, Literal[8]]\" is not assignable to declared type \"RefPortVector[Port, int]\"\n  \u00a0\u00a0\"RefPortVector[SpecialPort, Literal[8]]\" is not assignable to \"RefPortVector[Port, int]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P@RefPortVector\" is invariant, but \"SpecialPort\" is not the same as \"Port\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N@RefPortVector\" is invariant, but \"Literal[8]\" is not the same as \"int\" (reportAssignmentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py:92:30 - error: Type \"RefDACPorts[Literal[8]]\" is not assignable to declared type \"RefDACPorts[int]\"\n  \u00a0\u00a0\"RefDACPorts[Literal[8]]\" is not assignable to \"RefDACPorts[int]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N@RefDACPorts\" is invariant, but \"Literal[8]\" is not the same as \"int\" (reportAssignmentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py:125:19 - error: Cannot assign to attribute \"width\" for class \"RefPortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"Literal[4]\" is not assignable to type \"Literal[8]\" (reportAttributeAccessIssue)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py:129:19 - error: Cannot assign to attribute \"width\" for class \"ExplicitPortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"Literal[4]\" is not assignable to type \"Literal[8]\" (reportAttributeAccessIssue)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py:133:19 - error: Cannot assign to attribute \"width\" for class \"PropPortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"Literal[4]\" is not assignable to \"property\" (reportAttributeAccessIssue)\n7 errors, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py": [
+        85,
+        86,
+        87,
+        92,
+        125,
+        129,
+        133
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py"
+    ],
+    "output": "error[invalid-assignment]: Object of type `RefPortVector[SpecialPort, Literal[8]]` is not assignable to `RefPortVector[Port, Literal[8]]`\n  --> docs/experiments/T03-literal-widths/results/explore_variance2.py:85:47\n   |\n85 |     wide_p: RefPortVector[Port, Literal[8]] = value\n   |             -------------------------------   ^^^^^ Incompatible value of type `RefPortVector[SpecialPort, Literal[8]]`\n   |             |\n   |             Declared type\ninfo: `RefPortVector` is invariant in its first type parameter\ninfo: For more information, see https://docs.astral.sh/ty/reference/typing-faq/#invariant-generics\n\nerror[invalid-assignment]: Object of type `RefPortVector[SpecialPort, Literal[8]]` is not assignable to `RefPortVector[SpecialPort, int]`\n  --> docs/experiments/T03-literal-widths/results/explore_variance2.py:86:47\n   |\n86 |     wide_n: RefPortVector[SpecialPort, int] = value\n   |             -------------------------------   ^^^^^ Incompatible value of type `RefPortVector[SpecialPort, Literal[8]]`\n   |             |\n   |             Declared type\ninfo: `RefPortVector` is invariant in its second type parameter\ninfo: For more information, see https://docs.astral.sh/ty/reference/typing-faq/#invariant-generics\n\nerror[invalid-assignment]: Object of type `RefPortVector[SpecialPort, Literal[8]]` is not assignable to `RefPortVector[Port, int]`\n  --> docs/experiments/T03-literal-widths/results/explore_variance2.py:87:43\n   |\n87 |     wide_both: RefPortVector[Port, int] = value\n   |                ------------------------   ^^^^^ Incompatible value of type `RefPortVector[SpecialPort, Literal[8]]`\n   |                |\n   |                Declared type\ninfo: `RefPortVector` is invariant in its first and second type parameters\ninfo: For more information, see https://docs.astral.sh/ty/reference/typing-faq/#invariant-generics\n\nerror[invalid-assignment]: Object of type `RefDACPorts[Literal[8]]` is not assignable to `RefDACPorts[int]`\n  --> docs/experiments/T03-literal-widths/results/explore_variance2.py:92:30\n   |\n92 |     wide: RefDACPorts[int] = value\n   |           ----------------   ^^^^^ Incompatible value of type `RefDACPorts[Literal[8]]`\n   |           |\n   |           Declared type\ninfo: `RefDACPorts` is invariant in its type parameter\ninfo: For more information, see https://docs.astral.sh/ty/reference/typing-faq/#invariant-generics\n\nerror[invalid-assignment]: Property `width` defined in `RefPortVector[Port, Literal[8]]` is read-only\n   --> docs/experiments/T03-literal-widths/results/explore_variance2.py:125:5\n    |\n125 |     value.width = 4\n    |     ^^^^^^^^^^^\n\nerror[invalid-assignment]: Property `width` defined in `ExplicitPortVector[Port, Literal[8]]` is read-only\n   --> docs/experiments/T03-literal-widths/results/explore_variance2.py:129:5\n    |\n129 |     value.width = 4\n    |     ^^^^^^^^^^^\n\nerror[invalid-assignment]: Cannot assign to read-only property `width` on object of type `PropPortVector[Port, Literal[8]]`\n   --> docs/experiments/T03-literal-widths/results/explore_variance2.py:133:5\n    |\n133 |     value.width = 4\n    |     ^^^^^^^^^^^ Attempted assignment to `PropPortVector[Port, Literal[8]].width` here\n    |\n   ::: docs/experiments/T03-literal-widths/results/explore_variance2.py:53:9\n    |\n 53 |     def width(self) -> N:\n    |         ----- Property `PropPortVector[Port, Literal[8]].width` defined here with no setter\n\nFound 7 diagnostics\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py": [
+        85,
+        86,
+        87,
+        92,
+        125,
+        129,
+        133
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py:85:47 - error: Type \"RefPortVector[SpecialPort, Literal[8]]\" is not assignable to declared type \"RefPortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"RefPortVector[SpecialPort, Literal[8]]\" is not assignable to \"RefPortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P@RefPortVector\" is invariant, but \"SpecialPort\" is not the same as \"Port\" (reportAssignmentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py:86:47 - error: Type \"RefPortVector[SpecialPort, Literal[8]]\" is not assignable to declared type \"RefPortVector[SpecialPort, int]\"\n  \u00a0\u00a0\"RefPortVector[SpecialPort, Literal[8]]\" is not assignable to \"RefPortVector[SpecialPort, int]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N@RefPortVector\" is invariant, but \"Literal[8]\" is not the same as \"int\" (reportAssignmentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py:87:43 - error: Type \"RefPortVector[SpecialPort, Literal[8]]\" is not assignable to declared type \"RefPortVector[Port, int]\"\n  \u00a0\u00a0\"RefPortVector[SpecialPort, Literal[8]]\" is not assignable to \"RefPortVector[Port, int]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"P@RefPortVector\" is invariant, but \"SpecialPort\" is not the same as \"Port\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N@RefPortVector\" is invariant, but \"Literal[8]\" is not the same as \"int\" (reportAssignmentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py:92:30 - error: Type \"RefDACPorts[Literal[8]]\" is not assignable to declared type \"RefDACPorts[int]\"\n  \u00a0\u00a0\"RefDACPorts[Literal[8]]\" is not assignable to \"RefDACPorts[int]\"\n  \u00a0\u00a0\u00a0\u00a0Type parameter \"N@RefDACPorts\" is invariant, but \"Literal[8]\" is not the same as \"int\" (reportAssignmentType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py:125:19 - error: Cannot assign to attribute \"width\" for class \"RefPortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"Literal[4]\" is not assignable to type \"Literal[8]\" (reportAttributeAccessIssue)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py:129:19 - error: Cannot assign to attribute \"width\" for class \"ExplicitPortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"Literal[4]\" is not assignable to type \"Literal[8]\" (reportAttributeAccessIssue)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py:133:19 - error: Cannot assign to attribute \"width\" for class \"PropPortVector[Port, Literal[8]]\"\n  \u00a0\u00a0\"Literal[4]\" is not assignable to \"property\" (reportAttributeAccessIssue)\n7 errors, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py": [
+        125,
+        129,
+        133
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\nERROR Cannot set field `width` [read-only]\n   --> docs/experiments/T03-literal-widths/results/explore_variance2.py:125:5\n    |\n125 |     value.width = 4\n    |     ^^^^^^^^^^^\n  This field is a frozen dataclass member\nERROR Cannot set field `width` [read-only]\n   --> docs/experiments/T03-literal-widths/results/explore_variance2.py:129:5\n    |\n129 |     value.width = 4\n    |     ^^^^^^^^^^^\n  This field is a frozen dataclass member\nERROR Attribute `width` of class `PropPortVector` is a read-only property and cannot be set [read-only]\n   --> docs/experiments/T03-literal-widths/results/explore_variance2.py:133:5\n    |\n133 |     value.width = 4\n    |     ^^^^^^^^^^^\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py": [
+        125,
+        129,
+        133
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_variance2.py"
+    ],
+    "output": "docs/experiments/T03-literal-widths/results/explore_variance2.py:125: error: Incompatible types in assignment (expression has type \"Literal[4]\", variable has type \"Literal[8]\")  [assignment]\ndocs/experiments/T03-literal-widths/results/explore_variance2.py:125: error: Property \"width\" defined in \"RefPortVector\" is read-only  [misc]\ndocs/experiments/T03-literal-widths/results/explore_variance2.py:129: error: Incompatible types in assignment (expression has type \"Literal[4]\", variable has type \"Literal[8]\")  [assignment]\ndocs/experiments/T03-literal-widths/results/explore_variance2.py:129: error: Property \"width\" defined in \"ExplicitPortVector\" is read-only  [misc]\ndocs/experiments/T03-literal-widths/results/explore_variance2.py:133: error: Property \"width\" defined in \"PropPortVector\" is read-only  [misc]\n",
+    "exit_code": 1
+  }
+]

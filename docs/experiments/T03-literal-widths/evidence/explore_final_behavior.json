@@ -1,0 +1,203 @@
+[
+  {
+    "tool": "mypy",
+    "version": "2.4.1",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py": [
+        40,
+        51,
+        55,
+        89,
+        128
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/mypy",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "--no-color-output",
+      "--cache-dir",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.cache/mypy",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py"
+    ],
+    "output": "/dev/null: No [mypy] section in config file\ndocs/experiments/T03-literal-widths/results/explore_final_behavior.py:40: error: Expression is of type \"Block[DACPorts[Literal[16]]]\", not \"Block[DACPorts[int]]\"  [assert-type]\ndocs/experiments/T03-literal-widths/results/explore_final_behavior.py:51: error: Expression is of type \"PortVector[Port, int]\", not \"PortVector[Port, Literal[8]]\"  [assert-type]\ndocs/experiments/T03-literal-widths/results/explore_final_behavior.py:55: error: Expression is of type \"PortVector[Port, int]\", not \"PortVector[Port, Literal[8]]\"  [assert-type]\ndocs/experiments/T03-literal-widths/results/explore_final_behavior.py:89: error: Expression is of type \"PortVector[Port, int]\", not \"PortVector[Port, Literal[8]]\"  [assert-type]\ndocs/experiments/T03-literal-widths/results/explore_final_behavior.py:128: error: Argument \"ports\" to \"PortVector\" has incompatible type \"list[Port]\"; expected \"tuple[Any, ...]\"  [arg-type]\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyright",
+    "version": "1.1.414",
+    "required": true,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py": [
+        49,
+        51,
+        53,
+        55,
+        57,
+        66,
+        67,
+        68,
+        89,
+        123,
+        125,
+        128
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:49:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:51:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:53:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:55:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:57:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:66:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[4]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:67:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:68:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:89:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:123:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:125:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:128:5 - error: Type of \"_\" is partially unknown\n  \u00a0\u00a0Type of \"_\" is \"PortVector[Unknown, int]\" (reportUnknownVariableType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:128:40 - error: Argument of type \"list[Port]\" cannot be assigned to parameter \"ports\" of type \"tuple[P_co@PortVector, ...]\" in function \"__init__\"\n  \u00a0\u00a0\"list[Port]\" is not assignable to \"tuple[P_co@PortVector, ...]\" (reportArgumentType)\n13 errors, 0 warnings, 0 informations\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "ty",
+    "version": "1.5.0",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py": [
+        40,
+        128
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/ty",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python",
+      "/home/calsaverini/src/spicelabs/.venv",
+      "--no-progress",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py"
+    ],
+    "output": "error[type-assertion-failure]: Argument does not have asserted type `Block[DACPorts[int]]`\n  --> docs/experiments/T03-literal-widths/results/explore_final_behavior.py:40:5\n   |\n40 |     assert_type(block16, Block[DACPorts[int]])\n   |     ^^^^^^^^^^^^-------^^^^^^^^^^^^^^^^^^^^^^^\n   |                 |\n   |                 Inferred type is `Block[DACPorts[Literal[16]]]`\ninfo: `Block[DACPorts[Literal[16]]]` is a subtype of `Block[DACPorts[int]]`, but they are not equivalent\n\nerror[invalid-argument-type]: Argument is incorrect\n   --> docs/experiments/T03-literal-widths/results/explore_final_behavior.py:128:34\n    |\n128 |     _ = PortVector(width=width8, ports=[p] * 8)\n    |                                  ^^^^^^^^^^^^^ Expected `tuple[Unknown, ...]`, found `list[Port]`\n\nFound 2 diagnostics\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "basedpyright",
+    "version": "1.40.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py": [
+        49,
+        51,
+        53,
+        55,
+        57,
+        66,
+        67,
+        68,
+        89,
+        123,
+        125,
+        128
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/basedpyright",
+      "--project",
+      "/home/calsaverini/src/spicelabs/docs/experiments/pyrightconfig.json",
+      "--pythonversion",
+      "3.14",
+      "--pythonpath",
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/python",
+      "--level",
+      "error",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py"
+    ],
+    "output": "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:49:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:51:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:53:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:55:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:57:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:66:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[4]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:67:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:68:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:89:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:123:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:125:17 - error: \"assert_type\" mismatch: expected \"PortVector[Port, Literal[8]]\" but received \"PortVector[Port, int]\" (reportAssertTypeFailure)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:128:5 - error: Type of \"_\" is partially unknown\n  \u00a0\u00a0Type of \"_\" is \"PortVector[Unknown, int]\" (reportUnknownVariableType)\n  /home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py:128:40 - error: Argument of type \"list[Port]\" cannot be assigned to parameter \"ports\" of type \"tuple[P_co@PortVector, ...]\" in function \"__init__\"\n  \u00a0\u00a0\"list[Port]\" is not assignable to \"tuple[P_co@PortVector, ...]\" (reportArgumentType)\n13 errors, 0 warnings, 0 notes\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "pyrefly",
+    "version": "1.5.3",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py": [
+        40,
+        51,
+        55,
+        89,
+        128
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/pyrefly",
+      "check",
+      "--python-version",
+      "3.14",
+      "--python-interpreter-path",
+      "/home/calsaverini/src/spicelabs/.venv/bin/python",
+      "--summary=none",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py"
+    ],
+    "output": " WARN PYTHONPATH environment variable is set to `/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths:/home/calsaverini/src/spicelabs/circuit/src:/home/calsaverini/src/spicelabs/dimensional/src:/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results`. Checks in other environments may not include these paths.\n WARN Invalid site-packages-path: `/home/calsaverini/src/spicelabs/typings` does not exist\nERROR assert_type(Block[DACPorts[Literal[16]]], Block[DACPorts[int]]) failed [assert-type]\n  --> docs/experiments/T03-literal-widths/results/explore_final_behavior.py:40:16\n   |\n40 |     assert_type(block16, Block[DACPorts[int]])\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR assert_type(PortVector[Port, int], PortVector[Port, Literal[8]]) failed [assert-type]\n  --> docs/experiments/T03-literal-widths/results/explore_final_behavior.py:51:16\n   |\n51 |     assert_type(bare_literal, PortVector[Port, Literal[8]])\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR assert_type(PortVector[Port, int], PortVector[Port, Literal[8]]) failed [assert-type]\n  --> docs/experiments/T03-literal-widths/results/explore_final_behavior.py:55:16\n   |\n55 |     assert_type(final_bare, PortVector[Port, Literal[8]])\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR assert_type(PortVector[Port, int], PortVector[Port, Literal[8]]) failed [assert-type]\n  --> docs/experiments/T03-literal-widths/results/explore_final_behavior.py:89:16\n   |\n89 |     assert_type(known_vec, PortVector[Port, Literal[8]])\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nERROR Argument `list[Port]` is not assignable to parameter `ports` with type `tuple[@_, ...]` in function `t03_widths.PortVector.__init__` [bad-argument-type]\n   --> docs/experiments/T03-literal-widths/results/explore_final_behavior.py:128:40\n    |\n128 |     _ = PortVector(width=width8, ports=[p] * 8)\n    |                                        ^^^^^^^\n",
+    "exit_code": 1
+  },
+  {
+    "tool": "zuban",
+    "version": "0.11.2",
+    "required": false,
+    "passed": false,
+    "expected": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py": []
+    },
+    "actual": {
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py": [
+        40,
+        51,
+        55,
+        89,
+        128
+      ]
+    },
+    "command": [
+      "/home/calsaverini/src/spicelabs/docs/experiments/.tools/bin/zuban",
+      "check",
+      "--config-file",
+      "/dev/null",
+      "--python-version",
+      "3.14",
+      "--strict",
+      "--no-error-summary",
+      "--show-error-codes",
+      "/home/calsaverini/src/spicelabs/docs/experiments/T03-literal-widths/results/explore_final_behavior.py"
+    ],
+    "output": "docs/experiments/T03-literal-widths/results/explore_final_behavior.py:40: error: Expression is of type \"Block[DACPorts[Literal[16]]]\", not \"Block[DACPorts[int]]\"  [assert-type]\ndocs/experiments/T03-literal-widths/results/explore_final_behavior.py:51: error: Expression is of type \"PortVector[Port, int]\", not \"PortVector[Port, Literal[8]]\"  [assert-type]\ndocs/experiments/T03-literal-widths/results/explore_final_behavior.py:55: error: Expression is of type \"PortVector[Port, int]\", not \"PortVector[Port, Literal[8]]\"  [assert-type]\ndocs/experiments/T03-literal-widths/results/explore_final_behavior.py:89: error: Expression is of type \"PortVector[Port, int]\", not \"PortVector[Port, Literal[8]]\"  [assert-type]\ndocs/experiments/T03-literal-widths/results/explore_final_behavior.py:128: error: Argument \"ports\" to \"PortVector\" has incompatible type \"list[Port]\"; expected \"tuple[Never, ...]\"  [arg-type]\n",
+    "exit_code": 1
+  }
+]
