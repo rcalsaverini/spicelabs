@@ -22,8 +22,8 @@ evidence.
 | 2A — Scoped occurrence registration (implemented) | One-shot builder context, trusted primitive allocation, immediate-child registry | Fresh identities, exact interface correspondence, atomic failure, scope typing and independent builders |
 | 2B — Local wiring (implemented) | Immutable named nets, disjoint terminal assignments, explicit opens, scope-checked export bindings | Local net membership, atomic rejection, independent net identities, distinct exports and wiring typing contracts |
 | 2C–2D — Local block construction (implemented) | Immutable finalized blocks, checked interface reconstruction and detached materialization | Complete terminal assignment, reusable divider, fresh scoped identities and local topology inspection |
-| 3 — Hierarchical composition | Scoped descendant addresses, fresh materialization of child blocks from finalized declarations, equivalence-preserving aliases, read-only inspection, finite containment | Cross-scope isolation, independent rebuilds, deep finite nesting, deliberate electrical feedback, cyclic expansion rejection, all runtime review regressions |
-| 4 — DSL conformance | Execute the complete reference-circuit and static fixture suites against the unified implementation | All runtime and required checker contracts, including independent connectivity expectations |
+| 3 — Hierarchical composition (implemented) | Scoped descendant addresses, fresh materialization of child blocks from finalized declarations, equivalence-preserving aliases, read-only inspection, finite containment | Cross-scope isolation, independent rebuilds, deep finite nesting, deliberate electrical feedback, cyclic expansion rejection, all runtime review regressions |
+| 4 — DSL conformance (verified) | Execute the complete reference-circuit and static fixture suites against the unified implementation | All runtime and required checker contracts, including independent connectivity expectations |
 | 5 — Consumer integration | Implement interpretations in response to concrete electronics experiments | Consumer-specific validation and independent electrical evidence |
 
 ### Detached primitive API
@@ -145,6 +145,35 @@ including repeated references to the same export. The materialized occurrence
 exposes read-only `children`, `nets`, `opens`, `local_ports` and
 `port_bindings`.
 
-Composite occurrences may be materialized independently. Registration of a
-composite inside a parent builder, including recursive containment checks,
-is the next phase.
+### Hierarchical composition
+
+A block definition participates in the same typed construction API as a
+primitive specification:
+
+```python
+with BlockBuilder() as builder:
+    left = builder.instantiate("LEFT", divider)
+    right = builder.instantiate("RIGHT", divider)
+    middle = builder.net("middle", left.ports.out, right.ports.vin)
+
+    # The remaining public terminals are explicitly open in this example.
+    builder.no_connect(left.ports.vin)
+    builder.no_connect(left.ports.gnd)
+    builder.no_connect(right.ports.out)
+    builder.no_connect(right.ports.gnd)
+    cascade = builder.build(ports=builder.expose(middle))
+
+instance = cascade.instantiate("CASCADE")
+assert instance.children[0].children[0].path == ("CASCADE", "LEFT", "R1")
+```
+
+Only immediate child endpoints can be wired in the containing builder.
+Private descendant handles remain inspectable. Finalized blocks are
+materialized iteratively, with fresh hierarchical identities and a check for
+cycles on the active containment path. Electrical feedback and shared child
+definitions are supported. Opaque definition hooks have a separate budget
+of 64 simultaneously active invocations to reject unbounded dynamic
+expansion; this budget does not limit the depth of an already finalized
+finite declaration.
+
+The complete `circuit/tests` conformance suite is now the regression gate.

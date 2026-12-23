@@ -8,7 +8,8 @@ from math import isfinite
 
 from dimensional import Capacitance, Current, Inductance, Power, Quantity, Resistance, Voltage
 
-from ._core import Connectable, Definition, Port, Reified, instantiate_primitive
+from ._allocation import instantiate_primitive
+from ._core import Connectable, Definition, Port, Reified
 from .interfaces import (
     BJTPorts,
     BufferPorts,

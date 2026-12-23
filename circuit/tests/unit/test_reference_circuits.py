@@ -82,6 +82,7 @@ def assert_ports(node, expected: set[Address]) -> None:
     assert len({port.identity for port in entries.values()}) == len(entries)
     for path, port in entries.items():
         actual_field = at_path(node.ports, path)
+        assert actual_field is port
         assert actual_field.identity == port.identity
         assert actual_field.address == port.address == (*node.path, *path)
 
@@ -222,9 +223,12 @@ def identity_sets(root):
     occurrence_ids = {node.identity for node in nodes}
     ports = [port for node in nodes for _, port in node.local_ports]
     port_ids = {port.identity for port in ports}
+    nets = [net for node in nodes for net in node.nets]
+    net_ids = {net.identity for net in nets}
     assert len(occurrence_ids) == len(nodes)
     assert len(port_ids) == len(ports)
-    return occurrence_ids, port_ids
+    assert len(net_ids) == len(nets)
+    return occurrence_ids, port_ids, net_ids
 
 
 def assert_reference(make_block, expected: ExpectedBlock, groups=None):
@@ -243,10 +247,11 @@ def assert_reference(make_block, expected: ExpectedBlock, groups=None):
         assert effective_groups(instance) == expected_groups
 
     for left, right in combinations(instances, 2):
-        left_occurrences, left_ports = identity_sets(left)
-        right_occurrences, right_ports = identity_sets(right)
+        left_occurrences, left_ports, left_nets = identity_sets(left)
+        right_occurrences, right_ports, right_nets = identity_sets(right)
         assert left_occurrences.isdisjoint(right_occurrences)
         assert left_ports.isdisjoint(right_ports)
+        assert left_nets.isdisjoint(right_nets)
 
     return instances[0]
 
@@ -800,12 +805,17 @@ def test_functional_555_reference_ladder_comparator_orientations_and_latch_conne
 
 
 @pytest.mark.requires_hierarchy
-def test_functional_555_accepts_composite_definitions_of_all_active_primitives():
+@pytest.mark.parametrize(
+    "selected",
+    [
+        pytest.param({"UPPER", "LOWER", "LATCH", "BUFFER", "DISCHARGE"}, id="all-composite"),
+        pytest.param({"UPPER", "LATCH", "DISCHARGE"}, id="mixed-upper-latch-sink"),
+        pytest.param({"LOWER", "BUFFER"}, id="mixed-lower-buffer"),
+    ],
+)
+def test_functional_555_accepts_composite_definitions_of_all_active_primitives(selected):
     comparator_fields = ("non_inverting", "inverting", "out", "vcc", "gnd")
-    expected = ExpectedBlock(
-        interface="circuit.Timer555Ports",
-        children={
-            **TIMER.children,
+    composite_children = {
             "UPPER": wrapped("CMP", "IdealComparatorSpec", comparator_fields),
             "LOWER": wrapped("CMP", "IdealComparatorSpec", comparator_fields),
             "LATCH": wrapped(
@@ -823,6 +833,12 @@ def test_functional_555_accepts_composite_definitions_of_all_active_primitives()
             ),
             "BUFFER": wrapped("BUF", "OutputBufferSpec", ("inp", "out", "vcc", "gnd")),
             "DISCHARGE": wrapped("SINK", "ControlledSinkSpec", ("control", "drain", "gnd")),
+    }
+    expected = ExpectedBlock(
+        interface=TIMER.interface,
+        children={
+            **TIMER.children,
+            **{name: child for name, child in composite_children.items() if name in selected},
         },
         nets=TIMER.nets,
         bindings=TIMER.bindings,
@@ -855,15 +871,30 @@ def test_functional_555_accepts_composite_definitions_of_all_active_primitives()
         frozenset(("discharge", "DISCHARGE.SINK.drain")),
     }
 
+    # Express the same independent expected junction memberships using the
+    # selected primitive or wrapped terminal address for each active element.
+    prefixes = {
+        "UPPER": "UPPER.CMP.", "LOWER": "LOWER.CMP.", "LATCH": "LATCH.LATCH.",
+        "BUFFER": "BUFFER.BUF.", "DISCHARGE": "DISCHARGE.SINK.",
+    }
+
+    def expected_address(endpoint):
+        for name, prefix in prefixes.items():
+            if name not in selected and endpoint.startswith(prefix):
+                return f"{name}.{endpoint[len(prefix):]}"
+        return endpoint
+
+    groups = {frozenset(expected_address(endpoint) for endpoint in group) for group in groups}
+
     def make():
         f = refs()
         comparator = f.comparator_block()
         return f.ne555_functional_from(
-            comparator,
-            comparator,
-            f.timer_latch_block(),
-            f.output_buffer_block(),
-            f.controlled_sink_block(),
+            comparator if "UPPER" in selected else circuit.IdealComparatorSpec(),
+            comparator if "LOWER" in selected else circuit.IdealComparatorSpec(),
+            f.timer_latch_block() if "LATCH" in selected else circuit.TimerLatchSpec(),
+            f.output_buffer_block() if "BUFFER" in selected else circuit.OutputBufferSpec(),
+            f.controlled_sink_block() if "DISCHARGE" in selected else circuit.ControlledSinkSpec(),
         )
 
     assert_reference(make, expected, groups)

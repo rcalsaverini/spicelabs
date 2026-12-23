@@ -32,12 +32,12 @@ the fraction of domain logic implemented.
 | 2B | Local nets, explicit opens and export bindings | Implemented; [verification results](#implementation-results-2b) |
 | 2C | Immutable block templates and interface reconstruction | Implemented; [verification results](#implementation-results-2c) |
 | 2D | Voltage-divider vertical slice | Verified with the local-block gate and executable electronics example |
-| 3 | Hierarchical composition | Finite hierarchy, aliases, inspection, cycle detection and snapshot regressions pass |
-| 4 | Complete declaration conformance | All required runtime and static tests, including twelve reference circuits, pass |
+| 3 | Hierarchical composition | Implemented; [verification results](#implementation-results-3) |
+| 4 | Complete declaration conformance | Verified; [full regression gate](#verification-results-4) |
 | 5 | Consumer integration | Implement interpretations when required by concrete electronics experiments |
 
-Before 2A, establish the two test gates described below and clarify the
-contract issues that affect the corresponding milestone. Keep the library
+The two test gates below were established during 2A and unified when full
+conformance passed in phase 4. Keep the library
 backend-independent throughout.
 
 ## 2. Test strategy
@@ -569,6 +569,42 @@ The DSL preserves local topology and alias bindings. The existing independent
 test-side algorithms compute effective electrical equivalence. Introduce a
 reusable production flattening utility only when a consumer needs it.
 
+### Implementation results (3)
+
+A finalized block stores composite child declarations as references to
+already finalized immutable `Block` definitions. The original factory is
+never called during subsequent materialization. Composite instantiation
+publishes one trusted allocation receipt for the root to the current
+invocation frame. Descendant receipts remain attached to that root for
+independent validation and never become immediate registrations in the
+parent scope.
+
+Materialization uses an explicit postorder stack and an active set of
+block definition identities. Reusing a definition in a separate sibling
+branch is legal. Re-entering a definition on its active containment path
+fails with a domain error. The traversal supports depth 140 even when the
+Python recursion limit is temporarily reduced to 100. The validation pass
+also operates iteratively. It checks each recorded nominal interface shape,
+actual field and inspection handle, occurrence identity, contextual
+address, local net membership, opens and public bindings. Local assignments
+are independently checked against the exact immediate-child endpoint set
+throughout the tree.
+
+Opaque structural definition hooks share an invocation-specific context
+chain. Re-entry of the same active definition is rejected, including mutual
+recursion. A budget of 64 simultaneously active hooks bounds expansion
+through continual allocation of fresh recursive factories. The budget
+applies to executing Python hooks and does not constrain already finalized
+finite containment. Frame state is restored on success or failure, and an
+inactive copied context cannot conceal an active recursive ancestor. A
+direct Python recursion failure inside an opaque hook is converted into
+an explicit declaration error with the original exception as its cause.
+
+The hierarchy regression suite additionally checks same-name cached
+composites, maliciously changed descendants and interfaces, corrupted
+template assignments and containment, private descendant provenance,
+mutable delegating factories, shared definitions and budget recovery.
+
 ## 9. Phase 4 — Full declaration conformance
 
 Run all twelve reference circuits and their independent topology oracles
@@ -601,6 +637,29 @@ Keep the two required checker gates and optional checker observations as
 established by the experiments. The full conformance command becomes the
 mandatory gate when this phase passes. Remove obsolete pending selections
 and retain the reference fixtures as regression tests.
+
+### Verification results (4)
+
+The complete declaration conformance suite passes, including the twelve
+reference circuit families and their independently specified topology
+expectations. The reference oracle checks actual port field references
+against exact inspected handles, unique net identities within a tree, and
+independent net identities across repeated materializations. The timer
+fixture exercises all-composite and complementary mixed substitutions.
+The scope, wiring and block fixtures retain the negative static argument
+and mutation checks and all full typing fixtures continue to pass.
+
+| Gate | Result |
+|---|---|
+| Full circuit conformance, workspace and package directories | 598 passed |
+| Complete mypy and Pyright positive and negative fixtures | Passed |
+| Ruff | Passed |
+| Executable voltage-divider example | Passed |
+
+Full conformance replaces the previous partial implemented-contract
+selection as the regression gate. Capability markers remain useful for
+focused testing. Consumer integration remains driven by an actual electronics
+experiment.
 
 ## 10. Phase 5 — Consumer integration
 
