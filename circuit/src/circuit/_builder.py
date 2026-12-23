@@ -6,6 +6,7 @@ from dataclasses import dataclass, fields, is_dataclass
 from types import TracebackType
 from typing import Literal, Self
 
+from ._block import Block, NetDeclaration, capture_primitive, finalize_block
 from ._core import (
     Address,
     Allocation,
@@ -20,6 +21,7 @@ from ._core import (
     capture_allocations,
     validate_local_name,
 )
+from ._interface_shape import capture_interface
 
 
 def validate_allocation(name: str, candidate: object, allocations: list[Allocation]) -> Allocation:
@@ -38,6 +40,10 @@ def validate_allocation(name: str, candidate: object, allocations: list[Allocati
         or occurrence.definition is not record.definition
         or occurrence.ports is not record.interface
         or type(occurrence.ports) is not record.interface_type
+        or occurrence.children != ()
+        or occurrence.nets != ()
+        or occurrence.port_bindings != ()
+        or occurrence.opens != ()
     ):
         raise ValueError(f"{name}: occurrence disagrees with its trusted allocation")
 
@@ -91,8 +97,8 @@ class BlockBuilder:
     """A one-shot context owning freshly registered immediate occurrences."""
 
     def __init__(self) -> None:
-        self._state: Literal["created", "active", "closed"] = "created"
-        self._instantiating = False
+        self._state: Literal["created", "active", "finalized", "closed"] = "created"
+        self._constructing = False
         self._occurrences: dict[str, Allocation] = {}
         self._endpoints: dict[object, EndpointAllocation] = {}
         self._occurrence_identities: set[object] = set()
@@ -113,25 +119,29 @@ class BlockBuilder:
         exc_value: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
-        self._require_active()
+        if self._state != "finalized":
+            self._require_active()
+        self._release()
+        self._state = "closed"
+
+    def _release(self) -> None:
         self._occurrences.clear()
         self._endpoints.clear()
         self._occurrence_identities.clear()
         self._nets.clear()
         self._assignments.clear()
         self._exports.clear()
-        self._state = "closed"
 
     def _require_active(self) -> None:
         if self._state != "active":
             raise RuntimeError("BlockBuilder requires an active context")
-        if self._instantiating:
+        if self._constructing:
             raise RuntimeError("Reentrant BlockBuilder construction is unsupported")
 
     def instantiate[I: Connectable[object]](self, name: str, definition: Definition[I]) -> I:
         """Register one fresh occurrence while preserving the definition's result type."""
         self._require_active()
-        self._instantiating = True
+        self._constructing = True
         try:
             validate_local_name(name, "occurrence")
             if name in self._occurrences:
@@ -157,7 +167,7 @@ class BlockBuilder:
             self._endpoints.update((entry.identity, entry) for entry in record.endpoints)
             return candidate
         finally:
-            self._instantiating = False
+            self._constructing = False
 
     def _available_endpoint(self, endpoint: object, operation: str) -> EndpointAllocation:
         if not isinstance(endpoint, Port):
@@ -226,3 +236,46 @@ class BlockBuilder:
         ):
             raise ValueError(f"expose: net {name!r} is not a valid local net")
         return record
+
+    def build[P](self, *, ports: P) -> Block[P]:
+        """Validate, snapshot and finalize the complete local declaration."""
+        self._require_active()
+        self._constructing = True
+        try:
+            # Revalidate trusted handles before using the registered snapshots.
+            for name, record in self._occurrences.items():
+                validate_allocation(name, record.occurrence, [record])
+            for identity, endpoint in self._endpoints.items():
+                if identity not in self._assignments:
+                    raise ValueError(f"Unassigned endpoint {endpoint.address!r}")
+
+            children = tuple(capture_primitive(record) for record in self._occurrences.values())
+            nets: list[NetDeclaration] = []
+            for name, registration in self._nets.items():
+                self._local_net(registration.net)
+                nets.append(
+                    NetDeclaration(name, tuple(port.address for port in registration.endpoints))
+                )
+            opens = tuple(
+                self._endpoints[identity].address
+                for identity, assignment in self._assignments.items()
+                if assignment is None
+            )
+            interface, leaves = capture_interface(ports)
+            bindings: list[tuple[Address, str]] = []
+            for path, port in leaves:
+                export_identity: object = getattr(port, "identity", None)
+                address: object = getattr(port, "address", None)
+                binding = (
+                    self._exports.get(export_identity) if type(export_identity) is object else None
+                )
+                if binding is None or binding.port is not port or address != binding.address:
+                    raise ValueError(f"Interface {path!r}: expected an exact local export handle")
+                self._local_net(binding.net)
+                bindings.append((path, binding.net.name))
+            block = finalize_block(interface, children, tuple(nets), opens, tuple(bindings))
+            self._release()
+            self._state = "finalized"
+            return block
+        finally:
+            self._constructing = False

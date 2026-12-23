@@ -71,8 +71,12 @@ def allocate_net(name: str, endpoints: tuple[Port, ...]) -> Net:
     return Net(name, endpoints, _authority=_CONSTRUCTION)
 
 
+def allocate_port(address: Address) -> Port:
+    return Port(address, _authority=_CONSTRUCTION)
+
+
 def allocate_export(net: Net, index: int) -> Port:
-    return Port(("$export", net.name, index), _authority=_CONSTRUCTION)
+    return allocate_port(("$export", net.name, index))
 
 
 @dataclass(frozen=True, slots=True, eq=False)
@@ -87,6 +91,11 @@ class Reified(Generic[_D_co, _P_co]):
     _authority: InitVar[object] = field(kw_only=True)
     identity: object = field(default_factory=object, init=False, repr=False)
 
+    children: tuple[Reified[object, object], ...] = ()
+    nets: tuple[Net, ...] = ()
+    port_bindings: tuple[tuple[Address, str], ...] = ()
+    opens: tuple[Port, ...] = ()
+
     def __post_init__(self, _authority: object) -> None:
         if _authority is not _CONSTRUCTION:
             raise ValueError("Reified occurrences require trusted definition construction")
@@ -98,6 +107,31 @@ class Reified(Generic[_D_co, _P_co]):
 
     def __deepcopy__(self, memo: dict[int, object]) -> Self:
         return self
+
+
+def allocate_occurrence[D, P](
+    path: tuple[str, ...],
+    definition: D,
+    ports: P,
+    local_ports: tuple[tuple[Address, Port], ...],
+    *,
+    children: tuple[Reified[object, object], ...] = (),
+    nets: tuple[Net, ...] = (),
+    port_bindings: tuple[tuple[Address, str], ...] = (),
+    opens: tuple[Port, ...] = (),
+) -> Reified[D, P]:
+    return Reified(
+        name=path[-1],
+        definition=definition,
+        ports=ports,
+        path=path,
+        local_ports=local_ports,
+        children=children,
+        nets=nets,
+        port_bindings=port_bindings,
+        opens=opens,
+        _authority=_CONSTRUCTION,
+    )
 
 
 def validate_local_name(name: object, kind: str) -> None:
@@ -158,19 +192,12 @@ def instantiate_primitive[D, P](
 
     def terminal(terminal_name: str) -> Port:
         local_path = (terminal_name,)
-        port = Port((name, *local_path), _authority=_CONSTRUCTION)
+        port = allocate_port((name, *local_path))
         local_ports.append((local_path, port))
         return port
 
     ports = make_ports(terminal)
-    occurrence = Reified(
-        name=name,
-        definition=definition,
-        ports=ports,
-        path=(name,),
-        local_ports=tuple(local_ports),
-        _authority=_CONSTRUCTION,
-    )
+    occurrence = allocate_occurrence((name,), definition, ports, tuple(local_ports))
     frame = _current_frame.get()
     if frame is not None and frame.active:
         frame.allocations.append(

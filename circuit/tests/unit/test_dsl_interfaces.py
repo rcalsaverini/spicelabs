@@ -478,6 +478,8 @@ def test_mixed_source_scopes_cannot_merge_identically_named_nets() -> None:
 def test_interface_constructor_cannot_change_endpoint_binding_during_reification(
     behavior,
 ) -> None:
+    transformations = []
+
     @dataclass(frozen=True)
     class TransformingInterface:
         a: c.Port
@@ -485,6 +487,7 @@ def test_interface_constructor_cannot_change_endpoint_binding_during_reification
 
         def __post_init__(self):
             if behavior == "swap":
+                transformations.append(behavior)
                 a, b = self.a, self.b
                 object.__setattr__(self, "a", b)
                 object.__setattr__(self, "b", a)
@@ -493,13 +496,16 @@ def test_interface_constructor_cannot_change_endpoint_binding_during_reification
                 # malicious constructor changes the already-declared mapping
                 # when invoked for reification.
                 if self.a.address[:1] == ("ROOT",):
+                    transformations.append(behavior)
                     object.__setattr__(self, "b", self.a)
             elif self.a.address[:1] == ("ROOT",):
+                transformations.append(behavior)
                 object.__setattr__(self, "a", object())
 
     with c.BlockBuilder() as builder:
         first, second = _export_pair(builder)
         interface = TransformingInterface(first, second)
+        transformations.clear()
         expected = {
             ("a",): "R_left" if interface.a is first else "R_right",
             ("b",): "R_left" if interface.b is first else "R_right",
@@ -507,14 +513,18 @@ def test_interface_constructor_cannot_change_endpoint_binding_during_reification
         try:
             block = builder.build(ports=interface)
         except (TypeError, ValueError):
-            # Rejecting an unsupported reconstruction contract at
-            # finalization is valid.
+            # The finalization probe must actually exercise the changing constructor.
+            assert transformations == [behavior]
             return
-    # Once published, a finalized definition must reify consistently.
-    # Returning the expected class is insufficient.
-    root = block.instantiate("ROOT")
-    _assert_projection(root, expected)
-    assert root.ports.a is not root.ports.b
+    # A constructor can depend on the eventual occurrence name. Reject an
+    # inconsistent reconstruction atomically, including at materialization.
+    try:
+        root = block.instantiate("ROOT")
+    except (TypeError, ValueError):
+        assert transformations == [behavior]
+    else:
+        _assert_projection(root, expected)
+        assert root.ports.a is not root.ports.b
 
 
 @pytest.mark.requires_local_block
