@@ -8,6 +8,7 @@ from typing import Generic, Self, TypeVar, cast
 
 from dimensional import Capacitance, Current, Inductance, Power, Quantity, Resistance, Voltage
 
+from ._allocation import capture_occurrence, validate_tree
 from ._core import (
     Address,
     Allocation,
@@ -15,6 +16,7 @@ from ._core import (
     Reified,
     allocate_net,
     allocate_occurrence,
+    publish_allocation,
     validate_local_name,
 )
 from ._interface_shape import InterfaceTemplate, capture_interface
@@ -138,9 +140,23 @@ class PrimitiveDeclaration:
         return allocate_occurrence(path, self.specification.materialize(), ports, local_ports)
 
 
-def capture_primitive(record: Allocation) -> PrimitiveDeclaration:
+@dataclass(frozen=True, slots=True)
+class CompositeDeclaration:
+    name: str
+    block: Block[object]
+
+
+type ChildDeclaration = PrimitiveDeclaration | CompositeDeclaration
+
+
+def capture_child(record: Allocation) -> ChildDeclaration:
+    definition = record.definition
+    if isinstance(definition, Block):
+        # The concrete interface type remains available through the captured
+        # Block object. Composite children are heterogeneous in the parent.
+        return CompositeDeclaration(record.name, cast(Block[object], definition))
     interface, _ = capture_interface(record.interface)
-    return PrimitiveDeclaration(record.name, _capture_spec(record.definition), interface)
+    return PrimitiveDeclaration(record.name, _capture_spec(definition), interface)
 
 
 @dataclass(frozen=True, slots=True)
@@ -154,7 +170,7 @@ class Block(Generic[_P_co]):
     """A reusable immutable circuit declaration with a typed public interface."""
 
     _interface: InterfaceTemplate[_P_co]
-    _children: tuple[PrimitiveDeclaration, ...]
+    _children: tuple[ChildDeclaration, ...]
     _nets: tuple[NetDeclaration, ...]
     _opens: tuple[Address, ...]
     _bindings: tuple[tuple[Address, str], ...]
@@ -171,21 +187,70 @@ class Block(Generic[_P_co]):
         return self
 
     def instantiate(self, name: str) -> BlockInstance[_P_co]:
-        """Materialize this local declaration with fresh occurrence and endpoint identities."""
+        """Materialize a fresh occurrence tree from immutable declarations."""
         validate_local_name(name, "occurrence")
         path = (name,)
+        records: dict[tuple[str, ...], Allocation] = {}
+        active = {id(self)}
+        pending = self._child_tasks(path)
+        while pending:
+            child_path, declaration, expanded = pending.pop()
+            if isinstance(declaration, PrimitiveDeclaration):
+                records[child_path] = capture_occurrence(declaration.materialize(child_path[:-1]))
+                continue
+
+            block = declaration.block
+            if expanded:
+                children = tuple(
+                    records.pop((*child_path, child.name)) for child in block._children
+                )
+                occurrence = block._assemble(child_path, children)
+                records[child_path] = capture_occurrence(occurrence, children, composite=True)
+                active.remove(id(block))
+            else:
+                if id(block) in active:
+                    raise ValueError(f"Cyclic block containment at {child_path!r}")
+                active.add(id(block))
+                pending.append((child_path, declaration, True))
+                pending.extend(
+                    ((*child_path, child.name), child, False) for child in reversed(block._children)
+                )
+
+        children = tuple(records.pop((*path, child.name)) for child in self._children)
+        root = self._assemble(path, children)
+        record = capture_occurrence(root, children, composite=True)
+        validate_tree(record)
+        publish_allocation(record)
+        return root
+
+    def _child_tasks(
+        self, path: tuple[str, ...]
+    ) -> list[tuple[tuple[str, ...], ChildDeclaration, bool]]:
+        names = [child.name for child in self._children]
+        if len(set(names)) != len(names):
+            raise ValueError(f"{path!r}: duplicate child declaration name")
+        return [((*path, child.name), child, False) for child in reversed(self._children)]
+
+    def _assemble(
+        self, path: tuple[str, ...], records: tuple[Allocation, ...]
+    ) -> BlockInstance[_P_co]:
         ports, local_ports = self._interface.materialize(path)
-        children = tuple(child.materialize(path) for child in self._children)
+        children = tuple(record.occurrence for record in records)
         endpoints: dict[Address, Port] = {
-            (child.name, *local_path): port
-            for child in children
-            for local_path, port in child.local_ports
+            (record.name, *entry.path): entry.port
+            for record in records
+            for entry in record.endpoints
         }
-        nets = tuple(
-            allocate_net(net.name, tuple(endpoints[address] for address in net.endpoints))
-            for net in self._nets
-        )
-        opens = tuple(endpoints[address] for address in self._opens)
+        try:
+            nets = tuple(
+                allocate_net(net.name, tuple(endpoints[address] for address in net.endpoints))
+                for net in self._nets
+            )
+            opens = tuple(endpoints[address] for address in self._opens)
+        except KeyError as error:
+            raise ValueError(
+                f"{path!r}: invalid local endpoint address {error.args[0]!r}"
+            ) from error
         return allocate_occurrence(
             path,
             self,
@@ -203,7 +268,7 @@ type BlockInstance[P] = Reified[Block[P], P]
 
 def finalize_block[P](
     interface: InterfaceTemplate[P],
-    children: tuple[PrimitiveDeclaration, ...],
+    children: tuple[ChildDeclaration, ...],
     nets: tuple[NetDeclaration, ...],
     opens: tuple[Address, ...],
     bindings: tuple[tuple[Address, str], ...],

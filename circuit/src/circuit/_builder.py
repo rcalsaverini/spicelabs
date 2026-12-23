@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, fields, is_dataclass
+from dataclasses import dataclass
 from types import TracebackType
 from typing import Literal, Self
 
-from ._block import Block, NetDeclaration, capture_primitive, finalize_block
+from ._allocation import validate_allocation
+from ._block import Block, NetDeclaration, capture_child, finalize_block
 from ._core import (
     Address,
     Allocation,
@@ -15,67 +16,12 @@ from ._core import (
     EndpointAllocation,
     Net,
     Port,
-    Reified,
     allocate_export,
     allocate_net,
     capture_allocations,
     validate_local_name,
 )
 from ._interface_shape import capture_interface
-
-
-def validate_allocation(name: str, candidate: object, allocations: list[Allocation]) -> Allocation:
-    if not isinstance(candidate, Reified):
-        raise TypeError(f"{name}: unsupported occurrence result")
-    record = next((record for record in allocations if record.occurrence is candidate), None)
-    if record is None:
-        raise ValueError(f"{name}: occurrence has no trusted allocation in this invocation")
-    occurrence = record.occurrence
-    if (
-        occurrence.name != name
-        or record.name != name
-        or occurrence.path != (name,)
-        or occurrence.path != record.path
-        or occurrence.identity is not record.identity
-        or occurrence.definition is not record.definition
-        or occurrence.ports is not record.interface
-        or type(occurrence.ports) is not record.interface_type
-        or occurrence.children != ()
-        or occurrence.nets != ()
-        or occurrence.port_bindings != ()
-        or occurrence.opens != ()
-    ):
-        raise ValueError(f"{name}: occurrence disagrees with its trusted allocation")
-
-    interface = record.interface
-    if not is_dataclass(interface) or isinstance(interface, type):
-        raise ValueError(f"{name}: unsupported primitive interface")
-    expected = record.endpoints
-    declared = fields(interface)
-    if len(declared) != len(expected):
-        raise ValueError(f"{name}: interface cardinality disagrees with allocation")
-    inspection = occurrence.local_ports
-    if type(inspection) is not tuple or len(inspection) != len(expected):
-        raise ValueError(f"{name}: local port inspection disagrees with allocation")
-
-    identities: set[object] = set()
-    for field, entry, pair in zip(declared, expected, inspection, strict=True):
-        port = entry.port
-        if (
-            type(pair) is not tuple
-            or len(pair) != 2
-            or pair[0] != entry.path
-            or pair[1] is not port
-            or entry.path != (field.name,)
-            or getattr(interface, field.name, None) is not port
-            or port.identity is not entry.identity
-            or port.address != entry.address
-            or entry.address != (name, *entry.path)
-            or entry.identity in identities
-        ):
-            raise ValueError(f"{name}: invalid endpoint correspondence for {field.name}")
-        identities.add(entry.identity)
-    return record
 
 
 @dataclass(frozen=True, slots=True)
@@ -154,8 +100,11 @@ class BlockBuilder:
                 ) from error
             if not callable(hook):
                 raise TypeError(f"{name}: definition requires a callable instantiate hook")
-            with capture_allocations() as frame:
-                candidate = hook(name)
+            try:
+                with capture_allocations(definition, name) as frame:
+                    candidate = hook(name)
+            except RecursionError as error:
+                raise ValueError(f"{name}: recursive definition expansion") from error
             record = validate_allocation(name, candidate, frame.allocations)
             if record.identity in self._occurrence_identities:
                 raise ValueError(f"{name}: occurrence identity is already registered")
@@ -249,7 +198,7 @@ class BlockBuilder:
                 if identity not in self._assignments:
                     raise ValueError(f"Unassigned endpoint {endpoint.address!r}")
 
-            children = tuple(capture_primitive(record) for record in self._occurrences.values())
+            children = tuple(capture_child(record) for record in self._occurrences.values())
             nets: list[NetDeclaration] = []
             for name, registration in self._nets.items():
                 self._local_net(registration.net)

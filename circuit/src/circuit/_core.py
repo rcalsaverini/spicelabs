@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Generator
+from collections.abc import Generator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import InitVar, dataclass, field
-from typing import Generic, Protocol, Self, TypeVar
+from typing import TYPE_CHECKING, Generic, Protocol, Self, TypeVar
+
+if TYPE_CHECKING:
+    from ._interface_shape import Shape
 
 type Address = tuple[str | int, ...]
 
@@ -148,6 +151,14 @@ class EndpointAllocation:
 
 
 @dataclass(frozen=True, slots=True)
+class NetAllocation:
+    net: Net
+    name: str
+    identity: object
+    endpoints: tuple[Port, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class Allocation:
     occurrence: Reified[object, object]
     name: str
@@ -156,11 +167,19 @@ class Allocation:
     definition: object
     interface: object
     interface_type: type
+    interface_shape: Shape
+    composite: bool
     endpoints: tuple[EndpointAllocation, ...]
+    children: tuple[Allocation, ...]
+    nets: tuple[NetAllocation, ...]
+    opens: tuple[Port, ...]
+    bindings: tuple[tuple[Address, str], ...]
 
 
 @dataclass(slots=True)
 class ConstructionFrame:
+    definition: object
+    parent: ConstructionFrame | None
     allocations: list[Allocation] = field(default_factory=list[Allocation])
     active: bool = True
 
@@ -169,10 +188,25 @@ _current_frame: ContextVar[ConstructionFrame | None] = ContextVar(
     "circuit_construction_frame", default=None
 )
 
+# This limits active opaque Python hooks only. Materialization of already
+# finalized finite declarations uses an iterative traversal without this limit.
+_MAX_ACTIVE_DEFINITION_HOOKS = 64
+
 
 @contextmanager
-def capture_allocations() -> Generator[ConstructionFrame]:
-    frame = ConstructionFrame()
+def capture_allocations(definition: object, name: str) -> Generator[ConstructionFrame]:
+    parent = _current_frame.get()
+    ancestor = parent
+    depth = 0
+    while ancestor is not None:
+        if ancestor.active:
+            if ancestor.definition is definition:
+                raise ValueError(f"{name}: recursive definition construction detected")
+            depth += 1
+            if depth >= _MAX_ACTIVE_DEFINITION_HOOKS:
+                raise ValueError(f"{name}: active definition hook expansion budget exceeded")
+        ancestor = ancestor.parent
+    frame = ConstructionFrame(definition, parent)
     token = _current_frame.set(frame)
     try:
         yield frame
@@ -181,38 +215,8 @@ def capture_allocations() -> Generator[ConstructionFrame]:
         _current_frame.reset(token)
 
 
-def instantiate_primitive[D, P](
-    name: str,
-    definition: D,
-    make_ports: Callable[[Callable[[str], Port]], P],
-) -> Reified[D, P]:
-    """Allocate fresh, detached endpoints using a definition's typed port factory."""
-    validate_local_name(name, "occurrence")
-    local_ports: list[tuple[Address, Port]] = []
-
-    def terminal(terminal_name: str) -> Port:
-        local_path = (terminal_name,)
-        port = allocate_port((name, *local_path))
-        local_ports.append((local_path, port))
-        return port
-
-    ports = make_ports(terminal)
-    occurrence = allocate_occurrence((name,), definition, ports, tuple(local_ports))
+def publish_allocation(record: Allocation) -> None:
+    """Publish only a definition hook's root allocation to its current frame."""
     frame = _current_frame.get()
     if frame is not None and frame.active:
-        frame.allocations.append(
-            Allocation(
-                occurrence=occurrence,
-                name=name,
-                path=occurrence.path,
-                identity=occurrence.identity,
-                definition=definition,
-                interface=ports,
-                interface_type=type(ports),
-                endpoints=tuple(
-                    EndpointAllocation(path, port, port.identity, port.address)
-                    for path, port in local_ports
-                ),
-            )
-        )
-    return occurrence
+        frame.allocations.append(record)
