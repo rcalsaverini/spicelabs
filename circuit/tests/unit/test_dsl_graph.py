@@ -1118,6 +1118,7 @@ def test_cached_occurrence_from_definition_hook_is_never_registered_twice() -> N
                 assert_well_formed(root)
 
 
+@pytest.mark.requires_hierarchy
 @pytest.mark.parametrize("change", ["shape", "nominal_value"])
 def test_mutating_a_custom_definition_cannot_invalidate_a_finalized_block(change: str) -> None:
     """Review regression: live child definition created a new unassigned port."""

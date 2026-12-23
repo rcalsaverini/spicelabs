@@ -30,8 +30,8 @@ the fraction of domain logic implemented.
 | 1 | Primitive specifications, interfaces and occurrences | Implemented and verified in PR #31 |
 | 2A | Builder lifecycle and trusted occurrence registration | Implemented; [verification results](circuit-dsl-milestone-2a-plan.md#7-implementation-results) |
 | 2B | Local nets, explicit opens and export bindings | Implemented; [verification results](#implementation-results-2b) |
-| 2C | Immutable block templates and interface reconstruction | A finalized block can be instantiated with fresh identities and preserved bindings |
-| 2D | Voltage-divider vertical slice | Independent local topology and scoped identity tests pass end to end |
+| 2C | Immutable block templates and interface reconstruction | Implemented; [verification results](#implementation-results-2c) |
+| 2D | Voltage-divider vertical slice | Verified with the local-block gate and executable electronics example |
 | 3 | Hierarchical composition | Finite hierarchy, aliases, inspection, cycle detection and snapshot regressions pass |
 | 4 | Complete declaration conformance | All required runtime and static tests, including twelve reference circuits, pass |
 | 5 | Consumer integration | Implement interpretations when required by concrete electronics experiments |
@@ -385,9 +385,7 @@ occurrence `.ports` interface.
    immediate children may be primitives.
 3. Freeze the entire validated local declaration as a reusable `Block[P]`.
    Successful finalization consumes the builder's construction lifetime.
-   Proposed failure policy: if finalization fails, mark the builder failed
-   and abandon construction. The tests also permit an atomic repair policy.
-   Choose one consistently and document it before expanding the lifecycle.
+   A failed finalization leaves the active builder available for repair.
 4. Implement detached `Block.instantiate(name)` from the stored declaration.
    Allocate fresh child occurrences, local net identities and public endpoints.
    Reconstruct the nominal public interface and verify each field's exact
@@ -427,6 +425,55 @@ contract prevents its effect. Align the test's permitted failure boundary
 with the chosen contract so that an invalid reconstructed occurrence never
 escapes, even when the violation is discovered during instantiation.
 
+### Implementation results (2C)
+
+A finalized `Block[P]` owns immutable primitive specification snapshots,
+local net and open addresses, interface shape, and path-to-net bindings.
+Trusted primitive specifications are captured as their concrete nominal
+constructor and immutable field values, including scalar quantity
+magnitudes. Materialization reconstructs these specifications and never
+reinvokes a structural definition wrapper. Unsupported custom primitive
+subclasses or mutable metadata fail explicitly at finalization. This allows
+a caller's mutable wrapper or subsequent mutation of its source declaration
+to have no effect on the captured block.
+
+Supported interface shapes are ordinary frozen dataclasses with
+keyword-constructible fields, plain ordered port tuples, and direct
+`PortVector` members. A top-level port or empty interface is legal. The
+template retains the shape and nominal class without retaining the original
+interface instances or export handles. Ordinary instance allocation is
+required for dataclasses to avoid cached objects being reused across
+materializations. Custom constructors are probed at finalization and
+independently checked after every reconstruction, with exact field paths,
+handle identities, addresses, shape and class. A name-dependent constructor
+can explicitly reject materialization if it changes the declared binding.
+The malicious-constructor fixture now verifies that the transforming branch
+is actually reached before accepting an error.
+
+One fresh public endpoint is allocated per interface path, including
+repeated uses of the same export handle. Different paths bound to the same
+local net retain their shared binding. The block itself has no occurrence
+interface. Every detached materialization creates fresh child and root
+occurrences, public and child endpoints, and local nets.
+
+A rejected finalization is repairable while the builder context remains
+active. A successful finalization consumes the scope and releases all
+registration state. Reentrant construction from a custom interface
+constructor is rejected. Materialization of a finalized block is detached;
+registration of composite children remains phase 3.
+
+| Gate | Result |
+|---|---|
+| Implemented contracts (excluding hierarchy and full DSL typing) | 538 passed, 41 deselected |
+| Independent primitive, scope, wiring, block checker and harness contracts | 18 passed |
+| Ruff | Passed |
+| Full conformance | 544 passed, 35 failed (579 collected) |
+
+The full typing fixtures pass both checkers. The 35 outstanding failures
+require composite registration and containment cycle rejection. The
+two hierarchy snapshot regressions that permit explicit rejection are
+still classified as hierarchical contracts.
+
 ## 7. Phase 2D — Voltage-divider vertical slice
 
 Use the existing `voltage_divider` test fixture in
@@ -455,6 +502,17 @@ inference checks. Execute the component integration tests, scope and local
 graph contracts, and applicable interface tests. Promote the local-block
 capability into the implemented test gate only after this complete vertical
 slice and the milestone's relevant rejection tests pass.
+
+### Verification of the local vertical slice (2D)
+
+The independent voltage-divider reference topology tests pass, alongside
+primitive integration, local topology and supported interface contracts.
+The executable [electronics voltage divider](../electronics/circuits/voltage_divider.py)
+now returns `Block[DividerPorts]`, invokes detached materialization twice
+with the same root name, checks the actual local net membership and export
+bindings, and verifies independent identities. Both required checkers and
+Ruff pass for the example. The local-block capability is promoted into the
+implemented-contract gate.
 
 ## 8. Phase 3 — Hierarchical composition
 
@@ -570,7 +628,7 @@ public domain meaning.
 | Definition construction context | Per-invocation trusted allocation frame, preserving the name-only typed hook | 2A |
 | Custom definitions | Support delegation to trusted immutable declarations, with explicit failure for unsupported allocation or mutable declaration shapes | 2A, 2C |
 | Local validation errors | Type/value errors for declaration violations, runtime errors for builder state | 2A |
-| Builder retry policy | Atomic recoverable operation failures, one-shot successful build and scope abandonment after failed finalization | 2A–2C |
+| Builder retry policy | Atomic recoverable operation and finalization failures, one-shot successful build and scope abandonment on exit | 2A–2C |
 | Interface reconstruction | Verified field-to-endpoint mapping, including after supported custom keyword constructors, with explicit failure on violation | 2C |
 | Repeated export handle | Distinct public endpoint identity per path, preserving aliased net binding | 2C |
 | Scope identity and equality | Instance identity for occurrences and port handles, contextual addresses for inspection and independent topology equivalence | 2A–3 |

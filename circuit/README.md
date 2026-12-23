@@ -21,7 +21,7 @@ evidence.
 | 1 — Primitive definitions (implemented) | Immutable component specifications, dimensional validation, nominal interfaces, port vectors, typed occurrence allocation | Component value invariants, detached occurrence identity and interface consistency, primitive mypy/Pyright contracts |
 | 2A — Scoped occurrence registration (implemented) | One-shot builder context, trusted primitive allocation, immediate-child registry | Fresh identities, exact interface correspondence, atomic failure, scope typing and independent builders |
 | 2B — Local wiring (implemented) | Immutable named nets, disjoint terminal assignments, explicit opens, scope-checked export bindings | Local net membership, atomic rejection, independent net identities, distinct exports and wiring typing contracts |
-| 2C–2D — Local block construction | Validated immutable interface reconstruction and finalized blocks containing primitives | Complete local assignment, reusable divider and repeated instantiation |
+| 2C–2D — Local block construction (implemented) | Immutable finalized blocks, checked interface reconstruction and detached materialization | Complete terminal assignment, reusable divider, fresh scoped identities and local topology inspection |
 | 3 — Hierarchical composition | Scoped descendant addresses, fresh materialization of child blocks from finalized declarations, equivalence-preserving aliases, read-only inspection, finite containment | Cross-scope isolation, independent rebuilds, deep finite nesting, deliberate electrical feedback, cyclic expansion rejection, all runtime review regressions |
 | 4 — DSL conformance | Execute the complete reference-circuit and static fixture suites against the unified implementation | All runtime and required checker contracts, including independent connectivity expectations |
 | 5 — Consumer integration | Implement interpretations in response to concrete electronics experiments | Consumer-specific validation and independent electrical evidence |
@@ -101,12 +101,50 @@ identity. A terminal can be assigned to one net or explicitly opened using
 `Port` bound to an existing local net. The builder rejects export handles
 as local wiring targets. Exiting the scope releases its assignment and
 binding records. The returned net and occurrence handles remain inspectable.
-Block finalization in 2C will preserve these relationships in a reusable
-definition.
+Block finalization preserves these relationships in a reusable definition.
 
-For the next phases, finalized topology should retain the validated child
-declaration rather than call a mutable custom definition again. Interface
-reconstruction must verify field-to-endpoint correspondence after invoking
-custom constructors. These boundaries address the review's reproduced
-counterexamples. The identity policy for repeated use of a single export
-handle remains a design choice for interface reconstruction.
+### Finalized local blocks
+
+```python
+from dataclasses import dataclass
+from circuit import Block, BlockBuilder, BlockInstance, Port, ResistorSpec
+from dimensional import kOhm
+from typing import assert_type
+
+@dataclass(frozen=True)
+class DividerPorts:
+    vin: Port
+    out: Port
+    gnd: Port
+
+def voltage_divider(spec: ResistorSpec) -> Block[DividerPorts]:
+    with BlockBuilder() as builder:
+        r1 = builder.instantiate("R1", spec)
+        r2 = builder.instantiate("R2", spec)
+        vin = builder.net("vin", r1.ports.a)
+        out = builder.net("out", r1.ports.b, r2.ports.a)
+        gnd = builder.net("gnd", r2.ports.b)
+        return builder.build(ports=DividerPorts(
+            builder.expose(vin), builder.expose(out), builder.expose(gnd)
+        ))
+
+divider = voltage_divider(ResistorSpec(10 * kOhm))
+first = divider.instantiate("VD")
+second = divider.instantiate("VD")
+assert_type(first, BlockInstance[DividerPorts])
+assert first.ports.out.address == ("VD", "out")
+assert first.ports.out.identity != second.ports.out.identity
+```
+
+Finalization requires every child terminal to have an explicit assignment.
+A successful build consumes the builder; a rejected build permits repair
+within its still-active context. The block stores immutable primitive
+specification values, local net and open addresses, and interface shape and
+binding data. It allocates one fresh endpoint per public interface path,
+including repeated references to the same export. The materialized occurrence
+exposes read-only `children`, `nets`, `opens`, `local_ports` and
+`port_bindings`.
+
+Composite occurrences may be materialized independently. Registration of a
+composite inside a parent builder, including recursive containment checks,
+is the next phase.

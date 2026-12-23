@@ -186,6 +186,10 @@ def test_hook_exception_restores_frame_and_exceptional_exit_closes():
         "duplicate_path",
         "address",
         "port_identity",
+        "children",
+        "nets",
+        "opens",
+        "port_bindings",
     ],
 )
 def test_mutated_trusted_occurrence_rejected_atomically(attack):
@@ -224,6 +228,14 @@ def test_mutated_trusted_occurrence_rejected_atomically(attack):
                 object.__setattr__(r.ports.a, "address", (name, "b"))
             case "port_identity":
                 object.__setattr__(r.ports.a, "identity", r.ports.b.identity)
+            case "children":
+                object.__setattr__(r, "children", (spec.instantiate("OTHER"),))
+            case "nets":
+                object.__setattr__(r, "nets", (object(),))
+            case "opens":
+                object.__setattr__(r, "opens", (r.ports.a,))
+            case "port_bindings":
+                object.__setattr__(r, "port_bindings", ((("a",), "net"),))
         returned.append(r)
         return r
 
