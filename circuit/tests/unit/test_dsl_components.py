@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import FrozenInstanceError
+from copy import copy, deepcopy
+from dataclasses import FrozenInstanceError, replace
 
 import pytest
 from dimensional import Ohm, V, kOhm, mA, mH, mW, nF, uF
@@ -54,6 +55,72 @@ COMPONENTS = [
     ("OutputBufferSpec", (), "BufferPorts", ("inp", "out", "vcc", "gnd")),
     ("ControlledSinkSpec", (), "ControlledSinkPorts", ("control", "drain", "gnd")),
 ]
+
+
+@pytest.mark.parametrize(
+    "spec_name,args,interface_name,terminal_names", COMPONENTS,
+    ids=[row[0] for row in COMPONENTS],
+)
+def test_detached_primitive_occurrences_preserve_exact_type_and_fresh_identity(
+    spec_name, args, interface_name, terminal_names,
+) -> None:
+    specification = getattr(c, spec_name)(*args)
+    first = specification.instantiate("DEVICE")
+    second = specification.instantiate("DEVICE")
+    assert first.definition is specification
+    assert type(first.ports) is getattr(c, interface_name)
+    assert first.path == second.path == ("DEVICE",)
+    assert first != second
+    assert first.identity != second.identity
+    assert tuple(path for path, _ in first.local_ports) == tuple(
+        (name,) for name in terminal_names
+    )
+    for path, port in first.local_ports:
+        assert port is getattr(first.ports, path[0])
+        assert port.address == ("DEVICE", *path)
+        assert isinstance(port, c.Port)
+    assert len({port.identity for _, port in first.local_ports}) == len(terminal_names)
+    assert {port.identity for _, port in first.local_ports}.isdisjoint(
+        port.identity for _, port in second.local_ports
+    )
+    if len(terminal_names) == 2:
+        assert first.ports.terminals == tuple(
+            getattr(first.ports, name) for name in terminal_names
+        )
+
+
+@pytest.mark.parametrize("operation", [copy, deepcopy])
+def test_copying_an_immutable_occurrence_does_not_allocate_another_identity(operation) -> None:
+    occurrence = c.ResistorSpec(10 * kOhm).instantiate("R")
+    assert operation(occurrence) is occurrence
+    assert operation(occurrence.ports.a) is occurrence.ports.a
+
+
+def test_detached_occurrences_and_ports_reject_untrusted_reconstruction() -> None:
+    occurrence = c.ResistorSpec(10 * kOhm).instantiate("R")
+    with pytest.raises((TypeError, ValueError)):
+        replace(occurrence, name="OTHER")
+    with pytest.raises((TypeError, ValueError)):
+        replace(occurrence, definition=c.IdealComparatorSpec())
+    with pytest.raises((TypeError, ValueError)):
+        replace(occurrence.ports.a, address=("OTHER", "a"))
+    with pytest.raises((TypeError, ValueError)):
+        c.Reified(
+            name=occurrence.name,
+            definition=occurrence.definition,
+            ports=occurrence.ports,
+            path=occurrence.path,
+            local_ports=occurrence.local_ports,
+        )
+    with pytest.raises((TypeError, ValueError)):
+        c.Port(("R", "a"))
+
+
+@pytest.mark.parametrize("name", ["", "R.child", 1, None])
+def test_detached_occurrence_requires_valid_local_name(name) -> None:
+    specification = c.ResistorSpec(10 * kOhm)
+    with pytest.raises((TypeError, ValueError), match="name"):
+        specification.instantiate(name)
 
 
 @pytest.mark.parametrize(

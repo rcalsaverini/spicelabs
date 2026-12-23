@@ -36,6 +36,27 @@ class Empty:
     pass
 
 
+def test_detached_port_vectors_preserve_order_and_specialized_cardinality() -> None:
+    occurrence = c.ResistorSpec(10 * kOhm).instantiate("R")
+    ports = occurrence.ports.terminals
+    vector = c.PortVector[c.Port, Literal[2]](width=2, ports=ports)
+    assert vector.width == 2
+    assert vector.ports == ports
+    with pytest.raises((TypeError, AttributeError)):
+        setattr(vector, "ports", ())
+
+
+@pytest.mark.parametrize(
+    "width,ports", [
+        (0, ()), (-1, ()), (True, (1,)), (1.0, (1,)),
+        (1, ()), (2, (1,)), (1, [1]), (1, "x"),
+    ],
+)
+def test_port_vector_constructor_rejects_invalid_storage_and_cardinality(width, ports) -> None:
+    with pytest.raises((TypeError, ValueError)):
+        c.PortVector(width=width, ports=ports)
+
+
 def _export_pair(builder, name: str = "R"):
     resistor = builder.instantiate(name, c.ResistorSpec(10 * kOhm))
     left = builder.net(f"{name}_left", resistor.ports.a)

@@ -235,6 +235,21 @@ def test_dsl_negative_typing_contracts(checker: str, tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize("checker", ["mypy", "pyright"])
+@pytest.mark.parametrize("fixture_name", ["positive_primitives.py", "negative_components.py"])
+def test_primitive_typing_contracts(checker: str, fixture_name: str, tmp_path: Path) -> None:
+    """Keep primitive contracts independently verifiable during the builder phase."""
+    check_version(checker)
+    fixture = FIXTURES / fixture_name
+    expected = expected_locations([fixture], checker)
+    paths = [
+        *sorted(SOURCES.rglob("*.py")),
+        FIXTURES / "contract_helpers.py",
+        fixture,
+    ]
+    assert_diagnostics(run_checker(checker, paths, expected, tmp_path), expected, checker)
+
+
+@pytest.mark.parametrize("checker", ["mypy", "pyright"])
 def test_checker_harness_checks_reason_and_location(checker: str, tmp_path: Path) -> None:
     """Independent smoke check of the harness, using real checker output."""
     check_version(checker)
