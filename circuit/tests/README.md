@@ -7,6 +7,11 @@ supplies the experimental evidence. These tests target the eventual public
 and their behavioral and typing assertions are expected to fail until the
 implementation is written.
 
+The [implementation plan](../../docs/circuit-dsl-implementation-plan.md)
+defines the proposed implemented-contract regression gate and the full
+conformance gate, and traces their progression through builder construction,
+hierarchical composition and reference circuits.
+
 Run from the workspace root:
 
 ```sh
