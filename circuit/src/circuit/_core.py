@@ -1,0 +1,101 @@
+"""Definitions, occurrence identities and electrical interface contracts."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import InitVar, dataclass, field
+from typing import Generic, Protocol, Self, TypeVar
+
+type Address = tuple[str | int, ...]
+
+_P_co = TypeVar("_P_co", covariant=True)
+_D_co = TypeVar("_D_co", covariant=True)
+_I_co = TypeVar("_I_co", covariant=True)
+
+# Construction authority is never retained by a published handle or occurrence.
+# In particular, dataclasses.replace cannot forward it from an existing value.
+_CONSTRUCTION = object()
+
+
+class Connectable(Protocol[_P_co]):
+    @property
+    def ports(self) -> _P_co: ...
+
+
+class Definition(Protocol[_I_co]):
+    def instantiate(self, name: str) -> _I_co: ...
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class Port:
+    """An electrical endpoint with a contextual address and distinct identity."""
+
+    address: Address
+    _authority: InitVar[object] = field(kw_only=True)
+    identity: object = field(default_factory=object, init=False, repr=False)
+
+    def __post_init__(self, _authority: object) -> None:
+        if _authority is not _CONSTRUCTION:
+            raise ValueError("Port handles require trusted occurrence construction")
+
+    def __copy__(self) -> Self:
+        return self
+
+    def __deepcopy__(self, memo: dict[int, object]) -> Self:
+        return self
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class Reified(Generic[_D_co, _P_co]):
+    """A named occurrence of a definition with its concrete electrical interface."""
+
+    name: str
+    definition: _D_co
+    ports: _P_co
+    path: tuple[str, ...]
+    local_ports: tuple[tuple[Address, Port], ...]
+    _authority: InitVar[object] = field(kw_only=True)
+    identity: object = field(default_factory=object, init=False, repr=False)
+
+    def __post_init__(self, _authority: object) -> None:
+        if _authority is not _CONSTRUCTION:
+            raise ValueError("Reified occurrences require trusted definition construction")
+        if not self.path or self.path[-1] != self.name:
+            raise ValueError("Occurrence name and contextual path must agree")
+
+    def __copy__(self) -> Self:
+        return self
+
+    def __deepcopy__(self, memo: dict[int, object]) -> Self:
+        return self
+
+
+def _validate_name(name: object) -> None:
+    if not isinstance(name, str) or not name or "." in name:
+        raise ValueError(f"Invalid occurrence name {name!r}")
+
+
+def instantiate_primitive[D, P](
+    name: str,
+    definition: D,
+    make_ports: Callable[[Callable[[str], Port]], P],
+) -> Reified[D, P]:
+    """Allocate fresh, detached endpoints using a definition's typed port factory."""
+    _validate_name(name)
+    local_ports: list[tuple[Address, Port]] = []
+
+    def terminal(terminal_name: str) -> Port:
+        local_path = (terminal_name,)
+        port = Port((name, *local_path), _authority=_CONSTRUCTION)
+        local_ports.append((local_path, port))
+        return port
+
+    ports = make_ports(terminal)
+    return Reified(
+        name=name,
+        definition=definition,
+        ports=ports,
+        path=(name,),
+        local_ports=tuple(local_ports),
+        _authority=_CONSTRUCTION,
+    )
