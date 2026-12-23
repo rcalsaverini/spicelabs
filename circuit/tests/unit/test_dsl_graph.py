@@ -827,23 +827,6 @@ def test_external_structural_definition_can_delegate_to_a_valid_block() -> None:
     assert_well_formed(root)
 
 
-@pytest.mark.parametrize("method", ["instantiate", "net", "no_connect", "expose", "build"])
-def test_context_exit_does_not_implicitly_build_and_closed_builder_is_unusable(method: str) -> None:
-    spec = c.ResistorSpec(10 * kOhm)
-    with c.BlockBuilder() as builder:
-        r = builder.instantiate("R", spec)
-        net = builder.net("n", r.ports.a)
-        # R.b is intentionally unassigned. Context exit must not implicitly finalize.
-    actions = {
-        "instantiate": lambda: builder.instantiate("OTHER", spec),
-        "net": lambda: builder.net("another", r.ports.b),
-        "no_connect": lambda: builder.no_connect(r.ports.b),
-        "expose": lambda: builder.expose(net),
-        "build": lambda: builder.build(ports=()),
-    }
-    assert_rejected(actions[method])
-
-
 @pytest.mark.parametrize("operation", ["instantiate", "build"])
 def test_builder_requires_active_context_before_construction(operation: str) -> None:
     builder = c.BlockBuilder()

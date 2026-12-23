@@ -268,6 +268,23 @@ def test_scope_typing_contracts(checker: str, fixture_name: str, tmp_path: Path)
     assert_diagnostics(run_checker(checker, paths, expected, tmp_path), expected, checker)
 
 
+@pytest.mark.requires_wiring
+@pytest.mark.parametrize("checker", ["mypy", "pyright"])
+@pytest.mark.parametrize("fixture_name", ["positive_wiring.py", "negative_wiring.py"])
+def test_wiring_typing_contracts(checker: str, fixture_name: str, tmp_path: Path) -> None:
+    """Verify local wiring types independently of block finalization."""
+    check_version(checker)
+    fixture = FIXTURES / fixture_name
+    expected = expected_locations([fixture], checker)
+    assert bool(expected) == fixture_name.startswith("negative_")
+    paths = [
+        *sorted(SOURCES.rglob("*.py")),
+        FIXTURES / "contract_helpers.py",
+        fixture,
+    ]
+    assert_diagnostics(run_checker(checker, paths, expected, tmp_path), expected, checker)
+
+
 @pytest.mark.parametrize("checker", ["mypy", "pyright"])
 def test_checker_harness_checks_reason_and_location(checker: str, tmp_path: Path) -> None:
     """Independent smoke check of the harness, using real checker output."""

@@ -20,7 +20,8 @@ evidence.
 |---|---|---|
 | 1 — Primitive definitions (implemented) | Immutable component specifications, dimensional validation, nominal interfaces, port vectors, typed occurrence allocation | Component value invariants, detached occurrence identity and interface consistency, primitive mypy/Pyright contracts |
 | 2A — Scoped occurrence registration (implemented) | One-shot builder context, trusted primitive allocation, immediate-child registry | Fresh identities, exact interface correspondence, atomic failure, scope typing and independent builders |
-| 2B–2D — Local block construction | Explicit nets and opens, namespace and ownership checks, export bindings, validated immutable interface reconstruction and finalized blocks containing primitives | Complete local assignment, rejection of foreign and forged handles, repeated instantiation of a divider |
+| 2B — Local wiring (implemented) | Immutable named nets, disjoint terminal assignments, explicit opens, scope-checked export bindings | Local net membership, atomic rejection, independent net identities, distinct exports and wiring typing contracts |
+| 2C–2D — Local block construction | Validated immutable interface reconstruction and finalized blocks containing primitives | Complete local assignment, reusable divider and repeated instantiation |
 | 3 — Hierarchical composition | Scoped descendant addresses, fresh materialization of child blocks from finalized declarations, equivalence-preserving aliases, read-only inspection, finite containment | Cross-scope isolation, independent rebuilds, deep finite nesting, deliberate electrical feedback, cyclic expansion rejection, all runtime review regressions |
 | 4 — DSL conformance | Execute the complete reference-circuit and static fixture suites against the unified implementation | All runtime and required checker contracts, including independent connectivity expectations |
 | 5 — Consumer integration | Implement interpretations in response to concrete electronics experiments | Consumer-specific validation and independent electrical evidence |
@@ -73,9 +74,39 @@ releases the registration state while the returned occurrences remain
 inspectable. The implementation and verification are documented in the
 [milestone 2A plan](../docs/circuit-dsl-milestone-2a-plan.md#7-implementation-results).
 
+### Local wiring
+
+```python
+from circuit import BlockBuilder, ResistorSpec
+from dimensional import kOhm
+
+with BlockBuilder() as builder:
+    r1 = builder.instantiate("R1", ResistorSpec(10 * kOhm))
+    r2 = builder.instantiate("R2", r1.definition)
+
+    vin = builder.net("vin", r1.ports.a)
+    out = builder.net("out", r1.ports.b, r2.ports.a)
+    gnd = builder.net("gnd", r2.ports.b)
+
+    vin_export = builder.expose(vin)
+    out_export = builder.expose(out)
+    gnd_export = builder.expose(gnd)
+
+    assert out.endpoints == (r1.ports.b, r2.ports.a)
+```
+
+A `Net` retains its ordered tuple of terminal handles and an independent
+identity. A terminal can be assigned to one net or explicitly opened using
+`builder.no_connect(endpoint)`. An export is a fresh declaration-side
+`Port` bound to an existing local net. The builder rejects export handles
+as local wiring targets. Exiting the scope releases its assignment and
+binding records. The returned net and occurrence handles remain inspectable.
+Block finalization in 2C will preserve these relationships in a reusable
+definition.
+
 For the next phases, finalized topology should retain the validated child
 declaration rather than call a mutable custom definition again. Interface
 reconstruction must verify field-to-endpoint correspondence after invoking
 custom constructors. These boundaries address the review's reproduced
 counterexamples. The identity policy for repeated use of a single export
-handle remains a design choice for local export binding.
+handle remains a design choice for interface reconstruction.

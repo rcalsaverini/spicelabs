@@ -1,19 +1,24 @@
-"""Scoped construction and immediate-child registration."""
+"""Scoped construction, immediate-child registration and local wiring."""
 
 from __future__ import annotations
 
-from dataclasses import fields, is_dataclass
+from dataclasses import dataclass, fields, is_dataclass
 from types import TracebackType
 from typing import Literal, Self
 
 from ._core import (
+    Address,
     Allocation,
     Connectable,
     Definition,
     EndpointAllocation,
+    Net,
+    Port,
     Reified,
+    allocate_export,
+    allocate_net,
     capture_allocations,
-    validate_occurrence_name,
+    validate_local_name,
 )
 
 
@@ -67,6 +72,21 @@ def validate_allocation(name: str, candidate: object, allocations: list[Allocati
     return record
 
 
+@dataclass(frozen=True, slots=True)
+class NetRegistration:
+    net: Net
+    identity: object
+    endpoints: tuple[Port, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class ExportBinding:
+    port: Port
+    identity: object
+    address: Address
+    net: Net
+
+
 class BlockBuilder:
     """A one-shot context owning freshly registered immediate occurrences."""
 
@@ -76,6 +96,10 @@ class BlockBuilder:
         self._occurrences: dict[str, Allocation] = {}
         self._endpoints: dict[object, EndpointAllocation] = {}
         self._occurrence_identities: set[object] = set()
+        self._nets: dict[str, NetRegistration] = {}
+        # None denotes an explicitly open endpoint; an absent key is unassigned.
+        self._assignments: dict[object, Net | None] = {}
+        self._exports: dict[object, ExportBinding] = {}
 
     def __enter__(self) -> Self:
         if self._state != "created":
@@ -93,6 +117,9 @@ class BlockBuilder:
         self._occurrences.clear()
         self._endpoints.clear()
         self._occurrence_identities.clear()
+        self._nets.clear()
+        self._assignments.clear()
+        self._exports.clear()
         self._state = "closed"
 
     def _require_active(self) -> None:
@@ -106,7 +133,7 @@ class BlockBuilder:
         self._require_active()
         self._instantiating = True
         try:
-            validate_occurrence_name(name)
+            validate_local_name(name, "occurrence")
             if name in self._occurrences:
                 raise ValueError(f"Duplicate occurrence name {name!r}")
             try:
@@ -131,3 +158,71 @@ class BlockBuilder:
             return candidate
         finally:
             self._instantiating = False
+
+    def _available_endpoint(self, endpoint: object, operation: str) -> EndpointAllocation:
+        if not isinstance(endpoint, Port):
+            raise TypeError(f"{operation}: expected a Port endpoint")
+        identity: object = getattr(endpoint, "identity", None)
+        address: object = getattr(endpoint, "address", None)
+        record = self._endpoints.get(identity) if type(identity) is object else None
+        if (
+            record is None
+            or record.port is not endpoint
+            or type(address) is not tuple
+            or address != record.address
+        ):
+            raise ValueError(f"{operation}: endpoint {address!r} is not locally owned")
+        if identity in self._assignments:
+            assignment = self._assignments[identity]
+            status = "explicitly open" if assignment is None else f"assigned to {assignment.name!r}"
+            raise ValueError(f"{operation}: endpoint {record.address!r} is already {status}")
+        return record
+
+    def net(self, name: str, *endpoints: Port) -> Net:
+        """Declare a disjoint, nonempty junction of immediate local endpoints."""
+        self._require_active()
+        validate_local_name(name, "net")
+        if name in self._nets:
+            raise ValueError(f"Duplicate net name {name!r}")
+        if not endpoints:
+            raise ValueError(f"{name}: net must have at least one endpoint")
+
+        identities: set[object] = set()
+        for endpoint in endpoints:
+            record = self._available_endpoint(endpoint, f"net {name!r}")
+            if record.identity in identities:
+                raise ValueError(f"{name}: repeated endpoint {record.address!r}")
+            identities.add(record.identity)
+
+        net = allocate_net(name, endpoints)
+        self._nets[name] = NetRegistration(net, net.identity, endpoints)
+        self._assignments.update((identity, net) for identity in identities)
+        return net
+
+    def no_connect(self, endpoint: Port) -> None:
+        """Mark an unassigned immediate local endpoint as intentionally open."""
+        self._require_active()
+        record = self._available_endpoint(endpoint, "no_connect")
+        self._assignments[record.identity] = None
+
+    def expose(self, net: Net) -> Port:
+        """Allocate a new declaration-side interface binding to a local net."""
+        self._require_active()
+        record = self._local_net(net)
+        port = allocate_export(record.net, len(self._exports))
+        self._exports[port.identity] = ExportBinding(port, port.identity, port.address, record.net)
+        return port
+
+    def _local_net(self, net: object) -> NetRegistration:
+        if not isinstance(net, Net):
+            raise TypeError("expose: expected a Net")
+        name: object = getattr(net, "name", None)
+        record = self._nets.get(name) if isinstance(name, str) else None
+        if (
+            record is None
+            or record.net is not net
+            or record.identity is not getattr(net, "identity", None)
+            or record.endpoints is not getattr(net, "endpoints", None)
+        ):
+            raise ValueError(f"expose: net {name!r} is not a valid local net")
+        return record

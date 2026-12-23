@@ -29,7 +29,7 @@ the fraction of domain logic implemented.
 |---|---|---|
 | 1 | Primitive specifications, interfaces and occurrences | Implemented and verified in PR #31 |
 | 2A | Builder lifecycle and trusted occurrence registration | Implemented; [verification results](circuit-dsl-milestone-2a-plan.md#7-implementation-results) |
-| 2B | Local nets, explicit opens and export bindings | Complete disjoint local terminal assignment and provenance validation |
+| 2B | Local nets, explicit opens and export bindings | Implemented; [verification results](#implementation-results-2b) |
 | 2C | Immutable block templates and interface reconstruction | A finalized block can be instantiated with fresh identities and preserved bindings |
 | 2D | Voltage-divider vertical slice | Independent local topology and scoped identity tests pass end to end |
 | 3 | Hierarchical composition | Finite hierarchy, aliases, inspection, cycle detection and snapshot regressions pass |
@@ -52,7 +52,7 @@ Maintain two gates while the DSL is incomplete.
    failures. It becomes a mandatory passing gate at milestone 4.
 
 Introduce explicit pytest markers for capability requirements, such as
-`requires_scope`, `requires_local_block`, `requires_hierarchy` and
+`requires_scope`, `requires_wiring`, `requires_local_block`, `requires_hierarchy` and
 `requires_full_dsl_typing`. Register them in the relevant pytest configurations
 and document the active implemented-contract selection. Each test's marker
 should describe the capability its assertions need, independently of whether
@@ -63,7 +63,7 @@ Unmarked primitive and harness tests remain mandatory.
 At the phase-one baseline run the proposed regression command below.
 
 ```sh
-uv run --locked pytest circuit/tests -m "not requires_scope and not requires_local_block and not requires_hierarchy and not requires_full_dsl_typing"
+uv run --locked pytest circuit/tests -m "not requires_scope and not requires_wiring and not requires_local_block and not requires_hierarchy and not requires_full_dsl_typing"
 ```
 
 This command becomes available after the markers have been implemented. The
@@ -316,6 +316,46 @@ and preserve net identity separately from its name.
   binding.
 - Positive and negative static fixtures exercise `net`, `no_connect` and
   `expose` with the intended argument and result types.
+
+### Implementation results (2B)
+
+The public `Net` value is immutable and identity-bearing. Local net and
+occurrence names occupy separate dictionaries and share the nonempty,
+dot-free local name convention. A net registration retains the exact net
+handle, its original identity and its original endpoint tuple. The builder
+validates the complete endpoint list against its immediate-child registry
+before publishing a junction. The per-endpoint assignment dictionary
+distinguishes a missing key (unassigned), a net (wired) and `None` (explicitly
+open). Repeated open declarations are rejected without changing state.
+
+Each declaration-side export is a fresh `Port` and the export registry
+retains its exact handle, original identity and address, and the target net.
+The temporary export address includes the local net name and allocation
+index. Finalization will remap export handles to public interface paths.
+The builder rejects foreign, detached, abandoned and forged handles,
+including handles with copied identities. Its scope exit clears all
+registration, assignment and export records.
+
+The capability marker `requires_wiring` selects the new independent runtime
+and typing contracts. Existing vector constructor tests using export
+handles and closed-builder operation tests now enter the implemented gate
+when they need only 2B. The build-dependent case retains
+`requires_local_block`. All prior assertions remain.
+
+Verification from the workspace root and the circuit package directory:
+
+| Gate | Result |
+|---|---|
+| Implemented contracts | 347 passed, 213 deselected |
+| Independent checker and harness contracts | 14 passed |
+| Ruff | Passed |
+| Full conformance | 347 passed, 213 failed (560 collected) |
+
+The remaining 213 failures comprise 171 missing `build` operations, 34
+missing `Block` imports, a broken barrier in the concurrent finalization
+integration test, three recursive-definition cycle rejection cases scheduled
+for milestone 3, and four full-DSL checker gates. All independent wiring
+contracts pass.
 
 ## 6. Phase 2C — Finalization and local block reification
 

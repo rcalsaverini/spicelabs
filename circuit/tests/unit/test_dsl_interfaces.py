@@ -137,7 +137,7 @@ class IntegerSubclass(int):
     pass
 
 
-@pytest.mark.requires_local_block
+@pytest.mark.requires_wiring
 @pytest.mark.parametrize(
     "width", [0, -1, True, False, 1.0, "1", None, IntegerSubclass(1)],
 )
@@ -149,7 +149,7 @@ def test_port_vector_width_must_be_a_positive_builtin_integer(width) -> None:
             vector_type(width=width, ports=(first,))
 
 
-@pytest.mark.requires_local_block
+@pytest.mark.requires_wiring
 @pytest.mark.parametrize("width,count", [(1, 0), (1, 2), (4, 3), (8, 7), (8, 9)])
 def test_vector_constructor_validates_cardinality(width, count) -> None:
     with c.BlockBuilder() as builder:
@@ -158,7 +158,7 @@ def test_vector_constructor_validates_cardinality(width, count) -> None:
             c.PortVector(width=width, ports=(first,) * count)
 
 
-@pytest.mark.requires_local_block
+@pytest.mark.requires_wiring
 def test_specialized_vector_constructor_cannot_bypass_runtime_cardinality() -> None:
     vector_type = c.PortVector[c.Port, Literal[8]]
     with c.BlockBuilder() as builder:
@@ -174,7 +174,7 @@ class TupleSubclass(tuple):
     pass
 
 
-@pytest.mark.requires_local_block
+@pytest.mark.requires_wiring
 @pytest.mark.parametrize(
     "make_container",
     [
