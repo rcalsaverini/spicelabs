@@ -28,6 +28,20 @@ wheel with `uv build --package dimensional`.
 
 ## Schematics
 
+Run the schematic command on a Python circuit file:
+
+```sh
+uv run spicelab-draw electronics/circuits/voltage_divider.py -o divider.svg
+uv run spicelab-draw my_circuit.py --object build_circuit --bundle -o sheets
+```
+
+The command executes the file as a module. It draws a top-level `circuit`
+containing a `Block` or `BlockInstance`, or the only public circuit object
+when there is no such `circuit`. Use `--object` to select a named object or
+a factory that can be called without arguments. By default, `my_circuit.py`
+writes `my_circuit.svg` beside the input. `--bundle` writes the root sheet,
+child sheets and link manifest to a new directory.
+
 Draw a materialized circuit as an SVG. Spicelab automatically places connected
 acyclic resistor and capacitor chains and branches, and can lay out collapsed
 blocks. Use explicit placements for supported primitives outside that subset.
