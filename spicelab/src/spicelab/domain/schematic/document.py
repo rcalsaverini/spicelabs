@@ -3,8 +3,8 @@
 from collections.abc import Mapping
 from dataclasses import InitVar, dataclass
 
-from .geometry import Direction, Placement, Point, WireSegment
-from .graph import BoundaryTerminal, OccurrencePath
+from .geometry import Bounds, Direction, Placement, Point, WireSegment
+from .graph import BoundaryTerminal, NetRef, OccurrencePath
 from .symbols import SymbolDefinition
 
 
@@ -29,6 +29,8 @@ class ExplicitLayout:
     wires: tuple[WireSegment, ...]
     junctions: frozenset[Point] = frozenset()
     clearance: int = 0
+    crossings: frozenset[Point] = frozenset()
+    label_obstacles: tuple[Bounds, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,6 +44,9 @@ class SheetGeometry:
     stubs: tuple[tuple[Point, str], ...]
     crossings: frozenset[Point] = frozenset()
     clearance: int = 0
+    label_obstacles: tuple[Bounds, ...] = ()
+    wire_nets: tuple[NetRef, ...] | None = None
+    search_expansions: int = 0
 
 
 _VALIDATED = object()
