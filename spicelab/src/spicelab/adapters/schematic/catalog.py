@@ -142,5 +142,6 @@ def _transistor(
             Anchor(("collector",), Point(3, -7), Direction.UP),
             Anchor(("emitter",), Point(3, 7), Direction.DOWN),
         ),
-        _labels(occurrence, definition.part or ""),
+        (GlyphText(Point(-4, -4), occurrence.path[-1]),)
+        + ((GlyphText(Point(-5, 5), definition.part),) if definition.part else ()),
     )
