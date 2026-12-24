@@ -365,3 +365,21 @@ directions only to satisfy ELK's input model. The layered engine returned 10,
 non-integer start, bend or end points. The probe did not establish that
 quantizing these routes would preserve connectivity. Keep the native layout
 profile for v0.1 and defer an ELK adapter.
+
+### Verified milestone revisions
+
+| Milestone | Base | Verified code | Workspace tests passed |
+|---|---|---|---:|
+| M0 | `929aa10` | `894e863` | 632 |
+| M1 | `894e863` | `ee8cc4a` | 641 |
+| M2 | `ee8cc4a` | `7e60e4a` | 649 |
+| M3 | `7e60e4a` | `35ba310` | 652 |
+| M4 | `35ba310` | `ec5a696` | 659 |
+| M5 | `ec5a696` | `14ea156` | 663 |
+| M6 | `14ea156` | `e81f3b0` | 668 |
+
+The final command was `uv run --locked pytest --strict-markers -q`. The final
+Spicelab source passed mypy 2.4.1 and Pyright 1.1.414. Spicelab and the benchmark
+passed Ruff 0.17.8. The repository-wide Ruff scan reported 145 diagnostics
+outside the changed paths. The final visual review covered the bridge and BJT
+root sheets, including crossing gaps and labels moved clear of nearby wires.
