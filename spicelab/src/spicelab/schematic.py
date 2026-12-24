@@ -1,6 +1,17 @@
 """Project materialized circuits into read-only schematic topology."""
 
 from circuit import Block, BlockInstance, Port, Reified
+from spicelab.adapters.schematic.catalog import resolve_symbol
+from spicelab.adapters.schematic.svg import render_svg, save_svg
+from spicelab.domain.schematic.document import (
+    BoundaryPlacement,
+    ExplicitLayout,
+    InvalidLayoutConstraintError,
+    SchematicDocument,
+    SchematicValidationError,
+    SheetGeometry,
+)
+from spicelab.domain.schematic.geometry import Direction, Placement, Point, Rotation, WireSegment
 from spicelab.domain.schematic.graph import (
     BoundaryTerminal,
     Endpoint,
@@ -8,11 +19,33 @@ from spicelab.domain.schematic.graph import (
     LocalNet,
     NetRef,
     Occurrence,
+    OccurrencePath,
     SchematicGraph,
     Sheet,
     SheetLink,
     TerminalRef,
 )
+from spicelab.domain.schematic.symbols import UnsupportedSymbolError
+from spicelab.domain.schematic.validation import validate_document
+
+__all__ = [
+    "BoundaryPlacement",
+    "Direction",
+    "ExplicitLayout",
+    "InvalidLayoutConstraintError",
+    "Placement",
+    "Point",
+    "Rotation",
+    "SchematicDocument",
+    "SchematicValidationError",
+    "UnsupportedSymbolError",
+    "WireSegment",
+    "build_document",
+    "project",
+    "render_svg",
+    "save_svg",
+    "validate_document",
+]
 
 
 def project[P](root: BlockInstance[P]) -> SchematicGraph:
@@ -85,3 +118,40 @@ def project[P](root: BlockInstance[P]) -> SchematicGraph:
         pending.extend(reversed(descendants))
 
     return SchematicGraph(tuple(sheets), tuple(links))
+
+
+def build_document(
+    graph: SchematicGraph, layout: ExplicitLayout, *, sheet: OccurrencePath | None = None
+) -> SchematicDocument:
+    """Place one sheet and validate its manually supplied orthogonal wiring."""
+    source = graph.root
+    if sheet is not None:
+        match = next((item for item in graph.sheets if item.path == sheet), None)
+        if match is None:
+            raise InvalidLayoutConstraintError(f"Unknown sheet {sheet!r}")
+        source = match
+    if layout.placements.keys() != {child.path for child in source.children}:
+        raise InvalidLayoutConstraintError("Placements must name each visible occurrence exactly")
+    if layout.boundary_positions.keys() != set(source.boundary):
+        raise InvalidLayoutConstraintError("Boundary placements must cover this sheet exactly")
+    try:
+        symbols = tuple(
+            resolve_symbol(child).place(layout.placements[child.path]) for child in source.children
+        )
+    except UnsupportedSymbolError:
+        raise
+    except ValueError as error:
+        raise InvalidLayoutConstraintError(str(error)) from error
+    return validate_document(
+        source,
+        SheetGeometry(
+            source.path,
+            symbols,
+            tuple((ref, layout.boundary_positions[ref]) for ref in source.boundary),
+            tuple(layout.wires),
+            frozenset(layout.junctions),
+            (),
+            (),
+            clearance=layout.clearance,
+        ),
+    )

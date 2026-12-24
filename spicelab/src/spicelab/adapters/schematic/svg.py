@@ -1,0 +1,79 @@
+"""Deterministic SVG rendering from validated schematic geometry."""
+
+from pathlib import Path
+from xml.etree.ElementTree import Element, SubElement, tostring
+
+from spicelab.domain.schematic.document import SchematicDocument
+from spicelab.domain.schematic.geometry import Direction, Point
+
+
+def render_svg(document: SchematicDocument) -> str:
+    if not isinstance(document, SchematicDocument):
+        raise TypeError("SVG rendering requires a validated schematic document")
+    geometry = document.geometry
+    svg = Element("svg", xmlns="http://www.w3.org/2000/svg", role="img")
+    SubElement(svg, "title").text = " / ".join(geometry.path)
+    background = SubElement(svg, "rect", fill="white")
+    drawing = SubElement(svg, "g", fill="none", stroke="#20252b", attrib={"stroke-width": "0.18"})
+    points = [Point(0, 0)]
+
+    def stroke(path: tuple[Point, ...]) -> None:
+        points.extend(path)
+        SubElement(drawing, "polyline", points=" ".join(f"{p.x},{p.y}" for p in path))
+
+    def circle(point: Point, radius: str, fill: str) -> None:
+        points.append(point)
+        SubElement(drawing, "circle", cx=str(point.x), cy=str(point.y), r=radius, fill=fill)
+
+    def label(point: Point, text: str) -> None:
+        # Reserve a full em per character on both sides and two units above/below.
+        width = len(text)
+        points.extend((Point(point.x - width, point.y - 2), Point(point.x + width, point.y + 2)))
+        node = SubElement(
+            drawing,
+            "text",
+            x=str(point.x),
+            y=str(point.y),
+            stroke="none",
+            fill="#20252b",
+            attrib={"font-family": "sans-serif", "font-size": "1", "text-anchor": "middle"},
+        )
+        node.text = text
+
+    for wire in geometry.wires:
+        stroke((wire.start, wire.end))
+    for symbol in geometry.symbols:
+        points.extend((symbol.body.minimum, symbol.body.maximum))
+        for path in symbol.strokes:
+            stroke(path)
+        for text in symbol.labels:
+            label(text.position, text.text)
+    for terminal, placement in geometry.boundary:
+        circle(placement.position, "0.28", "white")
+        label(
+            Point(
+                placement.position.x,
+                placement.position.y + (2 if placement.outward is Direction.UP else -1),
+            ),
+            "/".join(map(str, terminal.interface)),
+        )
+    for junction in sorted(geometry.junctions):
+        circle(junction, "0.32", "#20252b")
+    for opened in geometry.opens:
+        p = opened
+        stroke((Point(p.x - 1, p.y - 1), Point(p.x + 1, p.y + 1)))
+        stroke((Point(p.x + 1, p.y - 1), Point(p.x - 1, p.y + 1)))
+    for end, name in geometry.stubs:
+        label(Point(end.x, end.y - 1), name)
+    left, right = min(p.x for p in points) - 2, max(p.x for p in points) + 2
+    top, bottom = min(p.y for p in points) - 2, max(p.y for p in points) + 2
+    svg.set("viewBox", f"{left} {top} {right - left} {bottom - top}")
+    background.attrib.update(
+        {"x": str(left), "y": str(top), "width": str(right - left), "height": str(bottom - top)}
+    )
+    return tostring(svg, encoding="unicode") + "\n"
+
+
+def save_svg(document: SchematicDocument, path: str | Path) -> None:
+    """Save one validated sheet as a standalone SVG."""
+    Path(path).write_text(render_svg(document), encoding="utf-8", newline="")

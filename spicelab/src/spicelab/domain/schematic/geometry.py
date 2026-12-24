@@ -67,3 +67,28 @@ class Placement:
     def _offset(self, point: Point) -> Point:
         x, y = (-point.x if self.reflected else point.x), point.y
         return (Point(x, y), Point(-y, x), Point(-x, -y), Point(y, -x))[self.rotation]
+
+
+@dataclass(frozen=True, slots=True)
+class WireSegment:
+    start: Point
+    end: Point
+
+    def __post_init__(self) -> None:
+        if (self.start.x == self.end.x) == (self.start.y == self.end.y):
+            raise ValueError("A wire segment must be nonzero and orthogonal")
+
+    @property
+    def bounds(self) -> Bounds:
+        return Bounds(
+            Point(min(self.start.x, self.end.x), min(self.start.y, self.end.y)),
+            Point(max(self.start.x, self.end.x), max(self.start.y, self.end.y)),
+        )
+
+
+def intersection(a: Bounds, b: Bounds) -> Bounds | None:
+    left, right = max(a.minimum.x, b.minimum.x), min(a.maximum.x, b.maximum.x)
+    top, bottom = max(a.minimum.y, b.minimum.y), min(a.maximum.y, b.maximum.y)
+    if left <= right and top <= bottom:
+        return Bounds(Point(left, top), Point(right, bottom))
+    return None
