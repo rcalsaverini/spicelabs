@@ -299,3 +299,15 @@ The plan assumes SVG first, integer grid, strict symbol support, no implicit gro
   two-terminal nodes and does not establish electrical equivalence for ELK.
 - Pass the locked suite, mypy, Pyright and Spicelab Ruff. Include a rendered
   reference example in the visual review.
+
+### M5 definition of done
+
+- Render a collapsed root by default or one validated sheet for each composite
+  occurrence. Preserve exact interface paths, alias links and parent opens.
+- Require explicit sheet selection when saving one SVG from a multi-sheet
+  result. Publish a staged bundle with deterministic filenames and an
+  occurrence-path manifest. An output error leaves the destination absent.
+- Verify repeated dividers, distinct aliased paths, a deep finite tree and a
+  sheet budget failure. Check names containing path separators and XML
+  characters. Visually inspect a root sheet and a descendant sheet.
+- Pass the full locked suite, mypy, Pyright and Spicelab Ruff.
