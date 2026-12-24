@@ -218,3 +218,16 @@ For each milestone append a record with baseline and final commit, approved devi
 ## 11. Decisions requiring approval
 
 The plan assumes SVG first, integer grid, strict symbol support, no implicit ground, explicit placement before automatic layout, sheet-per-occurrence hierarchy, and a limited automatic subset. It also assumes the existing public circuit inspection is sufficient; M0 must verify this. If a new public inspection contract is required, propose the smallest upstream change separately. Do not add presentation metadata to the circuit model merely for renderer convenience. External library selection, exact module layout and performance targets remain open until evidence is collected.
+
+### M0 definition of done
+
+- The public `project` accepts materialized blocks with literal or dynamic
+  interfaces and uses the public circuit inspection API.
+- The projection preserves occurrence paths, local net membership, explicit
+  opens, ordered public bindings and links between parent and child sheets.
+  Independent projections with the same addresses have distinct references.
+- An independent connectivity oracle checks real block fixtures, including
+  aliasing, opens, singleton nets and repeated instances. The variable-width
+  tap fixture and the cascade of composite dividers exercise separate contracts.
+- Deep finite hierarchy projects iteratively. The source is unchanged, both
+  type checkers pass, and the full locked workspace suite passes.
