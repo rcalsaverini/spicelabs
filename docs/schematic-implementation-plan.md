@@ -281,3 +281,21 @@ The plan assumes SVG first, integer grid, strict symbol support, no implicit gro
 
   [Graphviz routing](https://graphviz.org/docs/attrs/splines/) ·
   [libavoid](https://www.adaptagrams.org/documentation/libavoid)
+
+### M4 definition of done
+
+- Provide `draw` for connected acyclic two-terminal passive circuits. Recognize
+  chains and branches from net incidence, with public boundary paths choosing
+  a traversal start where possible. Respect fixed positions and orientations.
+- Route and validate every result. Retry with wider spacing after a bounded
+  routing failure. Report unsupported topology with a stage and occurrence.
+- Demonstrate the divider, tapped chains up to width 32, RC low-pass, one
+  passive branch and explicit rejection of a cyclic passive graph.
+- Compare with ELK 0.11.0, installed as elkjs outside the workspace under
+  EPL-2.0. The layered and generic stress algorithms preserved specified port
+  offsets and repeated node positions for two chains and one branch. Layered
+  returned integer positions on the probe. Stress returned fractions.
+  Keep native placement for the limited profile. The experiment used synthetic
+  two-terminal nodes and does not establish electrical equivalence for ELK.
+- Pass the locked suite, mypy, Pyright and Spicelab Ruff. Include a rendered
+  reference example in the visual review.
