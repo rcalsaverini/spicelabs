@@ -5,6 +5,7 @@
 - **[`dimensional/`](dimensional/README.md)** — independent typed physical quantities and SI dimensional algebra.
 - **[`circuit/`](circuit/README.md)** — typed, backend-independent circuit declaration DSL ([spec](docs/circuit-dsl-spec-v0.1.md)).
 - **[`schematic/`](schematic/README.md)** — standalone schematic geometry, layout, validation, and rendering library (`spicelab_schematic`).
+- **[`simulation/`](simulation/README.md)** — typed circuit simulation with ngspice.
 - **[`spicelab/`](spicelab/README.md)** — ports-and-adapters library (`spicelab`). It does not embed your circuits.
 - **[`electronics/`](electronics/README.md)** — models, reusable blocks, experiments (runnable scripts), and tests.
 
@@ -78,3 +79,13 @@ occurrence on its own sheet. A multi-sheet result requires
 `save(path, sheet=(...))` for one sheet, or `save_bundle(directory)` for every
 sheet and the manifest. See the [specification](docs/schematic-spec-v0.1.md) and
 [implementation and verification record](docs/schematic-implementation-plan.md).
+
+## Simulation
+
+The [simulation library](simulation/README.md) compiles a materialized circuit
+and an explicit test bench into an ngspice deck. From the workspace root,
+run the passive reference experiment with ngspice installed:
+
+```sh
+uv run --locked python electronics/experiments/passive_simulation.py
+```

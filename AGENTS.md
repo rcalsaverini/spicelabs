@@ -53,6 +53,9 @@ local branches and previously inspected files as potentially stale.
 - `schematic/` is the independent schematic library (`spicelab-schematic`).
   It consumes `circuit` and owns projection, drawing primitives, layout,
   validation, and rendering. Spicelab consumes it and owns `spicelab-draw`.
+- `simulation/` is the independent simulation library (`spicelab-simulation`).
+  It consumes `circuit` and `dimensional` and owns test benches, netlist
+  compilation, backend adapters, and typed results.
 - `spicelab/` is the reusable library and CLI. `electronics/` owns the
   circuits, component models, experiments, and electrical tests.
 - Keep `spicelab/domain/` independent of I/O and vendor libraries.

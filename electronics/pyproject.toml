@@ -8,6 +8,7 @@ dependencies = [
     "circuit",
     "dimensional",
     "spicelab",
+    "spicelab-simulation",
     "hypothesis>=6.0",
 ]
 
