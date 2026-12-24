@@ -1,9 +1,11 @@
 """Project materialized circuits into read-only schematic topology."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from enum import Enum
 from pathlib import Path
 
 from circuit import Block, BlockInstance, Port, Reified
+from spicelab.adapters.schematic.bundle import save_bundle
 from spicelab.adapters.schematic.catalog import resolve_symbol
 from spicelab.adapters.schematic.svg import render_svg, save_svg
 from spicelab.app.schematic_placement import LayoutConstraints
@@ -38,6 +40,7 @@ __all__ = [
     "BoundaryPlacement",
     "Direction",
     "ExplicitLayout",
+    "HierarchyMode",
     "InvalidLayoutConstraintError",
     "LayoutConstraints",
     "LayoutFailure",
@@ -202,29 +205,99 @@ def place(sheet: Sheet, constraints: LayoutConstraints, *, spacing: int = 20) ->
     )
 
 
+class HierarchyMode(Enum):
+    ROOT_ONLY = "root-only"
+    SHEETS = "sheets"
+
+
 @dataclass(frozen=True, slots=True)
 class SchematicResult:
-    document: SchematicDocument
+    documents: tuple[SchematicDocument, ...]
+    links: tuple[SheetLink, ...] = ()
+
+    @property
+    def document(self) -> SchematicDocument:
+        return self._select(None)
 
     @property
     def svg(self) -> str:
-        return render_svg(self.document)
+        return self.render()
 
-    def save(self, path: str | Path) -> None:
-        save_svg(self.document, path)
+    def render(self, *, sheet: OccurrencePath | None = None) -> str:
+        return render_svg(self._select(sheet))
+
+    def save(self, path: str | Path, *, sheet: OccurrencePath | None = None) -> None:
+        save_svg(self._select(sheet), path)
+
+    def save_bundle(self, directory: str | Path) -> None:
+        save_bundle(self.documents, self.links, directory)
+
+    def _select(self, sheet: OccurrencePath | None) -> SchematicDocument:
+        if sheet is None:
+            if len(self.documents) != 1:
+                raise InvalidLayoutConstraintError("Select a sheet or save the complete bundle")
+            return self.documents[0]
+        for document in self.documents:
+            if document.geometry.path == sheet:
+                return document
+        raise InvalidLayoutConstraintError(f"Unknown sheet {sheet!r}")
 
 
 def draw[P](
-    root: BlockInstance[P], *, constraints: LayoutConstraints | None = None
+    root: BlockInstance[P],
+    *,
+    constraints: LayoutConstraints | None = None,
+    hierarchy: HierarchyMode = HierarchyMode.ROOT_ONLY,
+    max_sheets: int | None = None,
 ) -> SchematicResult:
-    """Project, place and route the root sheet of a materialized circuit."""
+    """Project, place and route the requested sheets of a materialized circuit."""
     graph = project(root)
     options = constraints if constraints is not None else LayoutConstraints()
-    first = place(graph.root, options)
+    if not isinstance(hierarchy, HierarchyMode):
+        raise InvalidLayoutConstraintError("Unknown hierarchy mode")
+    sheets = graph.sheets if hierarchy is HierarchyMode.SHEETS else (graph.root,)
+    if max_sheets is not None:
+        if type(max_sheets) is not int or max_sheets < 1:
+            raise InvalidLayoutConstraintError("Sheet budget must be a positive integer")
+        if len(sheets) > max_sheets:
+            raise LayoutFailure(
+                "hierarchy", graph.root.path, "sheet budget exceeded", exhausted=True
+            )
+    paths = {child.path for sheet in sheets for child in sheet.children}
+    boundary_keys = {(ref.occurrence, ref.interface) for sheet in sheets for ref in sheet.boundary}
+    if not options.placements.keys() <= paths:
+        raise InvalidLayoutConstraintError("unknown occurrence in layout placements")
+    if not options.boundary_positions.keys() <= boundary_keys:
+        raise InvalidLayoutConstraintError("Unknown boundary in layout placements")
+    documents = []
+    for sheet in sheets:
+        scoped = replace(
+            options,
+            placements={
+                child.path: options.placements[child.path]
+                for child in sheet.children
+                if child.path in options.placements
+            },
+            boundary_positions={
+                key: value
+                for key, value in options.boundary_positions.items()
+                if key[0] == sheet.path
+            },
+        )
+        documents.append(_draw_sheet(graph, sheet, scoped))
+    return SchematicResult(
+        tuple(documents), graph.links if hierarchy is HierarchyMode.SHEETS else ()
+    )
+
+
+def _draw_sheet(
+    graph: SchematicGraph, sheet: Sheet, options: LayoutConstraints
+) -> SchematicDocument:
+    first = place(sheet, options)
     try:
-        return SchematicResult(route(graph, first, config=options.routing))
+        return route(graph, first, config=options.routing, sheet=sheet.path)
     except LayoutFailure as failure:
-        if not failure.exhausted or len(options.placements) == len(graph.root.children):
+        if not failure.exhausted or len(options.placements) == len(sheet.children):
             raise
-        retry = place(graph.root, options, spacing=28)
-        return SchematicResult(route(graph, retry, config=options.routing))
+        retry = place(sheet, options, spacing=28)
+        return route(graph, retry, config=options.routing, sheet=sheet.path)

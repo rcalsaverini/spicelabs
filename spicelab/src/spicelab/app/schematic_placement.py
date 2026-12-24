@@ -17,7 +17,13 @@ from spicelab.domain.schematic.document import (
     InvalidLayoutConstraintError,
 )
 from spicelab.domain.schematic.geometry import Direction, Placement, Point, Rotation
-from spicelab.domain.schematic.graph import BoundaryTerminal, OccurrencePath, Sheet, TerminalRef
+from spicelab.domain.schematic.graph import (
+    BoundaryTerminal,
+    InterfacePath,
+    OccurrencePath,
+    Sheet,
+    TerminalRef,
+)
 from spicelab.domain.schematic.routing import LayoutFailure, RoutingConfig
 from spicelab.domain.schematic.symbols import SymbolDefinition
 
@@ -33,7 +39,9 @@ _PASSIVE = (
 @dataclass(frozen=True, slots=True)
 class LayoutConstraints:
     placements: Mapping[OccurrencePath, Point | Placement] = field(default_factory=dict)
-    boundary_positions: Mapping[BoundaryTerminal, BoundaryPlacement] = field(default_factory=dict)
+    boundary_positions: Mapping[tuple[OccurrencePath, InterfacePath], BoundaryPlacement] = field(
+        default_factory=dict
+    )
     clearance: int = 0
     routing: RoutingConfig = RoutingConfig()
 
@@ -49,15 +57,41 @@ def place(
     paths = {child.path for child in sheet.children}
     if not constraints.placements.keys() <= paths:
         raise InvalidLayoutConstraintError(f"{sheet.path!r}: unknown occurrence placement")
-    if not constraints.boundary_positions.keys() <= set(sheet.boundary):
+    boundary_paths = {(ref.occurrence, ref.interface): ref for ref in sheet.boundary}
+    if not constraints.boundary_positions.keys() <= boundary_paths.keys():
         raise InvalidLayoutConstraintError(f"{sheet.path!r}: unknown boundary placement")
     fixed = {
         path: value if isinstance(value, Placement) else Placement(value)
         for path, value in constraints.placements.items()
     }
-    placements = _passive_tree(sheet, spacing, fixed, symbols) if fixed.keys() != paths else fixed
-    boundaries = _place_boundaries(sheet, placements, constraints.boundary_positions, symbols)
+    if fixed.keys() == paths:
+        placements = fixed
+    elif any(child.composite for child in sheet.children):
+        placements = _place_blocks(sheet, spacing, fixed, symbols)
+    else:
+        placements = _passive_tree(sheet, spacing, fixed, symbols)
+    boundary_positions = {
+        boundary_paths[key]: value for key, value in constraints.boundary_positions.items()
+    }
+    boundaries = _place_boundaries(sheet, placements, boundary_positions, symbols)
     return ExplicitLayout(placements, boundaries, (), clearance=constraints.clearance)
+
+
+def _place_blocks(
+    sheet: Sheet,
+    spacing: int,
+    fixed: Mapping[OccurrencePath, Placement],
+    symbols: Mapping[OccurrencePath, SymbolDefinition],
+) -> dict[OccurrencePath, Placement]:
+    placements = dict(fixed)
+    right = 0
+    for child in sheet.children:
+        symbol = symbols[child.path]
+        if child.path not in fixed:
+            placements[child.path] = Placement(Point(right - symbol.body.minimum.x, 0))
+        position = placements[child.path]
+        right = max(right, position.bounds(symbol.body).maximum.x) + spacing
+    return placements
 
 
 def _passive_tree(

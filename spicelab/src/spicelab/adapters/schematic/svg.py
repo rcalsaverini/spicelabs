@@ -74,9 +74,16 @@ def render_svg(document: SchematicDocument) -> str:
     for junction in sorted(geometry.junctions):
         circle(junction, "0.32", "#20252b")
     for opened in geometry.opens:
-        p = opened
-        stroke((Point(p.x - 1, p.y - 1), Point(p.x + 1, p.y + 1)))
-        stroke((Point(p.x + 1, p.y - 1), Point(p.x - 1, p.y + 1)))
+        points.append(opened)
+        for direction in (-1, 1):
+            SubElement(
+                drawing,
+                "line",
+                x1=str(opened.x - 0.55),
+                y1=str(opened.y - direction * 0.55),
+                x2=str(opened.x + 0.55),
+                y2=str(opened.y + direction * 0.55),
+            )
     for end, name in geometry.stubs:
         label(Point(end.x, end.y - 1), name)
     left, right = min(p.x for p in points) - 2, max(p.x for p in points) + 2

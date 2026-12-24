@@ -31,20 +31,28 @@ def _rectangle(left: int, top: int, right: int, bottom: int) -> tuple[Point, ...
 
 def _block_symbol(occurrence: Occurrence) -> SymbolDefinition:
     names = tuple("/".join(map(str, terminal.interface)) for terminal in occurrence.terminals)
-    right = max(4, 2 * max(map(len, names), default=0))
-    bottom = max(3, 3 * len(names))
+    right = max(8, 4 * max(map(len, names), default=0) + 2)
+    bottom = max(3, 3 * ((len(names) + 1) // 2))
     anchors = tuple(
-        Anchor(terminal.interface, Point(-1, 2 + i * 3), Direction.LEFT)
+        Anchor(
+            terminal.interface,
+            Point(right + 1 if i % 2 else -1, 2 + (i // 2) * 3),
+            Direction.RIGHT if i % 2 else Direction.LEFT,
+        )
         for i, terminal in enumerate(occurrence.terminals)
     )
     return SymbolDefinition(
         Bounds(Point(0, 0), Point(right, bottom)),
         (_rectangle(0, 0, right, bottom),)
-        + tuple(_stroke((-1, anchor.position.y), (0, anchor.position.y)) for anchor in anchors),
-        anchors,
-        (GlyphText(Point(0, -1), occurrence.path[-1]),)
         + tuple(
-            GlyphText(Point(1, anchor.position.y), name) for anchor, name in zip(anchors, names)
+            (anchor.position, Point(right if i % 2 else 0, anchor.position.y))
+            for i, anchor in enumerate(anchors)
+        ),
+        anchors,
+        (GlyphText(Point(right // 2, -1), occurrence.path[-1]),)
+        + tuple(
+            GlyphText(Point(3 * right // 4 if i % 2 else right // 4, anchor.position.y), name)
+            for i, (anchor, name) in enumerate(zip(anchors, names))
         ),
     )
 
