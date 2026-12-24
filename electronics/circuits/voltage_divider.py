@@ -63,12 +63,14 @@ def check_circuit(instance: BlockInstance[DividerPorts]) -> None:
     assert not instance.opens
 
 
-def main() -> None:
-    divider = voltage_divider(ResistorSpec(10 * kOhm))
-    assert_type(divider, Block[DividerPorts])
+circuit = voltage_divider(ResistorSpec(10 * kOhm))
 
-    first = divider.instantiate("VD")
-    second = divider.instantiate("VD")
+
+def main() -> None:
+    assert_type(circuit, Block[DividerPorts])
+
+    first = circuit.instantiate("VD")
+    second = circuit.instantiate("VD")
     check_circuit(first)
     check_circuit(second)
     assert first.identity != second.identity
