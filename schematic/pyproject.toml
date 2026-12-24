@@ -2,6 +2,7 @@
 name = "spicelab-schematic"
 version = "0.1.0"
 description = "Typed schematic layout and SVG rendering for the circuit DSL"
+readme = "README.md"
 requires-python = ">=3.14"
 dependencies = ["circuit>=0.1.0,<0.2"]
 

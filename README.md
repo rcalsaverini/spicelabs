@@ -2,11 +2,11 @@
 
 [uv](https://docs.astral.sh/uv/) workspace:
 
-- **`dimensional/`** — independent typed physical quantities and SI dimensional algebra.
-- **`circuit/`** — typed, backend-independent circuit declaration DSL ([spec](docs/circuit-dsl-spec-v0.1.md)).
-- **`schematic/`** — standalone schematic geometry, layout, validation, and rendering library (`spicelab_schematic`).
-- **`spicelab/`** — ports-and-adapters library (`spicelab`). It does not embed your circuits.
-- **`electronics/`** — models, reusable blocks, experiments (runnable scripts), and tests.
+- **[`dimensional/`](dimensional/README.md)** — independent typed physical quantities and SI dimensional algebra.
+- **[`circuit/`](circuit/README.md)** — typed, backend-independent circuit declaration DSL ([spec](docs/circuit-dsl-spec-v0.1.md)).
+- **[`schematic/`](schematic/README.md)** — standalone schematic geometry, layout, validation, and rendering library (`spicelab_schematic`).
+- **[`spicelab/`](spicelab/README.md)** — ports-and-adapters library (`spicelab`). It does not embed your circuits.
+- **[`electronics/`](electronics/README.md)** — models, reusable blocks, experiments (runnable scripts), and tests.
 
 ## Physical quantities
 
