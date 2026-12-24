@@ -231,3 +231,21 @@ The plan assumes SVG first, integer grid, strict symbol support, no implicit gro
   tap fixture and the cascade of composite dividers exercise separate contracts.
 - Deep finite hierarchy projects iteratively. The source is unchanged, both
   type checkers pass, and the full locked workspace suite passes.
+
+### M1 definition of done
+
+- Resolve the resistor, nonpolarized and polarized capacitors, diode, and both
+  BJT polarities from materialized definitions. Generate child block symbols
+  with one anchor per public path. Report unsupported definitions with paths.
+- Validate the anchor bijection and apply quarter turns to positions and
+  outward directions. Text stays upright and reflection requires opt-in.
+  Numeric labels use the round-trippable decimal representation of the stored
+  value and its SI unit, with no engineering-prefix rounding.
+- Compare native geometry with Schemdraw 0.23 (MIT) using Python 3.14.10.
+  The isolated probe produced labeled SVG and exposed anchors for the IEC
+  resistor, capacitor, diode and both BJT polarities. A quarter turn produced
+  floating-point anchor coordinates, and mapping terminal names, units and
+  lead directions would require adapter logic. The initial profile uses
+  native integer geometry. Schemdraw remains outside the workspace lockfile.
+- Pass the locked workspace suite, both type checkers on schematic source and
+  Ruff on Spicelab. Visual checks continue with the M2 SVG slice.
