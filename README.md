@@ -25,3 +25,37 @@ current = ohms_law(10 * kOhm, 5 * V)
 
 Run the workspace tests with `uv run pytest`. Build the independent dimensional
 wheel with `uv build --package dimensional`.
+
+## Schematics
+
+Draw a materialized circuit as an SVG. Spicelab automatically places connected
+acyclic resistor and capacitor chains and branches, and can lay out collapsed
+blocks. Use explicit placements for supported primitives outside that subset.
+
+```python
+from circuits.voltage_divider import voltage_divider
+from dimensional import kOhm
+from circuit import ResistorSpec
+from spicelab.schematic import draw
+
+divider = voltage_divider(ResistorSpec(10 * kOhm)).instantiate("VD")
+draw(divider).save("divider.svg")
+```
+
+The symbol catalog covers resistors, ceramic, film and bipolar electrolytic
+capacitors, polarized electrolytic capacitors, diodes, NPN and PNP transistors
+and collapsed blocks. Values use the stored nominal magnitude and SI unit.
+Automatic routing is bounded. A `LayoutFailure` carries its stage, occurrence
+path and search exhaustion flag. `UnsupportedSymbolError` identifies components
+outside the catalog. Invalid constraints and invalid geometry have distinct
+errors.
+
+Use `LayoutConstraints(placements={...})` to supply positions or orientations
+keyed by occurrence tuples. For manual wiring, use `project`, `ExplicitLayout`,
+`build_document` and `save_svg`. `route` can fill in wires for a fixed layout.
+
+Use `draw(instance, hierarchy=HierarchyMode.SHEETS)` to draw each composite
+occurrence on its own sheet. A multi-sheet result requires
+`save(path, sheet=(...))` for one sheet, or `save_bundle(directory)` for every
+sheet and the manifest. See the [specification](docs/schematic-spec-v0.1.md) and
+[implementation and verification record](docs/schematic-implementation-plan.md).

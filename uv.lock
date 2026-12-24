@@ -482,11 +482,15 @@ name = "spicelab"
 version = "0.1.0"
 source = { editable = "spicelab" }
 dependencies = [
+    { name = "circuit" },
     { name = "dimensional" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "dimensional", editable = "dimensional" }]
+requires-dist = [
+    { name = "circuit", editable = "circuit" },
+    { name = "dimensional", editable = "dimensional" },
+]
 
 [[package]]
 name = "typing-extensions"
