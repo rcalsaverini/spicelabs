@@ -42,10 +42,10 @@ Do not use net, wire and electrical class interchangeably. An electrical class c
 
 ## 3. Context boundaries and public surface
 
-`circuit` owns topology, `dimensional` owns physical quantities, and `spicelab` owns schematic interpretation. Concrete examples belong in `electronics/`. Layout coordinates are graphical units, never physical lengths. The schematic domain MUST NOT import SVG, ELK, Schemdraw or KiCad types. Use cases coordinate projection, symbol resolution, layout, validation and rendering. External dependencies are adapters only where an actual substitution boundary exists.
+`circuit` owns topology, `dimensional` owns physical quantities, and `spicelab-schematic` owns schematic interpretation. `spicelab` owns the executable entry point. Concrete examples belong in `electronics/`. Layout coordinates are graphical units, never physical lengths. The schematic domain MUST NOT import SVG, ELK, Schemdraw or KiCad types. Use cases coordinate projection, symbol resolution, layout, validation and rendering. External dependencies are adapters only where an actual substitution boundary exists.
 
 ```python
-from spicelab.schematic import draw, LayoutConstraints, Point
+from spicelab_schematic import draw, LayoutConstraints, Point
 
 instance = divider.instantiate("VD")
 result = draw(instance, constraints=LayoutConstraints(

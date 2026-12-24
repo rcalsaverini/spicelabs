@@ -11,21 +11,21 @@ from circuit import (
     PolarizedElectrolyticCapacitorSpec,
     ResistorSpec,
 )
-from spicelab.domain.schematic.document import (
+from spicelab_schematic.domain.document import (
     BoundaryPlacement,
     ExplicitLayout,
     InvalidLayoutConstraintError,
 )
-from spicelab.domain.schematic.geometry import Bounds, Direction, Placement, Point, Rotation
-from spicelab.domain.schematic.graph import (
+from spicelab_schematic.domain.geometry import Bounds, Direction, Placement, Point, Rotation
+from spicelab_schematic.domain.graph import (
     BoundaryTerminal,
     InterfacePath,
     OccurrencePath,
     Sheet,
     TerminalRef,
 )
-from spicelab.domain.schematic.routing import LayoutFailure, RoutingConfig
-from spicelab.domain.schematic.symbols import SymbolDefinition
+from spicelab_schematic.domain.routing import LayoutFailure, RoutingConfig
+from spicelab_schematic.domain.symbols import SymbolDefinition
 
 _PASSIVE = (
     ResistorSpec,

@@ -2,8 +2,7 @@ from dataclasses import replace
 from xml.etree import ElementTree
 
 import pytest
-from spicelab.domain.schematic.geometry import Bounds
-from spicelab.schematic import (
+from spicelab_schematic import (
     BoundaryPlacement,
     Direction,
     ExplicitLayout,
@@ -19,6 +18,7 @@ from spicelab.schematic import (
     route,
     save_svg,
 )
+from spicelab_schematic.domain.geometry import Bounds
 from test_explicit_svg import divider as divider  # pytest fixture
 from test_explicit_svg import wire
 from test_projection import taps

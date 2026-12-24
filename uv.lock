@@ -13,6 +13,7 @@ members = [
     "electronics",
     "spice-sandbox",
     "spicelab",
+    "spicelab-schematic",
 ]
 
 [[package]]
@@ -484,13 +485,26 @@ source = { editable = "spicelab" }
 dependencies = [
     { name = "circuit" },
     { name = "dimensional" },
+    { name = "spicelab-schematic" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "circuit", editable = "circuit" },
     { name = "dimensional", editable = "dimensional" },
+    { name = "spicelab-schematic", editable = "schematic" },
 ]
+
+[[package]]
+name = "spicelab-schematic"
+version = "0.1.0"
+source = { editable = "schematic" }
+dependencies = [
+    { name = "circuit" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "circuit", editable = "circuit" }]
 
 [[package]]
 name = "typing-extensions"

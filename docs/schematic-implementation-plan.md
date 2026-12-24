@@ -23,28 +23,24 @@ The inspected `circuit/README.md` reports phases 1–4 implemented/verified, wit
 
 KiCad, PDF, flattened views and global optimization are follow-on projects, not release gates. M2 is the first useful output; do not delay it for general layout. M3 validation must also protect M2 manual output: implement its basic extractor in M2, then extend it in M3.
 
-### 1.1 Proposed module ownership
+### 1.1 Module ownership
 
 ```text
+schematic/src/spicelab_schematic/
+  __init__.py          # public API and drawing orchestration
+  domain/              # topology, geometry, routing, and validation
+  placement.py         # placement for the supported subset
+  adapters/            # symbol catalog, SVG rendering, and bundles
+schematic/tests/unit/  # drawing and geometry conformance
 spicelab/src/spicelab/
-  domain/schematic/
-    graph.py           # topology projection values
-    geometry.py        # grid, transforms, intersections
-    symbols.py         # symbol contracts and terminal mapping
-    document.py        # validated positioned sheets
-    validation.py      # independent geometry checks
-  app/schematic.py     # use cases and required backend contracts
-  adapters/schematic/
-    circuit_projection.py
-    svg.py
-    layout.py          # optional external backend translation
-  schematic.py         # public convenience API/composition root
-spicelab/tests/schematic/
-  unit/ integration/ typing/ fixtures/
-electronics/           # concrete example scripts and electrical fixtures
+  draw_cli.py          # executable entry point
+  schematic.py         # public compatibility imports
+electronics/           # concrete example circuits
 ```
 
-These paths are proposed, not a mandate to create every file immediately. Inspect existing package boundaries and adapt without weakening the constitution. Projection may be a pure domain service if direct dependence on the upstream circuit model is appropriate; do not create an interface merely to wrap a function. Keep generic algorithms separate from schematic policies. No database, DI framework, repository or aggregate is needed.
+The drawing library depends on `circuit`. The executable belongs to Spicelab,
+which consumes the drawing library. See the README for the command and the
+preferred Python import.
 
 ### 1.2 Common gates
 
@@ -337,7 +333,7 @@ The plan assumes SVG first, integer grid, strict symbol support, no implicit gro
 | §11, type contracts | Locked mypy and Pyright on source and consumer fixtures, exact literal/dynamic interface types and rejected invalid coordinates |
 
 The release corpus runs with Python 3.14.10 using
-`PYTHONPATH=circuit/tests/unit:spicelab/tests/schematic uv run --locked python docs/schematic_benchmark.py`.
+`PYTHONPATH=circuit/tests/unit:schematic/tests/unit uv run --locked python docs/schematic_benchmark.py`.
 Area is the sum of sheet extents of wire and body geometry in graphical grid
 units squared. Timings are single observations and carry no performance target.
 

@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from spicelab.domain.schematic.document import SchematicDocument
-from spicelab.domain.schematic.graph import SheetLink
+from spicelab_schematic.domain.document import SchematicDocument
+from spicelab_schematic.domain.graph import SheetLink
 
 from .svg import save_svg
 

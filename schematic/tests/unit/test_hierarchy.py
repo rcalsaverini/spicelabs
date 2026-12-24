@@ -3,8 +3,8 @@ from xml.etree import ElementTree
 
 import pytest
 from circuits.voltage_divider import voltage_divider
-from spicelab.adapters.schematic import bundle
-from spicelab.schematic import HierarchyMode, InvalidLayoutConstraintError, LayoutFailure, draw
+from spicelab_schematic import HierarchyMode, InvalidLayoutConstraintError, LayoutFailure, draw
+from spicelab_schematic.adapters import bundle
 
 from circuit import BlockBuilder, Port, ResistorSpec
 from dimensional import kOhm

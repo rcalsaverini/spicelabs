@@ -1,11 +1,11 @@
 from dataclasses import replace
 
 import pytest
-from spicelab.adapters.schematic.catalog import resolve_symbol
-from spicelab.domain.schematic.geometry import Direction, Placement, Point, Rotation
-from spicelab.domain.schematic.graph import Occurrence, TerminalRef
-from spicelab.domain.schematic.symbols import UnsupportedSymbolError
-from spicelab.schematic import project
+from spicelab_schematic import project
+from spicelab_schematic.adapters.catalog import resolve_symbol
+from spicelab_schematic.domain.geometry import Direction, Placement, Point, Rotation
+from spicelab_schematic.domain.graph import Occurrence, TerminalRef
+from spicelab_schematic.domain.symbols import UnsupportedSymbolError
 
 from circuit import (
     BlockBuilder,

@@ -2,7 +2,7 @@
 
 From the workspace root, run with the reference fixtures on the import path:
 
-    PYTHONPATH=circuit/tests/unit:spicelab/tests/schematic uv run --locked \
+    PYTHONPATH=circuit/tests/unit:schematic/tests/unit uv run --locked \
         python docs/schematic_benchmark.py
 """
 
@@ -11,7 +11,7 @@ from platform import python_version
 from time import perf_counter
 
 from reference_circuits import common_emitter, rc_lowpass, voltage_divider, wheatstone_bridge
-from spicelab.schematic import (
+from spicelab_schematic import (
     BoundaryPlacement,
     Direction,
     HierarchyMode,

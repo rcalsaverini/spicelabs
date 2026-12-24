@@ -1,14 +1,5 @@
 """Native graphical interpretations of the initial circuit component profile."""
 
-from spicelab.domain.schematic.geometry import Bounds, Direction, Point
-from spicelab.domain.schematic.graph import Occurrence
-from spicelab.domain.schematic.symbols import (
-    Anchor,
-    GlyphText,
-    SymbolDefinition,
-    UnsupportedSymbolError,
-)
-
 from circuit import (
     BipolarElectrolyticCapacitorSpec,
     CeramicCapacitorSpec,
@@ -18,6 +9,14 @@ from circuit import (
     PNPTransistorSpec,
     PolarizedElectrolyticCapacitorSpec,
     ResistorSpec,
+)
+from spicelab_schematic.domain.geometry import Bounds, Direction, Point
+from spicelab_schematic.domain.graph import Occurrence
+from spicelab_schematic.domain.symbols import (
+    Anchor,
+    GlyphText,
+    SymbolDefinition,
+    UnsupportedSymbolError,
 )
 
 
