@@ -249,3 +249,16 @@ The plan assumes SVG first, integer grid, strict symbol support, no implicit gro
   native integer geometry. Schemdraw remains outside the workspace lockfile.
 - Pass the locked workspace suite, both type checkers on schematic source and
   Ruff on Spicelab. Visual checks continue with the M2 SVG slice.
+
+### M2 definition of done
+
+- Build a standalone validated sheet from exact symbol placements, boundary
+  directions, orthogonal wires and explicit junctions. Reject foreign paths,
+  accidental contacts, bad attachments, omissions and stray wires.
+- Recover local net membership from coordinates. Use a visible open marker
+  and a distinct labeled singleton stub. The manual slice explicitly rejects
+  crossings between unrelated tracks until M3.
+- Render and save deterministic SVG. Exercise XML escaping, the viewBox,
+  rendering at normal scale and output I/O errors.
+- Hand place and wire the divider and a three-tap chain. Both type checkers,
+  Spicelab Ruff and the full locked test suite pass.
