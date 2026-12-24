@@ -1,8 +1,13 @@
 """Project materialized circuits into read-only schematic topology."""
 
+from dataclasses import dataclass
+from pathlib import Path
+
 from circuit import Block, BlockInstance, Port, Reified
 from spicelab.adapters.schematic.catalog import resolve_symbol
 from spicelab.adapters.schematic.svg import render_svg, save_svg
+from spicelab.app.schematic_placement import LayoutConstraints
+from spicelab.app.schematic_placement import place as place_sheet
 from spicelab.domain.schematic.document import (
     BoundaryPlacement,
     ExplicitLayout,
@@ -34,16 +39,20 @@ __all__ = [
     "Direction",
     "ExplicitLayout",
     "InvalidLayoutConstraintError",
+    "LayoutConstraints",
     "LayoutFailure",
     "RoutingConfig",
     "Placement",
     "Point",
     "Rotation",
     "SchematicDocument",
+    "SchematicResult",
     "SchematicValidationError",
     "UnsupportedSymbolError",
     "WireSegment",
     "build_document",
+    "draw",
+    "place",
     "project",
     "render_svg",
     "route",
@@ -181,3 +190,41 @@ def route(
     if geometry.wires or geometry.junctions or geometry.crossings:
         raise InvalidLayoutConstraintError("Automatic routing requires placements without wires")
     return validate_document(source, route_sheet(source, geometry, config))
+
+
+def place(sheet: Sheet, constraints: LayoutConstraints, *, spacing: int = 20) -> ExplicitLayout:
+    """Choose placements for the supported subset or honor explicit positions."""
+    return place_sheet(
+        sheet,
+        constraints,
+        {child.path: resolve_symbol(child) for child in sheet.children},
+        spacing=spacing,
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class SchematicResult:
+    document: SchematicDocument
+
+    @property
+    def svg(self) -> str:
+        return render_svg(self.document)
+
+    def save(self, path: str | Path) -> None:
+        save_svg(self.document, path)
+
+
+def draw[P](
+    root: BlockInstance[P], *, constraints: LayoutConstraints | None = None
+) -> SchematicResult:
+    """Project, place and route the root sheet of a materialized circuit."""
+    graph = project(root)
+    options = constraints if constraints is not None else LayoutConstraints()
+    first = place(graph.root, options)
+    try:
+        return SchematicResult(route(graph, first, config=options.routing))
+    except LayoutFailure as failure:
+        if not failure.exhausted or len(options.placements) == len(graph.root.children):
+            raise
+        retry = place(graph.root, options, spacing=28)
+        return SchematicResult(route(graph, retry, config=options.routing))
