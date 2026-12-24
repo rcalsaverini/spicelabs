@@ -2,6 +2,7 @@
 name = "spicelab"
 version = "0.1.0"
 description = "Ports-and-adapters SPICE simulation library"
+readme = "README.md"
 requires-python = ">=3.14"
 dependencies = ["circuit>=0.1.0,<0.2", "dimensional>=0.1.0,<0.2", "spicelab-schematic>=0.1.0,<0.2"]
 
