@@ -1,6 +1,7 @@
 # Spicelab Schematic Implementation Plan
 
-**Status:** Proposed; implementation not started  
+**Status:** Implementation and verification record for the v0.1 milestone stack
+
 **Companion:** [Schematic specification v0.1](schematic-spec-v0.1.md)  
 **Authority:** [Constitution](../CONSTITUTION.md), [Circuit DSL specification](circuit-dsl-spec-v0.1.md)
 
@@ -249,3 +250,136 @@ The plan assumes SVG first, integer grid, strict symbol support, no implicit gro
   native integer geometry. Schemdraw remains outside the workspace lockfile.
 - Pass the locked workspace suite, both type checkers on schematic source and
   Ruff on Spicelab. Visual checks continue with the M2 SVG slice.
+
+### M2 definition of done
+
+- Build a standalone validated sheet from exact symbol placements, boundary
+  directions, orthogonal wires and explicit junctions. Reject foreign paths,
+  accidental contacts, bad attachments, omissions and stray wires.
+- Recover local net membership from coordinates. Use a visible open marker
+  and a distinct labeled singleton stub. The manual slice explicitly rejects
+  crossings between unrelated tracks until M3.
+- Render and save deterministic SVG. Exercise XML escaping, the viewBox,
+  rendering at normal scale and output I/O errors.
+- Hand place and wire the divider and a three-tap chain. Both type checkers,
+  Spicelab Ruff and the full locked test suite pass.
+
+### M3 definition of done
+
+- Route fixed placements with bounded deterministic grid search, net-order
+  retries, bend and crossing costs, and separate budget diagnostics. Preserve
+  multi-terminal trees and singleton stubs.
+- Extract connectivity independently from segment coordinates. At a declared
+  crossing the two continuous axes remain separate after normalization.
+  Check both the junction convention and every local terminal partition.
+- Verify a fixed divider, a forced perpendicular crossing, mutation failures,
+  and budget exhaustion. Inspect crossing output and run the complete locked
+  suite, both checker gates on schematic source, and Spicelab Ruff.
+- Keep bounded grid routing for this profile. Graphviz orthogonal routing
+  documents a port limitation, and libavoid offers orthogonal hyperedges but
+  would add a C++ integration to this Python workspace. The dependency decision
+  is limited to the fixed-placement profile.
+
+  [Graphviz routing](https://graphviz.org/docs/attrs/splines/) ·
+  [libavoid](https://www.adaptagrams.org/documentation/libavoid)
+
+### M4 definition of done
+
+- Provide `draw` for connected acyclic two-terminal passive circuits. Recognize
+  chains and branches from net incidence, with public boundary paths choosing
+  a traversal start where possible. Respect fixed positions and orientations.
+- Route and validate every result. Retry with wider spacing after a bounded
+  routing failure. Report unsupported topology with a stage and occurrence.
+- Demonstrate the divider, tapped chains up to width 32, RC low-pass, one
+  passive branch and explicit rejection of a cyclic passive graph.
+- Compare with ELK 0.11.0, installed as elkjs outside the workspace under
+  EPL-2.0. The layered and generic stress algorithms preserved specified port
+  offsets and repeated node positions for two chains and one branch. Layered
+  returned integer positions on the probe. Stress returned fractions.
+  Keep native placement for the limited profile. The experiment used synthetic
+  two-terminal nodes and does not establish electrical equivalence for ELK.
+- Pass the locked suite, mypy, Pyright and Spicelab Ruff. Include a rendered
+  reference example in the visual review.
+
+### M5 definition of done
+
+- Render a collapsed root by default or one validated sheet for each composite
+  occurrence. Preserve exact interface paths, alias links and parent opens.
+- Require explicit sheet selection when saving one SVG from a multi-sheet
+  result. Publish a staged bundle with deterministic filenames and an
+  occurrence-path manifest. An output error leaves the destination absent.
+- Verify repeated dividers, distinct aliased paths, a deep finite tree and a
+  sheet budget failure. Check names containing path separators and XML
+  characters. Visually inspect a root sheet and a descendant sheet.
+- Pass the full locked suite, mypy, Pyright and Spicelab Ruff.
+
+### M6 definition of done
+
+- Document the public workflow, supported symbol and layout profiles,
+  diagnostic behavior, and reproducible commands.
+- Run the complete locked suite, type check schematic source and positive and
+  negative consumer fixtures with both checkers, and run Spicelab Ruff.
+- Verify path identity, local membership and independent electrical partition
+  extraction, geometric crossings and junction mutations, declared wire
+  provenance, hard label regions, output escaping and multi-sheet publication.
+- Record metrics for the release corpus and review representative SVGs. Keep
+  external general placement outside the required v0.1 runtime.
+
+### Release conformance
+
+| Specification area | Evidence |
+|---|---|
+| §§3–4, projection and identity | Divider membership fixture, repeated alias and open fixture with an independent adjacency oracle, positional tap paths, cross-projection rejection, deep containment |
+| §5, symbols and transforms | Catalog fixtures for all profiles, asymmetric BJT anchors in all orientations, unsupported definitions and nominal labels |
+| §§6–7, geometry and routing | Manual fixtures and geometry mutations, fixed-route fixtures, independently generated obstacle grids checked against unweighted BFS, routing failure and hard obstacle checks, wire provenance verified separately |
+| §8, hierarchy | Collapsed and occurrence sheet fixtures, aliases, explicit opens, exact links, deep hierarchy and sheet budget |
+| §§9–10, output and failures | Deterministic SVG parsing, visible output review, standalone save, I/O failure, staged bundle, path-safe manifest |
+| §11, type contracts | Locked mypy and Pyright on source and consumer fixtures, exact literal/dynamic interface types and rejected invalid coordinates |
+
+The release corpus runs with Python 3.14.10 using
+`PYTHONPATH=circuit/tests/unit:spicelab/tests/schematic uv run --locked python docs/schematic_benchmark.py`.
+Area is the sum of sheet extents of wire and body geometry in graphical grid
+units squared. Timings are single observations and carry no performance target.
+
+| Fixture | Sheets | Expansions | Crossings | Bends | Length | Area | ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Divider | 1 | 552 | 0 | 0 | 40 | 616 | 6.1 |
+| Taps 1 | 1 | 468 | 0 | 0 | 25 | 378 | 5.0 |
+| Taps 3 | 1 | 1404 | 0 | 0 | 73 | 938 | 15.4 |
+| Taps 8 | 1 | 3744 | 0 | 0 | 193 | 2338 | 53.6 |
+| Taps 32 | 1 | 14976 | 0 | 0 | 769 | 9058 | 455.2 |
+| RC | 1 | 556 | 0 | 0 | 40 | 616 | 5.7 |
+| Bridge | 3 | 29995 | 3 | 8 | 229 | 3041 | 867.0 |
+| BJT, fixed placements and boundaries | 2 | 49832 | 1 | 13 | 324 | 6336 | 645.9 |
+| Finite feedback | 3 | 12727 | 0 | 8 | 198 | 1648 | 128.3 |
+
+The inductor failed with an explicit unsupported-symbol diagnostic. The first
+BJT arrangement using automatic boundary positions exhausted its budget.
+The corpus uses explicit boundary directions and arrangement for that fixture.
+
+The general-layout probe used elkjs 0.11.0 and the actual root projections of
+the bridge, common-emitter amplifier and finite feedback fixture. It encoded
+each undirected net as an intermediate junction node and assigned edge
+directions only to satisfy ELK's input model. The layered engine returned 10,
+18 and 6 edge sections respectively. Their outputs had 16, 46 and 2
+non-integer start, bend or end points. The probe did not establish that
+quantizing these routes would preserve connectivity. Keep the native layout
+profile for v0.1 and defer an ELK adapter.
+
+### Verified milestone revisions
+
+| Milestone | Base | Verified code | Workspace tests passed |
+|---|---|---|---:|
+| M0 | `929aa10` | `894e863` | 632 |
+| M1 | `894e863` | `ee8cc4a` | 641 |
+| M2 | `ee8cc4a` | `7e60e4a` | 649 |
+| M3 | `7e60e4a` | `35ba310` | 652 |
+| M4 | `35ba310` | `ec5a696` | 659 |
+| M5 | `ec5a696` | `14ea156` | 663 |
+| M6 | `14ea156` | `e81f3b0` | 668 |
+
+The final command was `uv run --locked pytest --strict-markers -q`. The final
+Spicelab source passed mypy 2.4.1 and Pyright 1.1.414. Spicelab and the benchmark
+passed Ruff 0.17.8. The repository-wide Ruff scan reported 145 diagnostics
+outside the changed paths. The final visual review covered the bridge and BJT
+root sheets, including crossing gaps and labels moved clear of nearby wires.
