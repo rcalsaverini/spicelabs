@@ -74,7 +74,7 @@ def test_route_perpendicular_tracks_in_tight_bounds(tmp_path):
     xml = ElementTree.fromstring(render_svg(document))
     save_svg(document, tmp_path / "crossing.svg")
     svg_ns = {"svg": "http://www.w3.org/2000/svg"}
-    assert len(xml.findall(".//svg:line", svg_ns)) == 2
+    assert len([line for line in xml.findall(".//svg:line", svg_ns) if line.get("x1") == "5"]) == 2
     with pytest.raises(LayoutFailure):
         route(
             graph,

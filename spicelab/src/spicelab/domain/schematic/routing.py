@@ -7,8 +7,8 @@ from itertools import count, pairwise
 
 from .document import SheetGeometry
 from .geometry import Bounds, Direction, Point, WireSegment
-from .graph import Endpoint, Sheet
-from .validation import terminal_positions
+from .graph import Endpoint, NetRef, Sheet
+from .validation import lead_regions, terminal_positions, validate_placement
 
 
 class LayoutFailure(ValueError):
@@ -125,19 +125,16 @@ def _segments(path: list[Point]) -> list[WireSegment]:
 
 def route_sheet(sheet: Sheet, geometry: SheetGeometry, config: RoutingConfig) -> SheetGeometry:
     """Route the local nets of a fixed sheet, producing unvalidated geometry."""
+    validate_placement(sheet, geometry)
     positions = terminal_positions(sheet, geometry)
     if not positions:
         return geometry
-    if type(geometry.clearance) is not int or geometry.clearance < 0:
-        raise ValueError("Clearance must be a nonnegative integer")
     endpoints = {ref: point for point, (ref, _) in positions.items()}
     c = geometry.clearance
-    obstacles = tuple(
-        Bounds(
-            Point(b.minimum.x - c, b.minimum.y - c),
-            Point(b.maximum.x + c, b.maximum.y + c),
-        )
-        for b in (symbol.body for symbol in geometry.symbols)
+    obstacles = (
+        tuple(symbol.body.inflated(c) for symbol in geometry.symbols)
+        + tuple(lead for _, lead in lead_regions(geometry))
+        + geometry.label_obstacles
     )
     xs, ys = [p.x for p in positions], [p.y for p in positions]
     for area in obstacles:
@@ -147,16 +144,28 @@ def route_sheet(sheet: Sheet, geometry: SheetGeometry, config: RoutingConfig) ->
     bounds = config.bounds or Bounds(
         Point(min(xs) - m, min(ys) - m), Point(max(xs) + m, max(ys) + m)
     )
-    if any(not bounds.contains(point) for point in positions):
-        raise LayoutFailure("routing", sheet.path, "an anchor lies outside bounds", exhausted=False)
+    if any(not bounds.contains(point) for point in positions) or any(
+        not bounds.contains(symbol.body.minimum) or not bounds.contains(symbol.body.maximum)
+        for symbol in geometry.symbols
+    ):
+        raise LayoutFailure(
+            "routing", sheet.path, "a symbol or anchor lies outside bounds", exhausted=False
+        )
     budget = _SearchBudget(config.max_expansions)
-    nets = [tuple(endpoints[ref] for ref in net.endpoints) for net in sheet.nets]
-    orders = (nets, sorted(nets, key=lambda points: (-len(points), points)), nets[::-1])
+    nets = [(net.ref, tuple(endpoints[ref] for ref in net.endpoints)) for net in sheet.nets]
+    orders = (nets, sorted(nets, key=lambda item: (-len(item[1]), item[1])), nets[::-1])
     for ordered in orders:
         routed = _route_order(ordered, positions, bounds, obstacles, config, budget)
         if routed is not None:
             wires, junctions, crossings = routed
-            return replace(geometry, wires=tuple(wires), junctions=junctions, crossings=crossings)
+            return replace(
+                geometry,
+                wires=tuple(wire for wire, _ in wires),
+                junctions=junctions,
+                crossings=crossings,
+                wire_nets=tuple(net for _, net in wires),
+                search_expansions=config.max_expansions - budget.remaining,
+            )
         if not budget.remaining:
             break
     raise LayoutFailure(
@@ -169,18 +178,24 @@ def route_sheet(sheet: Sheet, geometry: SheetGeometry, config: RoutingConfig) ->
 
 
 def _route_order(
-    nets: list[tuple[Point, ...]],
+    nets: list[tuple[NetRef, tuple[Point, ...]]],
     positions: dict[Point, tuple[Endpoint, Point]],
     bounds: Bounds,
     obstacles: tuple[Bounds, ...],
     config: RoutingConfig,
     budget: _SearchBudget,
-) -> tuple[list[WireSegment], frozenset[Point], frozenset[Point]] | None:
+) -> tuple[list[tuple[WireSegment, NetRef]], frozenset[Point], frozenset[Point]] | None:
     reserved: _Track = {}
-    wires: list[WireSegment] = []
+    wires: list[tuple[WireSegment, NetRef]] = []
     junctions: set[Point] = set()
     crossings: set[Point] = set()
-    for terminals in nets:
+    for net, terminals in nets:
+        if len(terminals) == 2:
+            a, b = terminals
+            if positions[a][1] == b and positions[b][1] == a:
+                wires.append((WireSegment(a, b), net))
+                reserved[a], reserved[b] = {b}, {a}
+                continue
         tree: _Track = defaultdict(set)
         for anchor in terminals:
             outward = positions[anchor][1]
@@ -207,7 +222,7 @@ def _route_order(
             for a, b in pairwise(path):
                 tree[a].add(b)
                 tree[b].add(a)
-            wires.extend(_segments(path))
+            wires.extend((wire, net) for wire in _segments(path))
         for point, neighbors in tree.items():
             if len(neighbors) >= 3:
                 junctions.add(point)

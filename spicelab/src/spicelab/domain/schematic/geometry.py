@@ -23,6 +23,12 @@ class Bounds:
         if self.minimum.x > self.maximum.x or self.minimum.y > self.maximum.y:
             raise ValueError("Bounds must be ordered on both axes")
 
+    def inflated(self, amount: int) -> "Bounds":
+        return Bounds(
+            Point(self.minimum.x - amount, self.minimum.y - amount),
+            Point(self.maximum.x + amount, self.maximum.y + amount),
+        )
+
     def contains(self, point: Point) -> bool:
         return (
             self.minimum.x <= point.x <= self.maximum.x
@@ -52,6 +58,12 @@ class Placement:
     position: Point
     rotation: Rotation = Rotation.ZERO
     reflected: bool = False
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.position, Point) or not isinstance(self.rotation, Rotation):
+            raise TypeError("A placement requires a Point and a Rotation")
+        if type(self.reflected) is not bool:
+            raise TypeError("Placement reflection must be boolean")
 
     def point(self, point: Point) -> Point:
         offset = self._offset(point)
