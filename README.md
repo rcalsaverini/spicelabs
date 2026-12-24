@@ -1,9 +1,10 @@
 # SPICE sandbox
 
-Four-package [uv](https://docs.astral.sh/uv/) workspace:
+[uv](https://docs.astral.sh/uv/) workspace:
 
 - **`dimensional/`** — independent typed physical quantities and SI dimensional algebra.
 - **`circuit/`** — typed, backend-independent circuit declaration DSL ([spec](docs/circuit-dsl-spec-v0.1.md)).
+- **`schematic/`** — standalone schematic geometry, layout, validation, and rendering library (`spicelab_schematic`).
 - **`spicelab/`** — ports-and-adapters library (`spicelab`). It does not embed your circuits.
 - **`electronics/`** — models, reusable blocks, experiments (runnable scripts), and tests.
 
@@ -50,11 +51,15 @@ blocks. Use explicit placements for supported primitives outside that subset.
 from circuits.voltage_divider import voltage_divider
 from dimensional import kOhm
 from circuit import ResistorSpec
-from spicelab.schematic import draw
+from spicelab_schematic import draw
 
 divider = voltage_divider(ResistorSpec(10 * kOhm)).instantiate("VD")
 draw(divider).save("divider.svg")
 ```
+
+The drawing library can be used independently of Spicelab. The `spicelab-draw`
+entry point belongs to Spicelab, and `spicelab.schematic` re-exports the public
+drawing API for existing callers.
 
 The symbol catalog covers resistors, ceramic, film and bipolar electrolytic
 capacitors, polarized electrolytic capacitors, diodes, NPN and PNP transistors

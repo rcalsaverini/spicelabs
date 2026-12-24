@@ -53,3 +53,12 @@ def test_ambiguous_file_leaves_output_unwritten(tmp_path, capsys):
     assert "--object" in capsys.readouterr().err
     assert not source.with_suffix(".svg").exists()
     assert main([str(source), "--object", "second"]) == 0
+
+
+def test_legacy_import_exposes_the_standalone_api():
+    import spicelab.schematic as legacy
+    import spicelab_schematic as standalone
+
+    assert legacy.__all__ == standalone.__all__
+    for name in standalone.__all__:
+        assert getattr(legacy, name) is getattr(standalone, name)

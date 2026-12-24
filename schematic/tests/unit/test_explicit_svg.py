@@ -3,7 +3,7 @@ from xml.etree import ElementTree
 
 import pytest
 from circuits.voltage_divider import voltage_divider
-from spicelab.schematic import (
+from spicelab_schematic import (
     BoundaryPlacement,
     Direction,
     ExplicitLayout,

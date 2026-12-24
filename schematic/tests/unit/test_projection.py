@@ -2,8 +2,8 @@ import sys
 from itertools import pairwise
 
 from circuits.voltage_divider import voltage_divider
-from spicelab.domain.schematic.graph import BoundaryTerminal, Endpoint, TerminalRef
-from spicelab.schematic import project
+from spicelab_schematic import project
+from spicelab_schematic.domain.graph import BoundaryTerminal, Endpoint, TerminalRef
 
 from circuit import Block, BlockBuilder, Port, PortVector, ResistorSpec
 from dimensional import kOhm

@@ -6,8 +6,9 @@ from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from typing import TypeIs
 
+from spicelab_schematic import HierarchyMode, draw
+
 from circuit import Block, BlockInstance, Reified
-from spicelab.schematic import HierarchyMode, draw
 
 
 def _is_instance(value: object) -> TypeIs[BlockInstance[object]]:

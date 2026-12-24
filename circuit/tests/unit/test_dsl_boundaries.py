@@ -8,6 +8,7 @@ def test_circuit_source_does_not_import_consumers_or_concrete_circuits() -> None
     source = Path(__file__).resolve().parents[2] / "src" / "circuit"
     forbidden = {
         "spicelab",
+        "spicelab_schematic",
         "electronics",
         "skidl",
         "InSpice",

@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
-from spicelab.domain.schematic.geometry import Bounds, Point
-from spicelab.domain.schematic.routing import RoutingConfig, _path, _SearchBudget
-from spicelab.schematic import SchematicValidationError, build_document, route, validate_document
+from spicelab_schematic import SchematicValidationError, build_document, route, validate_document
+from spicelab_schematic.domain.geometry import Bounds, Point
+from spicelab_schematic.domain.routing import RoutingConfig, _path, _SearchBudget
 from test_explicit_svg import divider as divider  # pytest fixture
 
 
@@ -70,7 +70,7 @@ def test_public_typing_contracts(tmp_path, checker):
     fixture.write_text(
         """from typing import Literal, assert_type
 from circuit import BlockInstance, PortVector, Port
-from spicelab.schematic import Point, SchematicResult, draw
+from spicelab_schematic import Point, SchematicResult, draw
 
 def literal(root: BlockInstance[PortVector[Port, Literal[3]]]) -> None:
     assert_type(draw(root), SchematicResult)
@@ -95,7 +95,7 @@ def test_xml_forbidden_characters_remain_printable():
     from xml.etree import ElementTree
 
     from circuits.voltage_divider import voltage_divider
-    from spicelab.schematic import draw
+    from spicelab_schematic import draw
 
     from circuit import ResistorSpec
     from dimensional import kOhm

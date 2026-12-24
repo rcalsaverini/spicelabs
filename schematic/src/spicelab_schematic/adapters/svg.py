@@ -5,8 +5,8 @@ from math import ceil
 from pathlib import Path
 from xml.etree.ElementTree import Element, SubElement, tostring
 
-from spicelab.domain.schematic.document import SchematicDocument
-from spicelab.domain.schematic.geometry import Bounds, Direction, Point, intersection
+from spicelab_schematic.domain.document import SchematicDocument
+from spicelab_schematic.domain.geometry import Bounds, Direction, Point, intersection
 
 _INVALID_XML = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
 
