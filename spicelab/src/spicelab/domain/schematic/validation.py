@@ -14,7 +14,9 @@ from .geometry import Bounds, Point, WireSegment, intersection
 from .graph import Endpoint, Sheet
 
 
-def _anchors(sheet: Sheet, geometry: SheetGeometry) -> dict[Point, tuple[Endpoint, Point]]:
+def terminal_positions(
+    sheet: Sheet, geometry: SheetGeometry
+) -> dict[Point, tuple[Endpoint, Point]]:
     anchors: list[tuple[Point, tuple[Endpoint, Point]]] = []
     for child, symbol in zip(sheet.children, geometry.symbols, strict=True):
         symbol.validate_for(child)
@@ -65,7 +67,7 @@ def validate_document(sheet: Sheet, geometry: SheetGeometry) -> SchematicDocumen
         or tuple(terminal for terminal, _ in geometry.boundary) != sheet.boundary
     ):
         raise SchematicValidationError("Geometry does not represent the requested sheet")
-    anchors = _anchors(sheet, geometry)
+    anchors = terminal_positions(sheet, geometry)
     if type(geometry.clearance) is not int or geometry.clearance < 0:
         raise SchematicValidationError("Clearance must be a nonnegative integer")
     bodies = [symbol.body for symbol in geometry.symbols]
@@ -82,9 +84,11 @@ def validate_document(sheet: Sheet, geometry: SheetGeometry) -> SchematicDocumen
             raise SchematicValidationError("Wire enters a symbol body")
 
     tracks = _tracks(geometry.wires, set(anchors))
-    if geometry.crossings:
-        raise SchematicValidationError("Manual layout does not support unrelated crossings yet")
-    if {point for point, neighbors in tracks.items() if len(neighbors) >= 3} != geometry.junctions:
+    for point in geometry.crossings:
+        if point in anchors or len(tracks.get(point, ())) != 4:
+            raise SchematicValidationError("Crossing requires two continuous perpendicular tracks")
+    branches = {point for point, neighbors in tracks.items() if len(neighbors) >= 3}
+    if branches - geometry.crossings != geometry.junctions:
         raise SchematicValidationError("Missing or spurious junction")
 
     opens = set(sheet.opens)
@@ -99,20 +103,33 @@ def validate_document(sheet: Sheet, geometry: SheetGeometry) -> SchematicDocumen
             raise SchematicValidationError(f"Invalid wire attachment at {terminal!r}")
 
     expected = {frozenset(net.endpoints): net.ref.name for net in sheet.nets}
-    seen: set[Point] = set()
+
+    def node(point: Point, neighbor: Point) -> tuple[Point, bool | None]:
+        vertical = point.x == neighbor.x
+        return point, vertical if point in geometry.crossings else None
+
+    neighbors_by_node: dict[tuple[Point, bool | None], set[tuple[Point, bool | None]]] = (
+        defaultdict(set)
+    )
+    for point, neighbors in tracks.items():
+        for neighbor in neighbors:
+            neighbors_by_node[node(point, neighbor)].add(node(neighbor, point))
+
+    seen: set[tuple[Point, bool | None]] = set()
     stubs: list[tuple[Point, str]] = []
-    for point in tracks:
-        if point in seen:
+    for start in neighbors_by_node:
+        if start in seen:
             continue
-        pending = [point]
+        pending = [start]
         endpoints: set[Endpoint] = set()
         loose: list[Point] = []
         while pending:
-            position = pending.pop()
-            if position in seen:
+            track = pending.pop()
+            if track in seen:
                 continue
-            seen.add(position)
-            pending.extend(tracks[position] - seen)
+            seen.add(track)
+            pending.extend(neighbors_by_node[track] - seen)
+            position, _ = track
             if position in anchors:
                 endpoints.add(anchors[position][0])
             elif len(tracks[position]) == 1:

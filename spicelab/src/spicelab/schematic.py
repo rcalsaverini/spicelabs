@@ -25,6 +25,7 @@ from spicelab.domain.schematic.graph import (
     SheetLink,
     TerminalRef,
 )
+from spicelab.domain.schematic.routing import LayoutFailure, RoutingConfig, route_sheet
 from spicelab.domain.schematic.symbols import UnsupportedSymbolError
 from spicelab.domain.schematic.validation import validate_document
 
@@ -33,6 +34,8 @@ __all__ = [
     "Direction",
     "ExplicitLayout",
     "InvalidLayoutConstraintError",
+    "LayoutFailure",
+    "RoutingConfig",
     "Placement",
     "Point",
     "Rotation",
@@ -43,6 +46,7 @@ __all__ = [
     "build_document",
     "project",
     "render_svg",
+    "route",
     "save_svg",
     "validate_document",
 ]
@@ -124,6 +128,13 @@ def build_document(
     graph: SchematicGraph, layout: ExplicitLayout, *, sheet: OccurrencePath | None = None
 ) -> SchematicDocument:
     """Place one sheet and validate its manually supplied orthogonal wiring."""
+    source, geometry = _position_sheet(graph, layout, sheet)
+    return validate_document(source, geometry)
+
+
+def _position_sheet(
+    graph: SchematicGraph, layout: ExplicitLayout, sheet: OccurrencePath | None
+) -> tuple[Sheet, SheetGeometry]:
     source = graph.root
     if sheet is not None:
         match = next((item for item in graph.sheets if item.path == sheet), None)
@@ -142,7 +153,7 @@ def build_document(
         raise
     except ValueError as error:
         raise InvalidLayoutConstraintError(str(error)) from error
-    return validate_document(
+    return (
         source,
         SheetGeometry(
             source.path,
@@ -152,6 +163,21 @@ def build_document(
             frozenset(layout.junctions),
             (),
             (),
+            crossings=frozenset(layout.crossings),
             clearance=layout.clearance,
         ),
     )
+
+
+def route(
+    graph: SchematicGraph,
+    layout: ExplicitLayout,
+    *,
+    config: RoutingConfig = RoutingConfig(),
+    sheet: OccurrencePath | None = None,
+) -> SchematicDocument:
+    """Route and validate a sheet whose symbol and boundary placements are fixed."""
+    source, geometry = _position_sheet(graph, layout, sheet)
+    if geometry.wires or geometry.junctions or geometry.crossings:
+        raise InvalidLayoutConstraintError("Automatic routing requires placements without wires")
+    return validate_document(source, route_sheet(source, geometry, config))

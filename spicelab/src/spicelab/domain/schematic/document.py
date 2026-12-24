@@ -29,6 +29,7 @@ class ExplicitLayout:
     wires: tuple[WireSegment, ...]
     junctions: frozenset[Point] = frozenset()
     clearance: int = 0
+    crossings: frozenset[Point] = frozenset()
 
 
 @dataclass(frozen=True, slots=True)

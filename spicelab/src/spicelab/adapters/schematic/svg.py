@@ -41,6 +41,20 @@ def render_svg(document: SchematicDocument) -> str:
         node.text = text
 
     for wire in geometry.wires:
+        if wire.start.x == wire.end.x:
+            start_y = wire.start.y + (0.33 if wire.start in geometry.crossings else 0)
+            end_y = wire.end.y - (0.33 if wire.end in geometry.crossings else 0)
+            if start_y != wire.start.y or end_y != wire.end.y:
+                points.extend((wire.start, wire.end))
+                SubElement(
+                    drawing,
+                    "line",
+                    x1=str(wire.start.x),
+                    y1=str(start_y),
+                    x2=str(wire.end.x),
+                    y2=str(end_y),
+                )
+                continue
         stroke((wire.start, wire.end))
     for symbol in geometry.symbols:
         points.extend((symbol.body.minimum, symbol.body.maximum))
