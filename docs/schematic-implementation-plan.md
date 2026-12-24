@@ -1,6 +1,7 @@
 # Spicelab Schematic Implementation Plan
 
-**Status:** Proposed; implementation not started  
+**Status:** Implementation and verification record for the v0.1 milestone stack
+
 **Companion:** [Schematic specification v0.1](schematic-spec-v0.1.md)  
 **Authority:** [Constitution](../CONSTITUTION.md), [Circuit DSL specification](circuit-dsl-spec-v0.1.md)
 
@@ -311,3 +312,74 @@ The plan assumes SVG first, integer grid, strict symbol support, no implicit gro
   sheet budget failure. Check names containing path separators and XML
   characters. Visually inspect a root sheet and a descendant sheet.
 - Pass the full locked suite, mypy, Pyright and Spicelab Ruff.
+
+### M6 definition of done
+
+- Document the public workflow, supported symbol and layout profiles,
+  diagnostic behavior, and reproducible commands.
+- Run the complete locked suite, type check schematic source and positive and
+  negative consumer fixtures with both checkers, and run Spicelab Ruff.
+- Verify path identity, local membership and independent electrical partition
+  extraction, geometric crossings and junction mutations, declared wire
+  provenance, hard label regions, output escaping and multi-sheet publication.
+- Record metrics for the release corpus and review representative SVGs. Keep
+  external general placement outside the required v0.1 runtime.
+
+### Release conformance
+
+| Specification area | Evidence |
+|---|---|
+| §§3–4, projection and identity | Divider membership fixture, repeated alias and open fixture with an independent adjacency oracle, positional tap paths, cross-projection rejection, deep containment |
+| §5, symbols and transforms | Catalog fixtures for all profiles, asymmetric BJT anchors in all orientations, unsupported definitions and nominal labels |
+| §§6–7, geometry and routing | Manual fixtures and geometry mutations, fixed-route fixtures, independently generated obstacle grids checked against unweighted BFS, routing failure and hard obstacle checks, wire provenance verified separately |
+| §8, hierarchy | Collapsed and occurrence sheet fixtures, aliases, explicit opens, exact links, deep hierarchy and sheet budget |
+| §§9–10, output and failures | Deterministic SVG parsing, visible output review, standalone save, I/O failure, staged bundle, path-safe manifest |
+| §11, type contracts | Locked mypy and Pyright on source and consumer fixtures, exact literal/dynamic interface types and rejected invalid coordinates |
+
+The release corpus runs with Python 3.14.10 using
+`PYTHONPATH=circuit/tests/unit:spicelab/tests/schematic uv run --locked python docs/schematic_benchmark.py`.
+Area is the sum of sheet extents of wire and body geometry in graphical grid
+units squared. Timings are single observations and carry no performance target.
+
+| Fixture | Sheets | Expansions | Crossings | Bends | Length | Area | ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Divider | 1 | 552 | 0 | 0 | 40 | 616 | 6.1 |
+| Taps 1 | 1 | 468 | 0 | 0 | 25 | 378 | 5.0 |
+| Taps 3 | 1 | 1404 | 0 | 0 | 73 | 938 | 15.4 |
+| Taps 8 | 1 | 3744 | 0 | 0 | 193 | 2338 | 53.6 |
+| Taps 32 | 1 | 14976 | 0 | 0 | 769 | 9058 | 455.2 |
+| RC | 1 | 556 | 0 | 0 | 40 | 616 | 5.7 |
+| Bridge | 3 | 29995 | 3 | 8 | 229 | 3041 | 867.0 |
+| BJT, fixed placements and boundaries | 2 | 49832 | 1 | 13 | 324 | 6336 | 645.9 |
+| Finite feedback | 3 | 12727 | 0 | 8 | 198 | 1648 | 128.3 |
+
+The inductor failed with an explicit unsupported-symbol diagnostic. The first
+BJT arrangement using automatic boundary positions exhausted its budget.
+The corpus uses explicit boundary directions and arrangement for that fixture.
+
+The general-layout probe used elkjs 0.11.0 and the actual root projections of
+the bridge, common-emitter amplifier and finite feedback fixture. It encoded
+each undirected net as an intermediate junction node and assigned edge
+directions only to satisfy ELK's input model. The layered engine returned 10,
+18 and 6 edge sections respectively. Their outputs had 16, 46 and 2
+non-integer start, bend or end points. The probe did not establish that
+quantizing these routes would preserve connectivity. Keep the native layout
+profile for v0.1 and defer an ELK adapter.
+
+### Verified milestone revisions
+
+| Milestone | Base | Verified code | Workspace tests passed |
+|---|---|---|---:|
+| M0 | `929aa10` | `894e863` | 632 |
+| M1 | `894e863` | `ee8cc4a` | 641 |
+| M2 | `ee8cc4a` | `7e60e4a` | 649 |
+| M3 | `7e60e4a` | `35ba310` | 652 |
+| M4 | `35ba310` | `ec5a696` | 659 |
+| M5 | `ec5a696` | `14ea156` | 663 |
+| M6 | `14ea156` | `e81f3b0` | 668 |
+
+The final command was `uv run --locked pytest --strict-markers -q`. The final
+Spicelab source passed mypy 2.4.1 and Pyright 1.1.414. Spicelab and the benchmark
+passed Ruff 0.17.8. The repository-wide Ruff scan reported 145 diagnostics
+outside the changed paths. The final visual review covered the bridge and BJT
+root sheets, including crossing gaps and labels moved clear of nearby wires.

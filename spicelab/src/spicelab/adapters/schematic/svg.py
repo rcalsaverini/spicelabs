@@ -1,10 +1,19 @@
 """Deterministic SVG rendering from validated schematic geometry."""
 
+import re
+from math import ceil
 from pathlib import Path
 from xml.etree.ElementTree import Element, SubElement, tostring
 
 from spicelab.domain.schematic.document import SchematicDocument
-from spicelab.domain.schematic.geometry import Direction, Point
+from spicelab.domain.schematic.geometry import Bounds, Direction, Point, intersection
+
+_INVALID_XML = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
+
+def _xml_text(value: str) -> str:
+    # XML 1.0 cannot encode these characters, even as character references.
+    return _INVALID_XML.sub(lambda match: ascii(match[0])[1:-1], value)
 
 
 def render_svg(document: SchematicDocument) -> str:
@@ -12,10 +21,12 @@ def render_svg(document: SchematicDocument) -> str:
         raise TypeError("SVG rendering requires a validated schematic document")
     geometry = document.geometry
     svg = Element("svg", xmlns="http://www.w3.org/2000/svg", role="img")
-    SubElement(svg, "title").text = " / ".join(geometry.path)
+    SubElement(svg, "title").text = _xml_text(" / ".join(geometry.path))
     background = SubElement(svg, "rect", fill="white")
     drawing = SubElement(svg, "g", fill="none", stroke="#20252b", attrib={"stroke-width": "0.18"})
     points = [Point(0, 0)]
+    occupied_labels: list[Bounds] = []
+    wire_bounds = tuple(wire.bounds for wire in geometry.wires)
 
     def stroke(path: tuple[Point, ...]) -> None:
         points.extend(path)
@@ -26,6 +37,18 @@ def render_svg(document: SchematicDocument) -> str:
         SubElement(drawing, "circle", cx=str(point.x), cy=str(point.y), r=radius, fill=fill)
 
     def label(point: Point, text: str) -> None:
+        # Move a soft label away from wires when a nearby position is clear.
+        half_width = max(1, ceil(len(text) * 0.35))
+        for dx, dy in ((0, 0), (0, -2), (0, 2), (-half_width - 2, 0), (half_width + 2, 0)):
+            candidate = Point(point.x + dx, point.y + dy)
+            area = Bounds(
+                Point(candidate.x - half_width, candidate.y - 1),
+                Point(candidate.x + half_width, candidate.y),
+            )
+            if not any(intersection(area, item) for item in (*wire_bounds, *occupied_labels)):
+                point = candidate
+                occupied_labels.append(area)
+                break
         # Reserve a full em per character on both sides and two units above/below.
         width = len(text)
         points.extend((Point(point.x - width, point.y - 2), Point(point.x + width, point.y + 2)))
@@ -38,7 +61,7 @@ def render_svg(document: SchematicDocument) -> str:
             fill="#20252b",
             attrib={"font-family": "sans-serif", "font-size": "1", "text-anchor": "middle"},
         )
-        node.text = text
+        node.text = _xml_text(text)
 
     for wire in geometry.wires:
         if wire.start.x == wire.end.x:

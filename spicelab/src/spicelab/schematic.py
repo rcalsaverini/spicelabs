@@ -18,7 +18,14 @@ from spicelab.domain.schematic.document import (
     SchematicValidationError,
     SheetGeometry,
 )
-from spicelab.domain.schematic.geometry import Direction, Placement, Point, Rotation, WireSegment
+from spicelab.domain.schematic.geometry import (
+    Bounds,
+    Direction,
+    Placement,
+    Point,
+    Rotation,
+    WireSegment,
+)
 from spicelab.domain.schematic.graph import (
     BoundaryTerminal,
     Endpoint,
@@ -38,6 +45,7 @@ from spicelab.domain.schematic.validation import validate_document
 
 __all__ = [
     "BoundaryPlacement",
+    "Bounds",
     "Direction",
     "ExplicitLayout",
     "HierarchyMode",
@@ -177,6 +185,7 @@ def _position_sheet(
             (),
             crossings=frozenset(layout.crossings),
             clearance=layout.clearance,
+            label_obstacles=tuple(layout.label_obstacles),
         ),
     )
 
@@ -267,6 +276,8 @@ def draw[P](
     boundary_keys = {(ref.occurrence, ref.interface) for sheet in sheets for ref in sheet.boundary}
     if not options.placements.keys() <= paths:
         raise InvalidLayoutConstraintError("unknown occurrence in layout placements")
+    if not options.label_obstacles.keys() <= {sheet.path for sheet in sheets}:
+        raise InvalidLayoutConstraintError("Unknown sheet for label obstacles")
     if not options.boundary_positions.keys() <= boundary_keys:
         raise InvalidLayoutConstraintError("Unknown boundary in layout placements")
     documents = []
@@ -278,6 +289,7 @@ def draw[P](
                 for child in sheet.children
                 if child.path in options.placements
             },
+            label_obstacles={sheet.path: options.label_obstacles.get(sheet.path, ())},
             boundary_positions={
                 key: value
                 for key, value in options.boundary_positions.items()
