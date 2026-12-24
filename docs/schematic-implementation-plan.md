@@ -262,3 +262,22 @@ The plan assumes SVG first, integer grid, strict symbol support, no implicit gro
   rendering at normal scale and output I/O errors.
 - Hand place and wire the divider and a three-tap chain. Both type checkers,
   Spicelab Ruff and the full locked test suite pass.
+
+### M3 definition of done
+
+- Route fixed placements with bounded deterministic grid search, net-order
+  retries, bend and crossing costs, and separate budget diagnostics. Preserve
+  multi-terminal trees and singleton stubs.
+- Extract connectivity independently from segment coordinates. At a declared
+  crossing the two continuous axes remain separate after normalization.
+  Check both the junction convention and every local terminal partition.
+- Verify a fixed divider, a forced perpendicular crossing, mutation failures,
+  and budget exhaustion. Inspect crossing output and run the complete locked
+  suite, both checker gates on schematic source, and Spicelab Ruff.
+- Keep bounded grid routing for this profile. Graphviz orthogonal routing
+  documents a port limitation, and libavoid offers orthogonal hyperedges but
+  would add a C++ integration to this Python workspace. The dependency decision
+  is limited to the fixed-placement profile.
+
+  [Graphviz routing](https://graphviz.org/docs/attrs/splines/) ·
+  [libavoid](https://www.adaptagrams.org/documentation/libavoid)
