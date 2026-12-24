@@ -14,8 +14,10 @@ jobs:
     env:
       SPICELAB_REQUIRE_NGSPICE: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Install ngspice
         run: |
           sudo apt-get update
