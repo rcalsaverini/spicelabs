@@ -1,10 +1,18 @@
 """Deterministic SVG rendering from validated schematic geometry."""
 
+import re
 from pathlib import Path
 from xml.etree.ElementTree import Element, SubElement, tostring
 
 from spicelab.domain.schematic.document import SchematicDocument
 from spicelab.domain.schematic.geometry import Direction, Point
+
+_INVALID_XML = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
+
+def _xml_text(value: str) -> str:
+    # XML 1.0 cannot encode these characters, even as character references.
+    return _INVALID_XML.sub(lambda match: ascii(match[0])[1:-1], value)
 
 
 def render_svg(document: SchematicDocument) -> str:
@@ -12,7 +20,7 @@ def render_svg(document: SchematicDocument) -> str:
         raise TypeError("SVG rendering requires a validated schematic document")
     geometry = document.geometry
     svg = Element("svg", xmlns="http://www.w3.org/2000/svg", role="img")
-    SubElement(svg, "title").text = " / ".join(geometry.path)
+    SubElement(svg, "title").text = _xml_text(" / ".join(geometry.path))
     background = SubElement(svg, "rect", fill="white")
     drawing = SubElement(svg, "g", fill="none", stroke="#20252b", attrib={"stroke-width": "0.18"})
     points = [Point(0, 0)]
@@ -38,7 +46,7 @@ def render_svg(document: SchematicDocument) -> str:
             fill="#20252b",
             attrib={"font-family": "sans-serif", "font-size": "1", "text-anchor": "middle"},
         )
-        node.text = text
+        node.text = _xml_text(text)
 
     for wire in geometry.wires:
         if wire.start.x == wire.end.x:

@@ -11,7 +11,7 @@ from .document import (
     SheetGeometry,
 )
 from .geometry import Bounds, Point, WireSegment, intersection
-from .graph import Endpoint, Sheet
+from .graph import Endpoint, NetRef, Sheet, TerminalRef
 
 
 def terminal_positions(
@@ -68,20 +68,29 @@ def validate_document(sheet: Sheet, geometry: SheetGeometry) -> SchematicDocumen
     ):
         raise SchematicValidationError("Geometry does not represent the requested sheet")
     anchors = terminal_positions(sheet, geometry)
-    if type(geometry.clearance) is not int or geometry.clearance < 0:
-        raise SchematicValidationError("Clearance must be a nonnegative integer")
-    bodies = [symbol.body for symbol in geometry.symbols]
-    clearance = geometry.clearance
-    for a, b in combinations(bodies, 2):
-        expanded = Bounds(
-            Point(a.minimum.x - clearance, a.minimum.y - clearance),
-            Point(a.maximum.x + clearance, a.maximum.y + clearance),
-        )
-        if intersection(expanded, b) is not None:
-            raise SchematicValidationError("Overlapping symbol bodies or clearance")
+    validate_placement(sheet, geometry)
+    leads = lead_regions(geometry)
     for wire in geometry.wires:
-        if any(intersection(wire.bounds, body) is not None for body in bodies):
-            raise SchematicValidationError("Wire enters a symbol body")
+        if any(intersection(wire.bounds, area) is not None for area in geometry.label_obstacles):
+            raise SchematicValidationError("Wire intersects a reserved label region")
+        for child, symbol in zip(sheet.children, geometry.symbols, strict=True):
+            if intersection(wire.bounds, symbol.body) is not None:
+                raise SchematicValidationError(f"Wire enters symbol body {child.path!r}")
+            if intersection(wire.bounds, symbol.body.inflated(geometry.clearance)) is None:
+                continue
+            allowed = any(
+                endpoint in anchors
+                and isinstance(anchors[endpoint][0], TerminalRef)
+                and anchors[endpoint][0].occurrence == child.path
+                and _escapes(endpoint, neighbor, anchors[endpoint][1])
+                for endpoint, neighbor in ((wire.start, wire.end), (wire.end, wire.start))
+            )
+            if not allowed:
+                raise SchematicValidationError(f"Wire enters symbol clearance at {child.path!r}")
+        for anchor, lead in leads:
+            contact = intersection(wire.bounds, lead)
+            if contact is not None and contact != Bounds(anchor, anchor):
+                raise SchematicValidationError("Wire intersects a symbol lead")
 
     tracks = _tracks(geometry.wires, set(anchors))
     for point in geometry.crossings:
@@ -102,7 +111,7 @@ def validate_document(sheet: Sheet, geometry: SheetGeometry) -> SchematicDocumen
         elif len(neighbors) != 1 or not _escapes(point, next(iter(neighbors)), outward):
             raise SchematicValidationError(f"Invalid wire attachment at {terminal!r}")
 
-    expected = {frozenset(net.endpoints): net.ref.name for net in sheet.nets}
+    expected = {frozenset(net.endpoints): net.ref for net in sheet.nets}
 
     def node(point: Point, neighbor: Point) -> tuple[Point, bool | None]:
         vertical = point.x == neighbor.x
@@ -117,32 +126,44 @@ def validate_document(sheet: Sheet, geometry: SheetGeometry) -> SchematicDocumen
 
     seen: set[tuple[Point, bool | None]] = set()
     stubs: list[tuple[Point, str]] = []
+    net_by_node: dict[tuple[Point, bool | None], NetRef] = {}
     for start in neighbors_by_node:
         if start in seen:
             continue
         pending = [start]
         endpoints: set[Endpoint] = set()
         loose: list[Point] = []
+        component: list[tuple[Point, bool | None]] = []
         while pending:
             track = pending.pop()
             if track in seen:
                 continue
             seen.add(track)
+            component.append(track)
             pending.extend(neighbors_by_node[track] - seen)
             position, _ = track
             if position in anchors:
                 endpoints.add(anchors[position][0])
             elif len(tracks[position]) == 1:
                 loose.append(position)
-        name = expected.pop(frozenset(endpoints), None)
-        if name is None:
+        net = expected.pop(frozenset(endpoints), None)
+        if net is None:
             raise SchematicValidationError("Wire connectivity differs from local nets")
+        net_by_node.update((track, net) for track in component)
         if len(endpoints) == 1 and len(loose) == 1:
-            stubs.append((loose[0], name))
+            stubs.append((loose[0], net.name))
         elif loose or len(endpoints) == 1:
             raise SchematicValidationError("Unexpected dangling wire or missing singleton stub")
     if expected:
         raise SchematicValidationError("Missing local net geometry")
+    if geometry.wire_nets is not None and (
+        len(geometry.wire_nets) != len(geometry.wires)
+        or any(
+            net != net_by_node[node(wire.start, wire.end)]
+            for wire, net in zip(geometry.wires, geometry.wire_nets)
+        )
+    ):
+        raise SchematicValidationError("Wire net provenance differs from local nets")
     wires = tuple(
         WireSegment(start, end)
         for start, neighbors in sorted(tracks.items())
@@ -150,6 +171,45 @@ def validate_document(sheet: Sheet, geometry: SheetGeometry) -> SchematicDocumen
         if start < end
     )
     return SchematicDocument(
-        replace(geometry, wires=wires, opens=tuple(open_points), stubs=tuple(sorted(stubs))),
+        replace(
+            geometry,
+            wires=wires,
+            opens=tuple(open_points),
+            stubs=tuple(sorted(stubs)),
+            wire_nets=tuple(net_by_node[node(wire.start, wire.end)] for wire in wires),
+        ),
         _VALIDATED,
     )
+
+
+def validate_placement(sheet: Sheet, geometry: SheetGeometry) -> None:
+    if type(geometry.clearance) is not int or geometry.clearance < 0:
+        raise SchematicValidationError("Clearance must be a nonnegative integer")
+    for (a, left), (b, right) in combinations(zip(sheet.children, geometry.symbols), 2):
+        if intersection(left.body.inflated(geometry.clearance), right.body) is not None:
+            raise SchematicValidationError(
+                f"Overlapping symbol bodies or clearance: {a.path!r}, {b.path!r}"
+            )
+
+
+def lead_regions(geometry: SheetGeometry) -> tuple[tuple[Point, Bounds], ...]:
+    regions = []
+    for symbol in geometry.symbols:
+        for anchor in symbol.anchors:
+            p = anchor.position
+            minimum, maximum = symbol.body.minimum, symbol.body.maximum
+            edge = Point(
+                min(max(p.x, minimum.x), maximum.x),
+                min(max(p.y, minimum.y), maximum.y),
+            )
+            if p != edge:
+                regions.append(
+                    (
+                        p,
+                        Bounds(
+                            Point(min(p.x, edge.x), min(p.y, edge.y)),
+                            Point(max(p.x, edge.x), max(p.y, edge.y)),
+                        ),
+                    )
+                )
+    return tuple(regions)

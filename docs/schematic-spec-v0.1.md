@@ -108,7 +108,7 @@ Traversal MUST be iterative or otherwise handle deep finite hierarchy without im
 
 ## 9. Rendering and output
 
-SVG is the first output format. Render only validated documents. Use an explicit viewBox including symbol bodies, labels, wires and markers; avoid clipping and text rotation. Escape arbitrary user names and values as XML text; do not inject raw markup, scripts or external resources. Output SHOULD be byte-deterministic under a fixed renderer version and configuration. SVG metadata MAY contain stable structured references for inspection, but metadata is not an independent connectivity proof.
+SVG is the first output format. Render only validated documents. Use an explicit viewBox including symbol bodies, labels, wires and markers; avoid clipping and text rotation. Escape arbitrary user names and values as XML text and display characters forbidden by XML 1.0 using printable escapes; do not inject raw markup, scripts or external resources. Output SHOULD be byte-deterministic under a fixed renderer version and configuration. SVG metadata MAY contain stable structured references for inspection, but metadata is not an independent connectivity proof.
 
 A renderer MUST preserve visible geometry and connection conventions. Test SVG structure and representative visual output separately from document validation. No claim that arbitrary SVG can be reverse-engineered electrically is required. Future KiCad export must independently establish its file-format semantics and round-trip connectivity; SVG is not an editable electrical netlist.
 

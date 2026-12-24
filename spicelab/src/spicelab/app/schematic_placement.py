@@ -16,7 +16,7 @@ from spicelab.domain.schematic.document import (
     ExplicitLayout,
     InvalidLayoutConstraintError,
 )
-from spicelab.domain.schematic.geometry import Direction, Placement, Point, Rotation
+from spicelab.domain.schematic.geometry import Bounds, Direction, Placement, Point, Rotation
 from spicelab.domain.schematic.graph import (
     BoundaryTerminal,
     InterfacePath,
@@ -42,6 +42,7 @@ class LayoutConstraints:
     boundary_positions: Mapping[tuple[OccurrencePath, InterfacePath], BoundaryPlacement] = field(
         default_factory=dict
     )
+    label_obstacles: Mapping[OccurrencePath, tuple[Bounds, ...]] = field(default_factory=dict)
     clearance: int = 0
     routing: RoutingConfig = RoutingConfig()
 
@@ -74,7 +75,13 @@ def place(
         boundary_paths[key]: value for key, value in constraints.boundary_positions.items()
     }
     boundaries = _place_boundaries(sheet, placements, boundary_positions, symbols)
-    return ExplicitLayout(placements, boundaries, (), clearance=constraints.clearance)
+    return ExplicitLayout(
+        placements,
+        boundaries,
+        (),
+        clearance=constraints.clearance,
+        label_obstacles=constraints.label_obstacles.get(sheet.path, ()),
+    )
 
 
 def _place_blocks(
