@@ -9,6 +9,7 @@ def test_circuit_source_does_not_import_consumers_or_concrete_circuits() -> None
     forbidden = {
         "spicelab",
         "spicelab_schematic",
+        "spicelab_simulation",
         "electronics",
         "skidl",
         "InSpice",

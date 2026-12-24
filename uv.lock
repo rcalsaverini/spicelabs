@@ -14,6 +14,7 @@ members = [
     "spice-sandbox",
     "spicelab",
     "spicelab-schematic",
+    "spicelab-simulation",
 ]
 
 [[package]]
@@ -132,6 +133,7 @@ dependencies = [
     { name = "dimensional" },
     { name = "hypothesis" },
     { name = "spicelab" },
+    { name = "spicelab-simulation" },
 ]
 
 [package.metadata]
@@ -140,6 +142,7 @@ requires-dist = [
     { name = "dimensional", editable = "dimensional" },
     { name = "hypothesis", specifier = ">=6.0" },
     { name = "spicelab", editable = "spicelab" },
+    { name = "spicelab-simulation", editable = "simulation" },
 ]
 
 [[package]]
@@ -505,6 +508,21 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "circuit", editable = "circuit" }]
+
+[[package]]
+name = "spicelab-simulation"
+version = "0.1.0"
+source = { editable = "simulation" }
+dependencies = [
+    { name = "circuit" },
+    { name = "dimensional" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "circuit", editable = "circuit" },
+    { name = "dimensional", editable = "dimensional" },
+]
 
 [[package]]
 name = "typing-extensions"

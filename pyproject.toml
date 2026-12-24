@@ -7,12 +7,13 @@ requires-python = ">=3.14"
 dependencies = ["electronics", "circuit"]
 
 [tool.uv]
-workspace.members = ["spicelab", "electronics", "dimensional", "circuit", "schematic"]
+workspace.members = ["spicelab", "electronics", "dimensional", "circuit", "schematic", "simulation"]
 
 [tool.uv.sources]
 dimensional = { workspace = true }
 spicelab = { workspace = true }
 spicelab-schematic = { workspace = true }
+spicelab-simulation = { workspace = true }
 electronics = { workspace = true }
 circuit = { workspace = true }
 
@@ -26,7 +27,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["electronics/tests", "spicelab/tests", "dimensional/tests", "circuit/tests", "schematic/tests"]
+testpaths = ["electronics/tests", "spicelab/tests", "dimensional/tests", "circuit/tests", "schematic/tests", "simulation/tests"]
 markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
     "integration: marks integration tests",
@@ -59,4 +60,4 @@ electronics_dir = "electronics"
 
 [tool.pyright]
 stubPath = "typings"
-extraPaths = ["spicelab/src", "dimensional/src", "circuit/src", "schematic/src", "electronics"]
+extraPaths = ["spicelab/src", "dimensional/src", "circuit/src", "schematic/src", "simulation/src", "electronics"]

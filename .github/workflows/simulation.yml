@@ -1,0 +1,25 @@
+name: ngspice integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ngspice:
+    runs-on: ubuntu-24.04
+    env:
+      SPICELAB_REQUIRE_NGSPICE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ngspice
+          ngspice --version
+      - name: Check real simulator results
+        run: uv run --locked pytest --strict-markers simulation/tests -m integration
