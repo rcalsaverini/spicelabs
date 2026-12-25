@@ -7,18 +7,21 @@ requires-python = ">=3.14"
 dependencies = ["electronics", "circuit"]
 
 [tool.uv]
-workspace.members = ["spicelab", "electronics", "dimensional", "circuit", "schematic", "simulation"]
+workspace.members = ["spicelab", "electronics", "dimensional", "circuit", "schematic", "simulation", "instrumentation"]
 
 [tool.uv.sources]
 dimensional = { workspace = true }
 spicelab = { workspace = true }
 spicelab-schematic = { workspace = true }
 spicelab-simulation = { workspace = true }
+spicelab-instrumentation = { workspace = true }
 electronics = { workspace = true }
 circuit = { workspace = true }
 
 [dependency-groups]
+instrumentation-plots = ["spicelab-instrumentation[plot,simulation]"]
 dev = [
+    "spicelab-instrumentation",
     "pytest>=8.0",
     "hypothesis>=6.0",
     "ruff>=0.8",
@@ -27,7 +30,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["electronics/tests", "spicelab/tests", "dimensional/tests", "circuit/tests", "schematic/tests", "simulation/tests"]
+testpaths = ["electronics/tests", "spicelab/tests", "dimensional/tests", "circuit/tests", "schematic/tests", "simulation/tests", "instrumentation/tests"]
 markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
     "integration: marks integration tests",
@@ -54,10 +57,11 @@ select = ["E", "F", "I", "TID251"]
 "matplotlib".msg = "Inside spicelab, only adapters/ may import matplotlib."
 
 [tool.ruff.lint.per-file-ignores]
+"instrumentation/src/spicelab_instrumentation/adapters/matplotlib.py" = ["TID251"]
 
 [tool.spicelab]
 electronics_dir = "electronics"
 
 [tool.pyright]
 stubPath = "typings"
-extraPaths = ["spicelab/src", "dimensional/src", "circuit/src", "schematic/src", "simulation/src", "electronics"]
+extraPaths = ["spicelab/src", "dimensional/src", "circuit/src", "schematic/src", "simulation/src", "instrumentation/src", "electronics"]

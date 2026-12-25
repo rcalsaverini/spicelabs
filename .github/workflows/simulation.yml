@@ -25,3 +25,5 @@ jobs:
           ngspice --version
       - name: Check real simulator results
         run: uv run --locked pytest --strict-markers simulation/tests -m integration
+      - name: Check instrumentation plots
+        run: uv run --locked --group instrumentation-plots pytest --strict-markers instrumentation/tests
