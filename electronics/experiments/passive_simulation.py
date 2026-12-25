@@ -2,6 +2,7 @@
 
 import os
 
+from circuits.rc_lowpass import rc_lowpass
 from circuits.voltage_divider import voltage_divider
 from spicelab_simulation import (
     AcSpacing,
@@ -15,7 +16,7 @@ from spicelab_simulation import (
     simulate,
 )
 
-from circuit import BlockBuilder, CeramicCapacitorSpec, ResistorSpec
+from circuit import CeramicCapacitorSpec, ResistorSpec
 from dimensional import Hz, V, kHz, kOhm, uF
 
 
@@ -32,13 +33,7 @@ def main() -> None:
     )
     print(f"Divider output {result.voltage('out')}, source current {result.current('input')}")
 
-    with BlockBuilder() as builder:
-        resistor = builder.instantiate("R1", ResistorSpec(kOhm))
-        capacitor = builder.instantiate("C1", CeramicCapacitorSpec(uF))
-        vin = builder.expose(builder.net("vin", resistor.ports.a))
-        out = builder.expose(builder.net("out", resistor.ports.b, capacitor.ports.a))
-        gnd = builder.expose(builder.net("gnd", capacitor.ports.b))
-        lowpass = builder.build(ports=(vin, out, gnd)).instantiate("RC")
+    lowpass = rc_lowpass(ResistorSpec(kOhm), CeramicCapacitorSpec(uF)).instantiate("RC")
     vin, out, gnd = lowpass.ports
     sweep = simulate(
         lowpass,
