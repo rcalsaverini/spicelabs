@@ -56,6 +56,8 @@ local branches and previously inspected files as potentially stale.
 - `simulation/` is the independent simulation library (`spicelab-simulation`).
   It consumes `circuit` and `dimensional` and owns test benches, netlist
   compilation, backend adapters, and typed results.
+- `instrumentation/` owns sampled signal captures and plotting. Its simulation
+  conversion and Matplotlib rendering are independent optional dependencies.
 - `spicelab/` is the reusable library and CLI. `electronics/` owns the
   circuits, component models, experiments, and electrical tests.
 - Keep `spicelab/domain/` independent of I/O and vendor libraries.

@@ -6,6 +6,7 @@
 - **[`circuit/`](circuit/README.md)** — typed, backend-independent circuit declaration DSL ([spec](docs/circuit-dsl-spec-v0.1.md)).
 - **[`schematic/`](schematic/README.md)** — standalone schematic geometry, layout, validation, and rendering library (`spicelab_schematic`).
 - **[`simulation/`](simulation/README.md)** — typed circuit simulation with ngspice.
+- **[`instrumentation/`](instrumentation/README.md)** — sampled signal captures and time, XY, and AC plots.
 - **[`spicelab/`](spicelab/README.md)** — ports-and-adapters library (`spicelab`). It does not embed your circuits.
 - **[`electronics/`](electronics/README.md)** — models, reusable blocks, experiments (runnable scripts), and tests.
 
@@ -88,4 +89,14 @@ run the passive reference experiment with ngspice installed:
 
 ```sh
 uv run --locked python electronics/experiments/passive_simulation.py
+```
+
+## Instrumentation
+
+The [instrumentation library](instrumentation/README.md) plots completed
+simulation results and in-memory measurements. The RC example exports
+time traces, channel XY, and AC response plots:
+
+```sh
+uv run --locked --group instrumentation-plots python electronics/experiments/rc_plots.py
 ```
